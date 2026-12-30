@@ -1,11 +1,11 @@
-"""StarPlus 1.0 Windows 桌面一键启动器与系统托盘管理程序。
+"""StarPlus V1.0-Dev Build (星奕辅导) Windows 桌面一键启动器与系统托盘管理程序。
 
 职责（零 Docker / 零 WSL2 / 零终端黑框）：
 1. 单实例互斥：已在运行时再次双击桌面图标，直接打开学生端页面。
 2. 首次运行自动初始化：
    - 在 %LOCALAPPDATA%\\StarPlus 初始化便携 PostgreSQL 16 + pgvector 数据目录；
-   - 自动导入种子数据库（含公共题库、考点星云、知识星河、8 道错题与 100 道草稿）；
-   - 自动拷贝错题原图到用户数据目录；
+   - 自动导入种子数据库（公共题库、标准考点星云、知识星河与教材目录）；
+   - 若种子包附带本地媒体文件，则同步到用户数据目录；
    - 自动生成随机高熵 STARPLUS_SECRET_KEY 与管理员口令 admin_code.local.txt；
    - 根据安装向导勾选的「允许局域网访问」偏好写入 STARPLUS_HOST（0.0.0.0 或 127.0.0.1）。
 3. 端口冲突自动规避（默认 18765 / 55436）。
@@ -34,7 +34,7 @@ from pathlib import Path
 # 路径与常量定义
 # ---------------------------------------------------------------------------
 
-APP_NAME = "星奕辅导 (StarPlus 1.0)"
+APP_NAME = "星奕辅导 (StarPlus V1.0-Dev Build)"
 DEFAULT_API_PORT = 18765
 DEFAULT_PG_PORT = 55436
 CREATE_NO_WINDOW = 0x08000000

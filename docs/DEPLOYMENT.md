@@ -93,6 +93,9 @@ docker exec starplus-postgres rm -f /tmp/seed.dump
 | 变量名 | 默认值 | 说明 |
 | :--- | :--- | :--- |
 | `STARPLUS_ENV` | `development` | 运行环境：`development` / `staging` / `production` / `test` |
+| `STARPLUS_APP_NAME` | `StarPlus V1.0-Dev Build` | 应用展示名称（用于 OpenAPI 文档与日志标识） |
+| `STARPLUS_APP_VERSION` | `1.0.0` | 应用语义化版本号 |
+| `STARPLUS_PROTOCOL_VERSION` | `v2` | 前端与服务端 SSE 协议版本号 |
 | `STARPLUS_HOST` | `127.0.0.1` | 监听地址（需局域网访问时设为 `0.0.0.0`） |
 | `STARPLUS_PORT` | `18765` | API 与 Web 服务监听端口 |
 | `STARPLUS_LOG_LEVEL` | `INFO` | 日志级别：`DEBUG` / `INFO` / `WARNING` / `ERROR` |
@@ -105,6 +108,7 @@ docker exec starplus-postgres rm -f /tmp/seed.dump
 | `STARPLUS_DATABASE_URL` | `postgresql+asyncpg://...` | SQLAlchemy 异步数据库连接串 |
 | `STARPLUS_DATABASE_SYNC_URL` | `postgresql+psycopg://...` | Alembic 迁移与同步脚本连接串 |
 | `STARPLUS_REQUIRE_POSTGRES` | `false` | 设为 `true` 时强制要求 PostgreSQL（禁止回退 SQLite） |
+| `STARPLUS_DB_ECHO` | `false` | 是否打印 SQLAlchemy 原始 SQL 调试日志（仅本地排障开启） |
 | `STARPLUS_DB_POOL_SIZE` | `10` | 异步连接池常驻连接数 |
 | `STARPLUS_DB_MAX_OVERFLOW` | `20` | 连接池峰值额外允许连接数 |
 | `STARPLUS_REDIS_URL` | `redis://127.0.0.1:56386/0` | Redis 连接地址；为空或 `memory://` 时走内存回落 |
@@ -143,6 +147,7 @@ docker exec starplus-postgres rm -f /tmp/seed.dump
 | `STARPLUS_AI_WATERMARK_ENABLED` | `true` | 导出长图是否附带 AI 辅助生成声明水印 |
 | `STARPLUS_SECRET_KEY` | `""` | 非 Windows / 生产环境必填（≥32 位高熵密钥） |
 | `STARPLUS_ADMIN_TOKEN` | `""` | 管理后台登录口令（生产环境必填 ≥16 位） |
+| `STARPLUS_USER_TOKEN_TTL_SEC` | `604800` | 学生/访客令牌默认有效期（秒，默认 7 天） |
 | `STARPLUS_ALLOW_PRIVATE_MODEL_BASE_URL` | `None` | 是否允许模型 `base_url` 指向私网/本机（如 Ollama）；生产默认禁止以防 SSRF |
 | `STARPLUS_CORS_ORIGINS` | `http://127.0.0.1:18765,...` | 逗号分隔的允许跨域来源列表 |
 

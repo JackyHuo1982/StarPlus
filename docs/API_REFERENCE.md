@@ -107,7 +107,7 @@ data: {"solve_id": "...", "revision": 1}
 | :--- | :--- | :--- |
 | `GET` | `/api/v2/mistakes` | 查询当前用户的私有错题本列表（含原图与配图引用） |
 | `POST` | `/api/v2/mistakes` | 将解题结果或题库题目收藏到错题本 |
-| `POST` | `/api/v2/mistakes/{mistake_id}/review` | 提交错题复习结果（驱动间隔重复复习计划） |
+| `POST` | `/api/v2/mistakes/{mistake_id}/attempts` | 提交错题复习作答记录（驱动间隔重复复习计划） |
 | `GET` | `/api/v2/reviews/today` | 获取「今天学会了吗？」今日待回炉错题队列 |
 
 ---

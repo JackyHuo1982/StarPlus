@@ -25,7 +25,7 @@ def _default_env_files() -> tuple[str, ...]:
 
 
 class Settings(BaseSettings):
-    """StarPlus 1.0 统一运行时配置。"""
+    """StarPlus V1.0-Dev Build 统一运行时配置。"""
 
     model_config = SettingsConfigDict(
         env_prefix="STARPLUS_",
@@ -37,7 +37,7 @@ class Settings(BaseSettings):
 
     # 基础服务配置
     env: Literal["development", "staging", "production", "test"] = "development"
-    app_name: str = "StarPlus 1.0"
+    app_name: str = "StarPlus V1.0-Dev Build"
     app_version: str = "1.0.0"
     protocol_version: str = "v2"
     host: str = "127.0.0.1"
