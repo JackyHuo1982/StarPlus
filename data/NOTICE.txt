@@ -1,0 +1,13 @@
+StarPlus 1.1.0 教学数据 / Educational catalog
+题库、考点与部分知识关系源自肖杨（xiaoyang111222）cn-math-taxonomy
+https://github.com/xiaoyang111222/cn-math-taxonomy
+CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+
+知识图谱还使用 Hao Liang and others (2026), K12-KGraph
+https://github.com/haolpku/K12-KGraph
+图谱数据及其改编按 CC BY-NC-SA 4.0 共享 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+StarPlus 做了筛选、去重、字段转换、跨库映射和向量化。请保留署名和许可链接。
+仅限非商业用途。商业使用请另向权利人取得授权。软件 AGPL-3.0-only 不替代以上数据许可。
+Adapted for StarPlus by filtering, deduplication, mapping and embedding. Noncommercial use only.
+No endorsement or warranty is implied.

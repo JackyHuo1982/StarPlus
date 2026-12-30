@@ -34,3 +34,9 @@ JDK、Android SDK、`@resvg/resvg-js` 等工具不作为应用源码授权的一
 - 应用 LOGO、ICO、启动音 `welcome.wav` 和 `intro.mp3`、截图、试题、考点映射、提示词、第三方数据及文档图片均需逐项记录来源与可用范围。无法证明权利的内容保持私有。示例须使用独立编写的合成数据。
 
 完整对外清单须为最终产物逐个记录文件摘要、来源、固定版本、版权说明、授权原文、修改情况和复核人。以上仅为本仓已见资料清单，不等于完成再分发许可核准。
+
+## 教学数据 / Teaching catalog
+
+[数据署名及许可](data/NOTICE.txt)随 HomeEdition 分发。肖杨 cn-math-taxonomy 采用 CC BY-NC 4.0。Hao Liang 等 K12-KGraph 图谱及其改编采用 CC BY-NC-SA 4.0。商业使用需另行授权。
+
+The teaching catalog is licensed separately for noncommercial use. See [sources and terms](data/NOTICE.txt).

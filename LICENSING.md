@@ -18,3 +18,9 @@ Unless otherwise noted, StarPlus original program code, build scripts and accomp
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY, including the implied warranties of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE, to the extent permitted by applicable law. See sections 15 and 16.
 
 Third-party material remains subject to its own notices and terms. This notice does not grant trademark rights, access to external services, or rights to separately stored private data and credentials. The separate private backup repository [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data) is outside the scope of this notice. Repository access is private. That setting does not reduce the rights of licensed recipients.
+
+## 教学数据 / Teaching catalog
+
+[数据署名及许可](data/NOTICE.txt)随 HomeEdition 分发。肖杨 cn-math-taxonomy 采用 CC BY-NC 4.0。Hao Liang 等 K12-KGraph 图谱及其改编采用 CC BY-NC-SA 4.0。商业使用需另行授权。
+
+The teaching catalog is licensed separately for noncommercial use. See [sources and terms](data/NOTICE.txt).
