@@ -17,7 +17,7 @@ def port():
 bundle=Path(sys.executable).resolve().parents[2]
 if not (bundle/"launcher/catalog/NOTICE.txt").is_file():
     raise SystemExit("HomeEdition installer required")
-with tempfile.TemporaryDirectory(prefix="starplus-test-") as folder:
+with tempfile.TemporaryDirectory(prefix="starplus-test-", dir=os.environ["LOCALAPPDATA"]) as folder:
     profile=Path(folder)/"isolated"
     os.environ["STARPLUS_DATA_ROOT"]=str(profile)
     sys.path.insert(0,str(bundle/"launcher"))
@@ -25,6 +25,16 @@ with tempfile.TemporaryDirectory(prefix="starplus-test-") as folder:
     assert launcher.INSTALL_ROOT==bundle and launcher.DATA_ROOT==profile
     launcher.DEFAULT_PG_PORT=port()
     launcher.DEFAULT_API_PORT=port()
+    original_run=launcher.run_hidden
+
+    def diagnostic_run(cmd, **options):
+        result=original_run(cmd, **options)
+        if result.returncode and Path(cmd[0]).name.lower()=="initdb.exe":
+            print("initdb exit", hex(result.returncode & 0xffffffff))
+            print(result.stdout[-1200:], result.stderr[-1200:])
+        return result
+
+    launcher.run_hidden=diagnostic_run
     service=launcher.StarPlusService()
     for run in range(2):
         try:
