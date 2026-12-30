@@ -12,15 +12,15 @@ class Docs(SimpleHTTPRequestHandler):
     do_HEAD=SimpleHTTPRequestHandler.do_HEAD
     def translate_path(self,path):
         u=unquote(urlsplit(path).path)
-        if not u.startswith('/StarPlus/'):return str(dist/'missing-page')
-        f=(dist/u[len('/StarPlus/'):]).resolve()
+        if not u.startswith('/StarPlus-Installer/'):return str(dist/'missing-page')
+        f=(dist/u[len('/StarPlus-Installer/'):]).resolve()
         return str(f if f.is_relative_to(dist) else dist/'missing-page')
     def list_directory(self,path):
         self.send_error(404)
     def log_message(self,*args):pass
 with ThreadingHTTPServer(('127.0.0.1',0),Docs) as server:
     address='127.0.0.1:'+str(server.server_port)
-    url='http://'+address+'/StarPlus/'
+    url='http://'+address+'/StarPlus-Installer/'
     print(url,'  Ctrl+C to stop',flush=True)
     if '--no-open' not in sys.argv:webbrowser.open(url)
     try:server.serve_forever()

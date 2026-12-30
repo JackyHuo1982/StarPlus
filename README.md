@@ -1,14 +1,14 @@
-![StarPlus 独立安装版](site/public/banner.svg)
+![StarPlus-Installer](site/public/banner.svg)
 
-# StarPlus 独立安装版
+# StarPlus-Installer
 
-**[Windows 家庭版 v1.0.12 · Android 独立版 v1.1.4](CHANGELOG.md)**
+**[Windows 家庭版 v1.0.12 · Android v1.1.4](CHANGELOG.md)**
 
 [English](README_EN.md) · [使用手册](site/guide/index.md) · [16 张架构图](site/architecture/index.md) · [开发目录](site/development/index.md) · [接口](site/development/api.md) · [数据字典](site/development/database.md) · [版本记录](CHANGELOG.md)
 
 星奕辅导面向 K12 学生。学生用手机或电脑拍下题目，检查框选范围，再按自己的节奏阅读解答。遇到没看懂的一步，可以展开讲解、听语音、换解法或追问。家长通过管理入口配置模型与语音。
 
-**私有评审中。** 本仓库提供 Windows、Web/H5 和 Android 源码与文档。家庭安装包和真实学习资料由独立的私有仓库 [StarPlus 独立安装版Data](https://github.com/JackyHuo1982/StarPlus-Data) 加密保存，不在本仓库提供下载。项目自有代码采用 [AGPL-3.0-only](LICENSE)，仅限第 3 版。参阅[授权范围](LICENSING.md)、[发布检查](site/release/index.md)和[自动检查](.github/workflows/docs.yml)。
+**私有评审中。** 本仓库提供 Windows、Web/H5 和 Android 源码与文档。家庭安装包和真实学习资料由独立的私有仓库 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data) 加密保存，不在本仓库提供下载。项目自有代码采用 [AGPL-3.0-only](LICENSE)，仅限第 3 版。参阅[授权范围](LICENSING.md)、[发布检查](site/release/index.md)和[自动检查](.github/workflows/docs.yml)。
 
 ## 第一次来，从这里开始
 
@@ -84,6 +84,6 @@ npm run docs:test
 npm run docs:preview
 ```
 
-首次构建完成后，Windows 用户下次可直接双击 [打开星奕文档.cmd](打开星奕文档.cmd)。使用 npm 时，打开终端显示的本机地址，路径为 `/StarPlus/`。在「源码地图」中选择功能、接口、函数或表，沿引用查看上下游。静态匹配不能覆盖所有运行时调用。文档构建不需要业务数据库、管理码或模型密钥。
+首次构建完成后，Windows 用户下次可直接双击 [打开星奕文档.cmd](打开星奕文档.cmd)。使用 npm 时，打开终端显示的本机地址，路径为 `/StarPlus-Installer/`。在「源码地图」中选择功能、接口、函数或表，沿引用查看上下游。静态匹配不能覆盖所有运行时调用。文档构建不需要业务数据库、管理码或模型密钥。
 
 [贡献规范](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [安全反馈](SECURITY.md) · [第三方组件](THIRD_PARTY_NOTICES.md) · [路线图](ROADMAP.md)

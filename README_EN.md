@@ -1,12 +1,12 @@
-![StarPlus 独立安装版 · StarPlus Standalone Edition](site/public/banner.svg)
+![StarPlus-Installer](site/public/banner.svg)
 
-# StarPlus Standalone Edition · StarPlus 独立安装版
+# StarPlus-Installer
 
 **[Windows Family v1.0.12 · Android v1.1.4](CHANGELOG.md)**
 
 [中文首页](README.md) · [User guide](site/guide/index.md) · [Architecture](site/architecture/index.md) · [Development](site/development/index.md) · [Release checklist](site/release/index.md)
 
-**Private review.** This source snapshot covers the Windows desktop app, the browser client and the independent Android app. Original project code is licensed under [AGPL-3.0-only](LICENSE). See the [scope and notices](LICENSING.md). Family installers, personal records and production credentials are backed up separately in the encrypted private repository [StarPlus 独立安装版Data](https://github.com/JackyHuo1982/StarPlus-Data).
+**Private review.** This source snapshot covers the Windows desktop app, the browser client and the independent Android app. Original project code is licensed under [AGPL-3.0-only](LICENSE). See the [scope and notices](LICENSING.md). Family installers, personal records and production credentials are backed up separately in the encrypted private repository [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data).
 
 ## What students can do
 
@@ -39,6 +39,6 @@ npm run docs:test
 npm run docs:preview
 ```
 
-Open the printed loopback URL with path `/StarPlus/`. Search locally or use the source map to inspect static references. No backend or model account is needed.
+Open the printed loopback URL with path `/StarPlus-Installer/`. Search locally or use the source map to inspect static references. No backend or model account is needed.
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Change history](CHANGELOG.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)

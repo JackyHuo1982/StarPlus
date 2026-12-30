@@ -8,7 +8,7 @@
 
 ## 恢复与构建边界
 
-正式版的加密备份和恢复说明见 [StarPlus 独立安装版Data](https://github.com/JackyHuo1982/StarPlus-Data)。
+正式版的加密备份和恢复说明见 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data)。
 
 - 恢复本机正式版时使用 bundle 与匹配的正式版 runtime、seed、用户数据和配置。保持用户数据目录独立，禁止向现有数据目录直接覆盖数据库。Windows DPAPI 绑定的凭据跨账户时需要另外迁移。
 - 如需重建家庭版，请在独立、未纳入版本控制的临时目录中复制 bundle、mobile.iss、update13.iss。将 family-overlay 结构合并入该副本的 bundle，保留 launcher 下的两个家庭版脚本。不要直接用正式启动器替换家庭版启动器。

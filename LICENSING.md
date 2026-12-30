@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 - 仓库保持私有。访问设置不限制获许可者依据 AGPL-3.0-only 享有的权利。
 - 第三方库、字体、代码、媒体和其他另有声明的内容适用各自的许可。保留原作者及许可声明，参阅[第三方组件清单](THIRD_PARTY_NOTICES.md)。
-- 本声明不授予商标使用权，也不为另行保存的家庭数据、模型凭据、个人记录、试题资料或外部服务提供授权。私有备份仓库 [StarPlus 独立安装版Data](https://github.com/JackyHuo1982/StarPlus-Data) 不在本项目授权范围内。
+- 本声明不授予商标使用权，也不为另行保存的家庭数据、模型凭据、个人记录、试题资料或外部服务提供授权。私有备份仓库 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data) 不在本项目授权范围内。
 - 分发目标代码前请按第 6 条提供对应源码。适用第 13 条时，修改版应向所有通过网络远程交互的用户显著提供免费获取对应源码的方式。不能以需要私人仓库权限的地址代替用户可以实际取得的源码。
 
 ## English
@@ -17,4 +17,4 @@ Unless otherwise noted, StarPlus original program code, build scripts and accomp
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY, including the implied warranties of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE, to the extent permitted by applicable law. See sections 15 and 16.
 
-Third-party material remains subject to its own notices and terms. This notice does not grant trademark rights, access to external services, or rights to separately stored private data and credentials. The separate private backup repository [StarPlus 独立安装版Data](https://github.com/JackyHuo1982/StarPlus-Data) is outside the scope of this notice. Repository access is private. That setting does not reduce the rights of licensed recipients.
+Third-party material remains subject to its own notices and terms. This notice does not grant trademark rights, access to external services, or rights to separately stored private data and credentials. The separate private backup repository [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data) is outside the scope of this notice. Repository access is private. That setting does not reduce the rights of licensed recipients.

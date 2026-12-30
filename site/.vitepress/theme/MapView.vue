@@ -6,7 +6,7 @@ const tab=ref(0), current=ref('POST /api/v2/solve/stream'), query=ref(''), type=
 const entries=Object.keys(nodes).filter(k=>nodes[k][3]!=='流程')
 const filters=['接口','函数','前端','数据表']
 const matches=computed(()=>entries.filter(k=>nodes[k][3]===type.value&&nodes[k].slice(0,2).join(' ').toLowerCase().includes(query.value.toLowerCase())))
-const src=k=>'https://github.com/JackyHuo1982/StarPlus/blob/main/'+nodes[k][1]+'#L'+nodes[k][2]
+const src=k=>'https://github.com/JackyHuo1982/StarPlus-Installer/blob/main/'+nodes[k][1]+'#L'+nodes[k][2]
 const neighbors=out=>edges.filter(e=>e[out?0:1]===current.value).map(e=>[e[out?1:0],e[2]])
 function visit(k){current.value=k;type.value=nodes[k][3];query.value=''}
 const path=[['识别','POST /api/v2/solve/stream'],['图像资源','POST /api/v2/assets'],['文字重解','POST /api/v2/solve/text/stream'],['讲解','POST /api/v2/solve/step-explain/stream'],['语音','POST /api/v2/speech'],['题库','questions'],['错题本','user_mistakes'],['考点','exam_points']]
