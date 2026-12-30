@@ -177,9 +177,9 @@
 |GET|`/api/v2/atlas/exam-points`|`get_exam_point_starfield:298`|
 |GET|`/api/v2/atlas/knowledge-graph`|`get_knowledge_galaxy:532`|
 |GET|`/api/v2/atlas/knowledge-nodes/{node_id}/ancestors`|`get_knowledge_node_ancestors:918`|
-|GET|`/api/v2/questions`|`list_public_questions:970`|
-|GET|`/api/v2/questions/{question_id}`|`get_public_question_detail:1154`|
-|GET|`/api/v2/atlas/textbooks`|`list_textbook_catalog:1236`|
+|GET|`/api/v2/questions`|`list_public_questions:981`|
+|GET|`/api/v2/questions/{question_id}`|`get_public_question_detail:1171`|
+|GET|`/api/v2/atlas/textbooks`|`list_textbook_catalog:1253`|
 
 ## 错题本
 

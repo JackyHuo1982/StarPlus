@@ -15,3 +15,8 @@ No endorsement or warranty is implied.
 StarPlus 1.1.0 catalog.2 新增 52 道原创题及解析（CC BY-NC 4.0）。
 新增 RELATED 表示同章节学习关联，依据 K12-KGraph 的 appears_in 映射，非先修断言。
 教材仅含目录定位，不含教材正文、下载链接或个人笔记。
+
+StarPlus 1.1.0 catalog.4 保留原有教学数据署名与许可。修订题干 1 处，增补题型标签、跨学科复用组与相关考点。
+新增 48 份章节索引及教学关联取自并改编自 K12-KGraph 的 Book、Chapter、Section 和 appears_in 记录。
+https://huggingface.co/datasets/lhpku20010120/K12-KGraph/tree/main/K12-KGraph/subject_specific_KG
+图谱及其改编按 CC BY-NC-SA 4.0 共享。索引记录不是教材 PDF，不提供推测页码。RELATED 不表示先修。

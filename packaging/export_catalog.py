@@ -38,13 +38,21 @@ with connect_readonly() as db:
         mistakes={},papers=[],pendingVectors=[],
         indexes=[dict(zip(("name","model","dimensions","status"),r)) for r in rows(
             "select index_name,embedding_model,embedding_dim,status from retrieval_state where index_name in ('haystack_questions_vec','haystack_exam_points_vec')")])
-    for k,*fields in rows("select knowledge_id,edition,grade,volume,chapter_title,page_no from knowledge_textbook_refs join textbook_catalog on id=textbook_id"):
-        extra["nodes"][str(k)]["books"].append(" ".join(str(x) for x in fields if x))
+    for k,book,status,edition,grade,volume,chapter,page in rows(
+            "select knowledge_id,textbook_id,status_label,edition,grade,volume,chapter_title,page_no from knowledge_textbook_refs join textbook_catalog on id=textbook_id"):
+        if status=="K12-KGraph 章节索引":
+            name=("一二三四五六七八九"[grade-1]+"年级" if grade else "")+volume
+            label=f"K12-KGraph {edition} {name} {chapter}"
+        else:
+            label=" ".join(str(x) for x in (edition,grade,volume,chapter,page) if x)
+        extra["nodes"][str(k)]["books"].append(label)
     extra["original_ids"]=[str(r[0]) for r in db.execute("select id"+q+" and license_scope='starplus_original' order by id")]
     for index in extra["indexes"]:
         if not index["model"]:
             raise ValueError("Missing embedding identity. Verify the original model before export.")
-        index["provider"]=db.execute("select split_part(base_url,'/',3) from model_configs where role_key='embedding' and model_name=%s and enabled",(index["model"],)).fetchone()[0]
+        configured=db.execute("select split_part(base_url,'/',3) from model_configs where role_key='embedding' and model_name=%s and enabled",(index["model"],)).fetchone()
+        if not configured: raise ValueError("Missing configured embedding provider")
+        index["provider"]=configured[0]
     save("textbooks",dict(
         books=db.execute("select id,sha256,stage,subject,subject_label,grade,volume,edition,status_label,is_revised_2022,pages from textbook_catalog where id in (select textbook_id from knowledge_textbook_refs) order by id").fetchall(),
         refs=db.execute("select knowledge_id,textbook_id,chapter_title,page_no,match_method,match_score from knowledge_textbook_refs order by knowledge_id,textbook_id,chapter_title").fetchall()))
@@ -55,8 +63,10 @@ with connect_readonly() as db:
                " v where content_version=1 and v.id in (select id"+where+") order by 1")
         with db.cursor(name=short) as cur:
             cur.execute(sql)
+            count = 0
             chunk = bytearray()
             for i,(uid,raw) in enumerate(cur):
+                count += 1
                 if raw[:4]!=struct.pack(">hh",768,0):
                     raise ValueError("Unexpected dimensions")
                 chunk.extend(str(uid).encode("ascii")+struct.pack("<768f",*struct.unpack(">768f",raw[4:])))
@@ -65,4 +75,7 @@ with connect_readonly() as db:
                     chunk.clear()
             if chunk:
                 (out/f"{short}-{i//5000}.bin").write_bytes(chunk)
-            print(short,i+1)
+            expected=len(extra["versions" if short=="qv" else "points"])
+            if count==0 or count!=expected:
+                raise ValueError(f"Missing vectors for {short}: exported {count}, expected {expected}")
+            print(short,count)

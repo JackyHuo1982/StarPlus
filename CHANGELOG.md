@@ -2,6 +2,11 @@
 
 本记录区分源码快照、安装包标识和文档工作。没有根据文件时间推断已正式发布的版本。
 
+## v1.1.0-catalog.4 · HomeEdition
+
+- 保留应用版本 1.1.0，Android 内部码 13。新增 Windows 上一版增量更新及回退、教学库证据与图谱可达检查、双端草稿安装验收和软件物料清单。
+- [24 项核对表](site/release/catalog-4.md) · [数据报告](site/architecture/data-quality.md) · [已知限制](KNOWN_ISSUES.md)
+
 ## v1.1.0-catalog.3 · Apache-2.0
 
 - 项目自有代码、构建脚本和自有开发文档切换到 Apache-2.0。Windows 和 Android 交付许可原文，Android 试用版内部版本码 12。教学资料许可保持不变。
@@ -23,7 +28,7 @@
 - Windows 与 Android 显示版本统一。Android 内部版本码从 7 升至 8，沿用原签名时支持从历史 1.1.4 覆盖升级。
 - 统一 Windows 启动器，校验已有集群、种子、媒体和迁移。新增空库构建、隔离回归与安装检查。
 - Android 改进数值验算与签名检查。数据工具支持隔离恢复和增量备份，旧快照保存在本地加密备份中。
-- [分阶段核对清单](site/release/verification.md)记录适用范围和仍需外部验证的项目。
+- [分阶段核对清单](site/release/history-36.md)记录适用范围和仍需外部验证的项目。
 
 ## 历史文档评审
 

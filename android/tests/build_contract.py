@@ -47,7 +47,8 @@ for mode in sys.argv[1:]:
         entries=[i.orig_filename for i in apk.infolist() if not i.is_dir()]
         assert all("\\" not in name for name in entries)
         assert len(entries)==len(set(entries))
-        assert sorted(k[7:] for k in entries if k.startswith('assets/')) == sorted(names)
+        assert sorted(k[7:] for k in entries if k.startswith('assets/')) == sorted(names+['StarPlus.LICENSE'])
+        assert apk.read('assets/StarPlus.LICENSE') == (ANDROID.parent/'LICENSE').read_bytes()
         assert all("assets/"+font in entries for font in fonts)
         for name in names:
             assert apk.read('assets/' + name) == (assets / name).read_bytes(), name

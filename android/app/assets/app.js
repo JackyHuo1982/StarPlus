@@ -55,7 +55,7 @@ function home(){
  frame('home','', '<section class="hero">'+art+'<div class="label">✦　STARPLUS</div><h1>拍照辅导</h1><p>一步一步，把问题想明白'+B('mt:direct','文字辅导 ›','link compact sp-direct')+'</p>'+row(B('camera',icon('camera')+'拍一道题')+B('gallery',icon('image')+'从相册选'))+'</section><div class="shorts">'+[['paper','paper','整卷识题','#e2edff','#235ee7'],['mistakes','mistake','错题本','#ffeddc','#c66516'],['points','star','考点星空','#eee8ff','#744add'],['nodes','nodes','知识星河','#d9f4f3','#008782']].map(([k,i,t,b,c])=>B(k,'<i style="--bg:'+b+';--fg:'+c+'">'+icon(i,25)+'</i>'+t)).join('')+'</div>'+
  (cfg.vision?(window.Learn?.home?.()||'')+title('最近学习',B('history','全部 '+icon('right',15),'link compact'))+card(items.length?items.map(summary).join(''):'<p class="empty sub">拍一道题，解题步骤会保存在这里。</p>','list'):(cfg.samples?card('<h2>先试一道题</h2><p class="hint">离线浏览公共题库、答案与解析。</p>'+B('library','浏览公共题库','primary wide')):'')+card('<h2>启用独立辅导</h2><p class="hint">请家长先设置管理码，再配置视觉感知、文字求解、图文求解三个模型，或导入家庭数据包。</p>'+B('mt:parent','家长后台','primary wide'))))}
 function settings(){
- frame('settings','我的辅导',card('<div class="brand"><img src="logo.svg" alt="">星奕辅导</div><p class="hint">Android 安装版 · 1.1.0（8）</p>'+['vision','coach','diagram','embedding','voice'].map((k,i)=>'<div class="divider"></div><small>'+['视觉感知','文字求解','图文求解','考点向量','教师语音'][i]+'</small><p>'+esc(cfg[k]||'未配置')+'</p>').join(''))+card('<h3>家庭数据</h3><p class="hint">'+(cfg.emptyProfile?'当前使用独立配置。':'已加载家庭数据。')+'如需更新模型、公共题库及电脑记录快照，可另选 .spx 文件。手机新增记录独立保存。题图与题干会发送给已配置的模型，可能消耗账户额度。</p>'+B('mt:parent','家长后台','primary wide')+row(B('mt:theme','切换纸感 / 深空','soft')+B('mt:tools','辅导工具','soft'))+B('mt:recent','最近任务','link wide')+'<p class="hint">仅供家庭非商业学习使用。题库与知识资料含 cn-math-taxonomy、K12-KGraph、China-Textbook-New 和 k12-question-bank。原资料版权归相应作者和出版社。</p><details><summary>开源组件许可</summary><div id="licenses"></div></details>'))}
+ frame('settings','我的辅导',card('<div class="brand"><img src="logo.svg" alt="">星奕辅导</div><p class="hint">Android 安装版 · 1.1.0（8）'+(cfg.catalog?' · 教学库 '+esc(cfg.catalog):'')+'</p>'+['vision','coach','diagram','embedding','voice'].map((k,i)=>'<div class="divider"></div><small>'+['视觉感知','文字求解','图文求解','考点向量','教师语音'][i]+'</small><p>'+esc(cfg[k]||'未配置')+'</p>').join(''))+card('<h3>家庭数据</h3><p class="hint">'+(cfg.emptyProfile?'当前使用独立配置。':'已加载家庭数据。')+'如需更新模型、公共题库及电脑记录快照，可另选 .spx 文件。手机新增记录独立保存。题图与题干会发送给已配置的模型，可能消耗账户额度。</p>'+B('mt:parent','家长后台','primary wide')+row(B('mt:theme','切换纸感 / 深空','soft')+B('mt:tools','辅导工具','soft'))+B('mt:recent','最近任务','link wide')+'<p class="hint">仅供家庭非商业学习使用。题库与知识资料含 cn-math-taxonomy、K12-KGraph、China-Textbook-New 和 k12-question-bank。原资料版权归相应作者和出版社。</p><details><summary>开源组件许可</summary><div id="licenses"></div></details>'))}
 async function collection(page){
  if(!cfg.vision&&!(cfg.samples&&['library','knowledge','points','nodes'].includes(page)))return settings();
  if(page==='knowledge'){frame(page,'探索',row(B('points',icon('star',26)+'<b>考点星空</b><small>标准考点与易错点</small>','card tile')+B('nodes',icon('nodes',26)+'<b>知识星河</b><small>知识关系与先修路径</small>','card tile'))+title('按学科查看')+card(Object.entries(subjects).map(([k,s])=>B('subject:'+k,'<span class="badge">'+s[0]+'</span><b class="grow">'+s+'</b>'+icon('right',16),'item')).join(''),'list'));return}
@@ -68,7 +68,7 @@ async function collection(page){
  if(miss[id]===false)continue;
  const q=bank.find(x=>x[0]===qid);list.push({id,meta:{stem_md:stem||q?.[3]||'历史错题',subject:q?.[1],grade:q?.[2]},steps:q?.[5]?[q[5]]:[],answer:q?.[4],date:'电脑错题'})}}
  }else list=await ref(page==='library'?'bank':page);
- const isNode=page==='nodes';
+ const isNode=page==='nodes',tasks=page==='library'?(await ref('extra')).task_types:null;
  frame(page,({library:'题库',history:'学习记录',saved:'我的题库',mistakes:'错题本',points:'考点星空',nodes:'知识星河'})[page],
  (['library','saved','mistakes'].includes(page)?'<div class="tabs">'+[['library','公共题库'],['saved','我的题库'],['mistakes','错题本']].map(([k,t])=>B(k,t,page===k?'on':'')).join('')+'</div>':'')+
  '<input id="search" type="search" placeholder="搜索'+list.length+' 条内容">'+(!records?'<div id="filters" class="tabs" style="margin-top:10px"></div>':'')+'<div id="results"></div>'+B('more','查看更多','soft wide'));
@@ -78,7 +78,7 @@ async function collection(page){
  const txt=$('#search').value.trim().toLowerCase();
  const data=list.filter(x=>(records||!subject||x[isNode?2:1]===subject)&&(!txt||String(records?x.meta.stem_md:x[isNode?1:3]).toLowerCase().includes(txt)));
  const shown=data.slice(0,limit);items=records?shown:[];details=records?[]:shown;
- $('#results').innerHTML=card(shown.length?shown.map((r,i)=>records?summary(r,i):B('detail:'+i,'<div class="grow"><small>'+esc((grades[r[isNode?3:2]]||'')+(subjects[r[isNode?2:1]]||''))+'</small><b>'+esc(preview(r[isNode?1:3]).slice(0,70))+'</b></div>'+icon('right',16),'item')).join(''):'<p class="empty sub">暂时没有内容</p>','list');
+ $('#results').innerHTML=card(shown.length?shown.map((r,i)=>records?summary(r,i):B('detail:'+i,'<div class="grow"><small>'+esc((grades[r[isNode?3:2]]||'')+(subjects[r[isNode?2:1]]||'')+(tasks?.[r[0]]?' · '+Learn.typeLabel(tasks[r[0]]):''))+'</small><b>'+esc(preview(r[isNode?1:3]).slice(0,70))+'</b></div>'+icon('right',16),'item')).join(''):'<p class="empty sub">暂时没有内容</p>','list');
  $('[data-do=more]').hidden=shown.length>=data.length;$('[data-do=more]').onclick=()=>run(limit+25)}
  $('#search').oninput=()=>run();if(!records)$('#filters').onclick=e=>{let k=e.target.dataset.do?.split(':')[1];if(k){subject=k==='all'?'':k;run();$('[data-do="filter:'+k+'"]').scrollIntoView({block:'nearest',inline:'nearest'})}};run()
 }
@@ -632,10 +632,10 @@ document.addEventListener('click',async e=>{
  case 'settings':settings();{
   const target=$('#licenses');if(target)target.parentElement.ontoggle=async()=>{
    if(!target.parentElement?.open||target.textContent)return;
-   for(const f of ['katex','marked','purify','jsQR','solver-poster']){
+   for(const f of ['StarPlus',...(cfg.catalog?['catalog/NOTICE.txt']:[]),'katex','marked','purify','jsQR','solver-poster']){
     const item=document.createElement('details'),title=document.createElement('summary'),body=document.createElement('p');
-    title.textContent=f;item.append(title,body);target.append(item);
-    try{const res=await fetch('/'+f+'.LICENSE');if(!res.ok)throw Error();body.textContent=await res.text()}catch{body.textContent='许可文件读取失败'}
+    title.textContent=f==='StarPlus'?'StarPlus · Apache-2.0':f==='catalog/NOTICE.txt'?'教学数据署名与许可':f;item.append(title,body);target.append(item);
+    try{const res=await fetch('/'+f+(f.endsWith('.txt')?'':'.LICENSE'));if(!res.ok)throw Error();body.textContent=await res.text()}catch{body.textContent='许可文件读取失败'}
    }
   }
  }break;

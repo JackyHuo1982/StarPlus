@@ -55,7 +55,7 @@ flowchart TD
 
 **Windows** 由 `packaging/clean.py --home` 写入 launcher/catalog 和导入器，首次建库迁移完成后执行批量导入。保留安装中断标记供重试。私人迁移包使用 `windows/mobile.iss` 与私有配置。历史增量更新使用 `windows/update13.iss`，仅支持指定当前用户版本，不能替代新装程序。
 
-**Android** 使用 javac、D8、AAPT2 和 jar 构建。HomeEdition 在临时 Manifest 设置内部版本码 12，试用签名与私人签名分开。应用由 CatalogUpgrade 判断原基础资料是否可迁移，先准备替换目录，再切换和校验。旧示例库保留 18 道额外题。导入私人家庭快照或未知版本的本地库时不自动覆盖。
+**Android** 使用 javac、D8、AAPT2 和 jar 构建。HomeEdition 在临时 Manifest 设置内部版本码 13，试用签名与私人签名分开。应用由 CatalogUpgrade 判断原基础资料是否可迁移，先准备替换目录，再切换和校验。旧示例库保留 18 道额外题。导入私人家庭快照或未知版本的本地库时不自动覆盖。
 
 **分发控制**　只有经过核对的 HomeEdition 才进入本次私有发布。独立保管旧版私人安装包、加密配置和签名。应用源码许可与非商业教学数据许可分别适用。公开分发前另行核对资料和授权。
 

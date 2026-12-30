@@ -462,11 +462,13 @@ function mergePC(){
  commit(c);pcPending=null;own.push(...records);restoreLinks(all(),{});save();dlg.close();toast('已合并电脑数据，新增题目可在题库管理中同步索引');
 }
 function backupPage(){
+ const storage=call('catalogStorage');
+ const backups=storage.copies?card('<h3>教学库恢复副本</h3>'+hint('本机共 '+storage.copies+' 份。始终保留最近一份、家庭配置与学习记录。')+(storage.bytes?btn('pruneCatalog','清理旧试用库资源（至多 '+(storage.bytes/1048576).toFixed(1)+' MB）') : '')):'';
  return card('<h3>安卓家庭备份</h3>'+hint('导出加密 .spab 文件，用于安卓家庭版。完整包包含模型密钥，不含家长管理码。请单独保存密码。')+form(menu('kind','范围',kinds,'study')+field('password','独立备份密码（至少 10 位）','','password')+field('confirm','再次输入密码','','password')+btn('backup','保存加密备份','primary wide')))+
  card('<h3>预览和恢复</h3>'+hint('合并安卓记录和缺失的文件，冲突时保留本机值。电脑备份请使用下方单独入口。')+
  form(field('password','备份密码','','password')+btn('restore','选择 .spab 并检查','soft wide')))+
  card('<h3>导入电脑 .spbk 备份</h3>'+hint('支持已发布题目、考点、知识关系、错题和解答文本。附件、密钥、向量与其他管理数据不会覆盖或导入。限 96 MB。')+form(field('pcpass','电脑备份密码','','password')+'<label>选择 .spbk 预览<input type="file" id="pcBackup"></label>'))+
- card('<h3>更新家庭快照</h3>'+hint('替换模型配置、题库与原电脑记录快照。手机新增记录独立保存。更换前请先备份。')+btn('spx','选择 .spx 文件'));
+ backups+card('<h3>更新家庭快照</h3>'+hint('替换模型配置、题库与原电脑记录快照。手机新增记录独立保存。更换前请先备份。')+btn('spx','选择 .spx 文件'));
 }
 function snapshot(kind){
  const study=kind==='full'||kind==='study',local={};
@@ -625,6 +627,8 @@ async function action(el){
   case 'cancelPC':pcPending=null;dlg.close();return;
   case 'apply':call('confirm');dlg.close();return;
   case 'discard':call('discard');dlg.close();return;
+  case 'pruneCatalog':modal('清理旧教学库','<div class="pa">'+hint('仅清理已识别的旧试用数据文件。保留最近一份恢复副本，不删除学习记录、配置和家庭快照。')+line(btn('discard','取消'),btn('pruneConfirmed','确认清理','primary'))+'</div>');return;
+  case 'pruneConfirmed':{const r=call('catalogStorage',{clean:true});dlg.close();toast('已释放 '+(r.bytes/1048576).toFixed(1)+' MB');return render()}
   case 'spx':modal('替换家庭快照','<div class="pa">'+hint('将替换已有模型配置与电脑版数据快照。确认已备份后再继续。')+btn('spxConfirmed','继续选文件','primary wide')+'</div>');return;
   case 'spxConfirmed':dlg.close();Phone.pick('import');return;
  }

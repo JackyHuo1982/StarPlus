@@ -1,30 +1,38 @@
 {
+  "catalog": "catalog.4",
   "counts": {
     "bank": 14272,
     "points": 3767,
     "nodes": 12100,
-    "edges": 15645,
-    "links": 14272,
+    "edges": 16241,
+    "links": 14380,
     "map": 3767
   },
+  "resources": {
+    "books": 131,
+    "refs": 10065,
+    "originals": 52,
+    "topics": 1047
+  },
   "sha256": {
-    "NOTICE.txt": "53e57a34f544f0f03e2cf0fd56aaa68f81c2e0a3737954a40a5adbcc274bcef7",
-    "bank.json": "5c9c49b884ef08a13af1cc10385541013420d42347993a9394b2227cb1097c90",
-    "detail.json": "7ce096416a1cbad3bd1d81e175e29d5a8c157e3c77bb09dff02f2b709ae8a3a3",
-    "edges.json": "10e78b2501e30d5d15f07192e127602298f9bde0f3d65ed2519f5f2f6b7226a0",
-    "extra.json": "308c2700deccb657e53ef34e524fe27f6c0b81ff1308aee084586ff48f9e68d9",
-    "levels.json": "f872b25b22963555c3c0afa36f22b97193e47a20c296145f2d0c271fb1d0bfdb",
-    "links.json": "0acc4a1bcb4d9365035e38e9e92f8d1416fd7a6cc980d0cea03d65c8a4629a31",
-    "map.json": "f33a8b152ce0c3380aa61305a98bc8ded7760a6667c1b32f46b532aa9a5772c5",
-    "nodes.json": "38579ec0bdbe2c47b8659b874c7529a3871019b2a45d732855625c41105c17d4",
-    "point_text.json": "613b829b4d90335d8eb7e4ea8e63f367daccccdf851244e8debfa4f7d76c6278",
+    "bank.json": "efdd8837afb83a956115067b489d9e294d61c45ce787f070b14f9a4ba6192b96",
     "points.json": "4fc333fcef6d0f0960e9eaa4a8bbfc6e79a65d506196ef495ae82ecd0430ddd9",
-    "pv-0.bin": "7e20faf99b3d338009aec3bfb4d9624c6f998e6d6d28c724f775d6960a1ab904",
-    "qv-0.bin": "afa9265e623ecbfbec7a5396ae9ef45cdbf0af51774ba23fc0be1f12950b63c3",
+    "nodes.json": "38579ec0bdbe2c47b8659b874c7529a3871019b2a45d732855625c41105c17d4",
+    "edges.json": "c1617bdee3ad5e9b4a482b370d582627789200348b1df1ba4d8af03add8e7437",
+    "links.json": "f685cad6d4d5c4ed9a51720d63b9a99cf3f56110b135efa879c5ae9f8d465023",
+    "map.json": "f33a8b152ce0c3380aa61305a98bc8ded7760a6667c1b32f46b532aa9a5772c5",
+    "detail.json": "74dd09f1e8a97c6cc6bb8281463f5e7d20b2ea1063738d982c8954c08b987a0e",
+    "levels.json": "f872b25b22963555c3c0afa36f22b97193e47a20c296145f2d0c271fb1d0bfdb",
+    "weights.json": "2ab845abf64a240e798d55cb5a3912101ccef497b7fe3aeb1edcf197ce7de268",
+    "point_text.json": "613b829b4d90335d8eb7e4ea8e63f367daccccdf851244e8debfa4f7d76c6278",
+    "textbooks.json": "559f451c126a414e42de3b18894e80d398e322f01ebc33a6da2c24d4d295d57f",
+    "extra.json": "619efdef5ff776b67fc9424e76815660ba5ec453172f047c238dc66c82b326f5",
+    "NOTICE.txt": "edc4b849cfd0dd3cd6f3b9c6df575b2b84bdd2afd3ab51020cd283729d003783",
+    "topic-evidence.json": "6633f5ffa57dc286f508834a6fbe5abe9dfa924dd21ba8dddde867c2edb7f728",
+    "quality-evidence.json": "8d0eb93e50dd24f5ca9f76357fdf69e4a1825d020c51700608265e4c6d248ec5",
+    "qv-0.bin": "fb796491ed3e4a79a2e1b9d9c453d64783e6cdccc1089f64d0120c386522506f",
     "qv-1.bin": "fc6bd583f7f7a9ca36a0fb8b7013571ce22f1893733a915b8470d43fb21fdef7",
     "qv-2.bin": "bdbed3a3e2999a2652c5a5268d0f38de1aad16ad74a3765643bc46e48dba5cce",
-    "textbooks.json": "69bd69321b5fa42153408ec05b388828deb91a36ba72fa4cebeb3e6766675094",
-    "topic-evidence.json": "6633f5ffa57dc286f508834a6fbe5abe9dfa924dd21ba8dddde867c2edb7f728",
-    "weights.json": "182188f573cd7eb944bafd4772eff54a40083390fa2236f558debe180e71f246"
+    "pv-0.bin": "7e20faf99b3d338009aec3bfb4d9624c6f998e6d6d28c724f775d6960a1ab904"
   }
 }

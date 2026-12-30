@@ -1494,7 +1494,7 @@ export function initAtlasAndQbank({
               <div class="qbank-card-meta">
                 <span class="tag tag-subject">${escapeHtml(subjectName(q.subject))}</span>
                 <span class="tag tag-grade">${escapeHtml(gradeName(q.grade_level))}</span>
-                <span class="tag">${escapeHtml(typeName(q.question_type))}</span>
+                <span class="tag">${escapeHtml(typeName(q.task_type || q.question_type))}</span>
                 <span class="qb-diff-chip d${diffLv}" title="难度 ${diffLv}/5">${diffLabel(diffLv)}</span>
                 ${q.grade_detail ? `<span class="qbank-detail-tag">${escapeHtml(q.grade_detail)}</span>` : ''}
               </div>
@@ -2281,7 +2281,7 @@ export function initAtlasAndQbank({
             : '🚀 沉浸演练舱';
     }
     if (els.qbPodTitle) {
-      els.qbPodTitle.textContent = `${subjectName(q.subject)} · ${gradeName(q.grade_level)} · ${typeName(q.question_type)}`;
+      els.qbPodTitle.textContent = `${subjectName(q.subject)} · ${gradeName(q.grade_level)} · ${typeName(q.task_type || q.question_type)}`;
     }
     if (els.qbPodSprintBar) {
       els.qbPodSprintBar.classList.toggle('hidden', podState.mode !== 'sprint');
@@ -2294,7 +2294,7 @@ export function initAtlasAndQbank({
       els.qbPodMeta.innerHTML = `
         <span class="tag tag-subject">${escapeHtml(subjectName(q.subject))}</span>
         <span class="tag tag-grade">${escapeHtml(gradeName(q.grade_level))}</span>
-        <span class="tag">${escapeHtml(typeName(q.question_type))}</span>
+        <span class="tag">${escapeHtml(typeName(q.task_type || q.question_type))}</span>
         <span class="qb-diff-chip d${diffLv}">${diffLabel(diffLv)}</span>
         ${q.grade_detail ? `<span class="qbank-detail-tag">${escapeHtml(q.grade_detail)}</span>` : ''}
       `;

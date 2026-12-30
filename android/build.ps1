@@ -68,11 +68,15 @@ try {
   Check-ExitCode
   $apk="$PSScriptRoot/release/StarPlus-V1.1.0-HomeEdition-Android.apk"
   $manifest="$work/AndroidManifest.xml"
-  [void]$meta.SetAttribute('versionCode','http://schemas.android.com/apk/res/android','12')
+  $edition=Get-Content -Raw "$PSScriptRoot/../release/edition.json" | ConvertFrom-Json
+  if($edition.version -ne $meta.versionName -or $edition.android_code -le 12){throw 'Invalid edition release'}
+  & $Python -B "$PSScriptRoot/catalog_release.py" "$work/teaching/assets/catalog" "$work/assets/catalog.properties"
+  Check-ExitCode
+  [void]$meta.SetAttribute('versionCode','http://schemas.android.com/apk/res/android',[string]$edition.android_code)
   [IO.File]::WriteAllText("$work/assets/legacy-points.json",'{}')
   $meta.OwnerDocument.Save($manifest)
   $js="$work/assets/app.js"
-  $content=[IO.File]::ReadAllText($js).Replace('1.1.0（8）','1.1.0（12）')
+  $content=[IO.File]::ReadAllText($js).Replace('1.1.0（8）',"$($edition.version)（$($edition.android_code)）")
   [IO.File]::WriteAllText($js,$content)
  }
  javac -sourcepath "$work/classes" -encoding UTF-8 -source 8 -target 8 -bootclasspath "$sdk/core-lambda-stubs.jar;$android" -d "$work/classes" @(Get-ChildItem "$PSScriptRoot/app/*.java" | ForEach-Object {$_.FullName})

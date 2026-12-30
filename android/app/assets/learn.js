@@ -9,7 +9,7 @@ const id=()=>crypto.randomUUID?.()||'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.repla
 const btn=(k,t,c='soft',v='')=>'<button class="lr-btn '+c+'" data-lr="'+e(k)+'" data-v="'+e(v)+'">'+t+'</button>';
 const grid=x=>'<div class="lr-grid">'+x+'</div>',bar=x=>'<div class="lr-bar">'+x+'</div>';
 const select=(k,obj,v='')=>'<select aria-label="'+e(Object.values(obj)[0])+'" id="lr-'+k+'">'+Object.entries(obj).map(([a,b])=>'<option value="'+e(a)+'" '+(String(v)===a?'selected':'')+'>'+e(b)+'</option>').join('')+'</select>';
-const types={choice:'选择题',fill:'填空题',calculation:'计算题',proof:'证明题',general:'解答题'},lev={1:'入门',2:'基础',3:'标准',4:'挑战',5:'压轴'};
+const types={equation:'方程题',application:'应用题',solution:'解答题',choice:'选择题',fill:'填空题',calculation:'计算题',proof:'证明题',general:'解答题'},lev={1:'入门',2:'基础',3:'标准',4:'挑战',5:'压轴'};
 const label=k=>types[k]||k||'综合题',rank=q=>Number(db.extra.difficulty?.[q.id]||db.extra.difficulty?.[q.qid])||({easy:1,medium:3,hard:5}[q.difficulty]||+q.difficulty||0);
 let db,loading,profiles,events,variants,exams,ctx,pod,review,star,libraryResume,focus,track=0;
 function invalidate(){db=loading=undefined;profiles=read('profiles',{});events=read('events',[]);variants=read('variants',[]);exams=read('exams',{})}
@@ -34,7 +34,7 @@ async function init(){
  loading=(async()=>{
  let [bank,points,nodes,links,map,edges,mistakes,extra]=await Promise.all(['bank','points','nodes','links','map','edges','mistakes','extra'].map(k=>ref(k).catch(err=>{if(k==='extra')return {};throw err})));
  let qp=group(links,0,1),P=lookup(points);
- const records=bank.map(r=>{let q=bankRecord(r);q.pointIds=qp.get(q.id)||[];q.points=q.pointIds.map(i=>P.get(i)?.[3]).filter(Boolean);return q});
+ const records=bank.map(r=>{let q=bankRecord(r);q.taskType=extra.task_types?.[q.id];q.pointIds=qp.get(q.id)||[];q.points=q.pointIds.map(i=>P.get(i)?.[3]).filter(Boolean);return q});
  const data={extra,bank:records,points,nodes,edges,mistakes,Q:new Map(records.map(q=>[q.id,q])),P,N:lookup(nodes),qp,pq:group(links,1,0),pn:group(map,0,1),np:group(map,1,0),to:group(edges,1),from:group(edges,0)};
  db=data;loading=null;return data
  })();try{return await loading}catch(err){loading=null;throw err}
@@ -301,7 +301,7 @@ function listItems(c){
    const s=graphScores(scores,node,k);r.mastery_status=s?(s.score>=80?'mastered':'weak'):'';r.learningColor=s?(s.score>=80?'#72f2be':'#ff996a'):'';
    if(f.study&&r.mastery_status!==f.study)continue
   }else{
-   if(f.type&&x.question_type!==f.type||f.difficulty&&rank(r)!==Number(f.difficulty)||lock&&!byTopic(r,lock))continue;
+   if(f.type&&x.question_type!==f.type&&r.taskType!==f.type||f.difficulty&&rank(r)!==Number(f.difficulty)||lock&&!byTopic(r,lock))continue;
    if(f.passed&&!profiles[k]?.passed)continue;
    let notes='';
    if(page==='mistakes'){
@@ -327,7 +327,7 @@ function results(c,extend=false){
  closeSky();
  html=card(a.length?a.slice(0,c.limit).map((r,i)=>{
  let x=r.meta||r;
- const sub=[grades[x.grade||x.grade_level],subjects[x.subject],c.atlas?(c.node?nodeTypes[x.node_type]:null):m?summaryStats(r):(rank(r)?'★ '+rank(r):'')+(profiles[r.id]?.passed?' · 已斩获':'')].filter(Boolean).join(' · ');
+ const sub=[grades[x.grade||x.grade_level],subjects[x.subject],!c.atlas&&r.taskType?label(r.taskType):'',c.atlas?(c.node?nodeTypes[x.node_type]:null):m?summaryStats(r):(rank(r)?'★ '+rank(r):'')+(profiles[r.id]?.passed?' · 已斩获':'')].filter(Boolean).join(' · ');
  return '<div class="lr-entry">'+(m?'<input class="lr-check" aria-label="选择第'+(i+1)+'题" type="checkbox" data-mid="'+e(r.id)+'" '+(c.ids.has(r.id)?'checked':'')+'>':'')+btn('item','<span class="grow"><small>'+e(sub)+'</small><b>'+e(preview(c.atlas?r.name:x.stem_md).slice(0,90))+'</b></span>'+icon('right',16),'item',i)+'</div>'
  }).join(''):'<p class="empty sub">没有对应记录</p>','list')+(a.length>c.limit?btn('nextPage','查看更多','soft wide'):'')
  }
@@ -340,7 +340,7 @@ function browse(page,opt={}){
  const list=m?mistakeList():db.bank;
  if(node)fields+=filter('type','全部类型',nodeTypes,f.type);
  if(atlas)fields+=filter('study','学习状态',{weak:'待巩固',mastered:'已掌握'},f.study)+select('scale',{120:'120 颗星',300:'300 颗星',600:'600 颗星',1200:'1200 颗星',...(node?{5000:'5000 个节点'}:{})},f.scale||300);
- else fields+=filter('type','全部题型',entries(list.map(q=>q.meta.question_type)),f.type)+filter('difficulty','全部难度',lev,f.difficulty);
+ else fields+=filter('type','全部题型',entries(list.flatMap(q=>[q.meta.question_type,q.taskType])),f.type)+filter('difficulty','全部难度',lev,f.difficulty);
  if(b)fields+=filter('order','默认排序',{up:'难度爬坡',down:'压轴优先'},f.order)+filter('passed','全部进度',{yes:'已斩获'},f.passed);
  if(m)fields+=filter('study','掌握程度',{weak:'未掌握',medium:'巩固中',mastered:'已掌握'},f.study)+filter('when','复习计划',{due:'已到期',later:'未到期'},f.when)+filter('cause','错因',entries([...causes,...list.map(q=>stat(q).cause)]),f.cause)+filter('parts','小问',{yes:'含小问'},f.parts)+filter('fb','理解反馈',status,f.fb)+filter('wrong','错次下限',{1:'至少 1 次',2:'至少 2 次',3:'至少 3 次'},f.wrong)+'<label>起始日期<input id="lr-date" type="date" value="'+e(f.date)+'"></label>';
  let head=atlas?grid(btn('toggleSky',c.sky?'切换列表':node?'进入三维星河':'进入三维星云','primary')+btn('other',node?'考点星空':'知识星河')):'<div class="tabs">'+['library','saved','mistakes'].map(k=>B(k,names[k]||'我的题库',k===page?'on':'')).join('')+'</div>';
@@ -375,7 +375,7 @@ detail=async function(r,kind){
  if(['points','nodes'].includes(kind))return describe(kind,r[0]);
  return originalDetail(r,kind)
 };
-function labelRows(q){return [grades[q.meta.grade],subjects[q.meta.subject],label(q.meta.question_type),lev[rank(q)]].filter(Boolean).map(pill).join('')}
+function labelRows(q){return [grades[q.meta.grade],subjects[q.meta.subject],label(q.meta.question_type),q.taskType&&label(q.taskType)!==label(q.meta.question_type)?label(q.taskType):'',lev[rank(q)]].filter(Boolean).map(pill).join('')}
 function photoHtml(q){const src=source(q);return src?'<img class="photo" alt="题图" src="'+e(src)+'">':''}
 const runLabels={completed:'已完成',needs_confirmation:'待确认',cancelled:'已取消',failed:'失败',fanning_out:'已中断'};
 function archive(){
@@ -776,5 +776,5 @@ document.addEventListener('click',ev=>{
  if(pod)cancelTutor(pod.states[pod.index]);ctx=pod=review=null;closeSky()
  }
 },true);
-window.Learn={ready:init,pointIdFor,home:homeWidget,invalidate,feedback,miss:markMiss,practice,asked:q=>log('ask',q),reports,examScan,back:goBack,examCall,media,escape:e,render:renderStemHtml};
+window.Learn={typeLabel:label,ready:init,pointIdFor,home:homeWidget,invalidate,feedback,miss:markMiss,practice,asked:q=>log('ask',q),reports,examScan,back:goBack,examCall,media,escape:e,render:renderStemHtml};
 })();

@@ -86,7 +86,10 @@ public class Main extends Activity {
   boolean trial=cfg!=null&&cfg.optBoolean("emptyProfile");
   upgrading=cfg!=null&&!trial&&originalFamily();
   if(CatalogUpgrade.eligible(data,trial))try(ZipFile apk=new ZipFile(getPackageCodePath())){
-   refreshing=CatalogUpgrade.bundled(apk);
+   if(CatalogUpgrade.bundled(apk)){
+    refreshing=!CatalogUpgrade.matches(data,CatalogUpgrade.revision(apk));
+    if(!refreshing)CatalogUpgrade.syncNotice(apk,data);
+   }
   }}catch(Exception e){toast("家庭配置暂时无法读取");}
  getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);web=new WebView(this);setContentView(web);
  View container=(View)web.getParent();container.setOnApplyWindowInsetsListener((v,i)->{v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());return i.consumeSystemWindowInsets();});
@@ -237,30 +240,42 @@ public class Main extends Activity {
  void refreshCatalog()throws Exception{
   if(!CatalogUpgrade.eligible(data,cfg!=null&&cfg.optBoolean("emptyProfile")))return;
   String id=CatalogUpgrade.identity(data);
-  boolean examples=CatalogUpgrade.EXAMPLES.equals(id);
+  boolean merged=CatalogUpgrade.V11_EXAMPLES.equals(id);
+  boolean examples=CatalogUpgrade.EXAMPLES.equals(id)||merged;
   // Never replace a restored bank, imported family snapshot or user-edited base.
-  if(!examples&&!CatalogUpgrade.EMPTY.equals(id)&&!CatalogUpgrade.V10.equals(id))return;
+  if(!CatalogUpgrade.recognized(id))return;
   File stage=new File(getFilesDir(),"catalog-stage");
   clear(stage);
   if(!stage.mkdir())throw new IOException();
   try(ZipFile apk=new ZipFile(getPackageCodePath())){
+   String revision=CatalogUpgrade.revision(apk);
+   if(revision.endsWith(" "+id)){
+    CatalogUpgrade.syncNotice(apk,data);
+    write(new File(data,CatalogUpgrade.MARKER),revision.getBytes(UTF_8));
+    return;
+   }
    CatalogUpgrade.extract(apk,stage);
    File[] files=data.listFiles();
    if(files==null)throw new IOException();
    for(File src:files){
+    if(src.getName().equals("catalog-11"))continue;
     File dest=new File(stage,src.getName());
     if(!dest.exists())Files.copy(src.toPath(),dest.toPath());
    }
    if(examples){
-    for(String key:new String[]{"bank","points","nodes","links","map","edges"})
-     CatalogUpgrade.appendRows(new File(stage,key),new File(data,key));
+    for(int j=0;j<CatalogUpgrade.V11_LENGTHS.length;j++){
+     String key=CatalogUpgrade.FILES[j];
+     CatalogUpgrade.appendRows(new File(stage,key),new File(data,key),merged?CatalogUpgrade.V11_LENGTHS[j]-1:0);
+    }
     JSONObject old=new JSONObject(new String(Files.readAllBytes(new File(data,"extra").toPath()),UTF_8));
     File extraFile=new File(stage,"extra");
     JSONObject extra=new JSONObject(new String(Files.readAllBytes(extraFile.toPath()),UTF_8));
     for(String key:new String[]{"difficulty","points","nodes"}){
      JSONObject rows=old.getJSONObject(key);
      for(Iterator<String> it=rows.keys();it.hasNext();){
-      String k=it.next();extra.getJSONObject(key).put(k,rows.get(k));
+      String k=it.next();
+      if(extra.getJSONObject(key).has(k))continue;
+      extra.getJSONObject(key).put(k,rows.get(k));
       if(key.equals("difficulty"))extra.getJSONObject("versions").put(k,1);
      }
     }
@@ -273,7 +288,7 @@ public class Main extends Activity {
    CatalogUpgrade.swap(data,stage,previous);
    cfg=verified;cachedSpace=null;scopes.clear();
    // The new directory is active; retain the old, immutable trial catalog for local recovery.
-   previous.renameTo(new File(getFilesDir(),"catalog-before-11-"+System.currentTimeMillis()));
+   previous.renameTo(new File(getFilesDir(),"catalog-before-"+revision.split(" ")[0].substring(8)+"-"+System.currentTimeMillis()));
   }finally{clear(stage);}
  }
  void setup(){
@@ -375,6 +390,8 @@ public class Main extends Activity {
  @JavascriptInterface public String info(){JSONObject config=cfg;if(config==null||upgrading||refreshing)return "{}";
  try{JSONObject o=new JSONObject();for(String role:new String[]{"vision","diagram","coach","embedding"})o.put(role,config.getJSONObject(role).getString("model"));
  JSONObject sp=config.getJSONObject("speech");
+ File editionFile=new File(data,CatalogUpgrade.MARKER);
+ if(editionFile.isFile()&&editionFile.length()<256)o.put("catalog",new String(Files.readAllBytes(editionFile.toPath()),UTF_8).split(" ")[0]);
  o.put("initialized",true).put("samples",config.optBoolean("samples")||new File(data,CatalogUpgrade.MARKER).isFile()).put("emptyProfile",config.optBoolean("emptyProfile"));
  if(config.optBoolean("emptyProfile"))for(String role:new String[]{"vision","coach","diagram"}){
   JSONObject model=config.getJSONObject(role);
@@ -552,16 +569,25 @@ public class Main extends Activity {
    // Older packaged snapshots have a single shared embedding configuration.
    // One table may omit its model; conflicting or unknown metadata is never searched.
    JSONArray indexes=new JSONObject(new String(read(new FileInputStream(new File(data,"extra")),32000000),UTF_8)).getJSONArray("indexes");
-   String name="";
+   String name="",space="";
+   Set<String> tables=new HashSet<>();
+   boolean current=new File(data,CatalogUpgrade.MARKER).isFile();
    for(int i=0;i<indexes.length();i++){
     JSONObject row=indexes.getJSONObject(i);
     if(row.getInt("dimensions")!=768||!"ready".equals(row.getString("status")))return "";
     String m=row.optString("model","");
+    if(current&&!tables.add(row.getString("name")))return "";
+    String provider=row.optString("provider","");
+    if(current&&(m.isEmpty()||provider.isEmpty()))return "";
     if(m.isEmpty())continue;
+    String candidate=Provider.snapshot(provider,m,API);
+    if(!space.isEmpty()&&!space.equals(candidate))return "";
+    space=candidate;
     if(!name.isEmpty()&&!name.equals(m))return "";
     name=m;
    }
-   if(!name.isEmpty())return cachedSpace=API+"|768|"+name;
+   if(current&&!(tables.size()==2&&tables.contains("haystack_questions_vec")&&tables.contains("haystack_exam_points_vec")))return "";
+   if(!space.isEmpty())return cachedSpace=space;
   }catch(Exception ignored){}
   return "";
  }

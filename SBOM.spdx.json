@@ -1,0 +1,1389 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "dataLicense": "CC0-1.0",
+  "name": "StarPlus-v1.1.0-catalog.4",
+  "documentNamespace": "https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/sbom/v1.1.0-catalog.4/61793feebe624b0ff6933dc19ffc6810e0bb6ebafa15da3ae977faa5d8e3d71e",
+  "creationInfo": {
+    "created": "2026-12-30T14:47:03Z",
+    "creators": [
+      "Tool: StarPlus-edition-1"
+    ]
+  },
+  "comment": "Release component inventory, not a transitive binary scan. Teaching catalog checksum covers its manifest. Unknown licenses require review.",
+  "packages": [
+    {
+      "name": "StarPlus HomeEdition",
+      "versionInfo": "v1.1.0-catalog.4",
+      "SPDXID": "SPDXRef-Package-0",
+      "downloadLocation": "https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/tree/v1.1.0-catalog.4",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "StarPlus teaching catalog",
+      "versionInfo": "catalog.4",
+      "SPDXID": "SPDXRef-Package-1",
+      "downloadLocation": "https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/tree/v1.1.0-catalog.4/data",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "CC-BY-NC-4.0 AND CC-BY-NC-SA-4.0",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "61793feebe624b0ff6933dc19ffc6810e0bb6ebafa15da3ae977faa5d8e3d71e"
+        }
+      ]
+    },
+    {
+      "name": "CPython",
+      "versionInfo": "3.13.2",
+      "SPDXID": "SPDXRef-Package-2",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "PostgreSQL",
+      "versionInfo": "16.9",
+      "SPDXID": "SPDXRef-Package-3",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "pgvector",
+      "versionInfo": "1.0.0",
+      "SPDXID": "SPDXRef-Package-4",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "aiosqlite",
+      "versionInfo": "0.22.1",
+      "SPDXID": "SPDXRef-Package-5",
+      "downloadLocation": "https://pypi.org/project/aiosqlite/0.22.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "alembic",
+      "versionInfo": "1.20.1",
+      "SPDXID": "SPDXRef-Package-6",
+      "downloadLocation": "https://pypi.org/project/alembic/1.20.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "annotated-doc",
+      "versionInfo": "0.0.7",
+      "SPDXID": "SPDXRef-Package-7",
+      "downloadLocation": "https://pypi.org/project/annotated-doc/0.0.7/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "annotated-types",
+      "versionInfo": "0.8.0",
+      "SPDXID": "SPDXRef-Package-8",
+      "downloadLocation": "https://pypi.org/project/annotated-types/0.8.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "anyio",
+      "versionInfo": "4.16.0",
+      "SPDXID": "SPDXRef-Package-9",
+      "downloadLocation": "https://pypi.org/project/anyio/4.16.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "asyncpg",
+      "versionInfo": "0.32.0",
+      "SPDXID": "SPDXRef-Package-10",
+      "downloadLocation": "https://pypi.org/project/asyncpg/0.32.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "attrs",
+      "versionInfo": "26.1.0",
+      "SPDXID": "SPDXRef-Package-11",
+      "downloadLocation": "https://pypi.org/project/attrs/26.1.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "certifi",
+      "versionInfo": "2026.11.20",
+      "SPDXID": "SPDXRef-Package-12",
+      "downloadLocation": "https://pypi.org/project/certifi/2026.11.20/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "cffi",
+      "versionInfo": "2.1.1",
+      "SPDXID": "SPDXRef-Package-13",
+      "downloadLocation": "https://pypi.org/project/cffi/2.1.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "charset-normalizer",
+      "versionInfo": "3.5.3",
+      "SPDXID": "SPDXRef-Package-14",
+      "downloadLocation": "https://pypi.org/project/charset-normalizer/3.5.3/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "click",
+      "versionInfo": "8.5.1",
+      "SPDXID": "SPDXRef-Package-15",
+      "downloadLocation": "https://pypi.org/project/click/8.5.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "colorama",
+      "versionInfo": "0.4.6",
+      "SPDXID": "SPDXRef-Package-16",
+      "downloadLocation": "https://pypi.org/project/colorama/0.4.6/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "cryptography",
+      "versionInfo": "51.0.1",
+      "SPDXID": "SPDXRef-Package-17",
+      "downloadLocation": "https://pypi.org/project/cryptography/51.0.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "distro",
+      "versionInfo": "1.9.0",
+      "SPDXID": "SPDXRef-Package-18",
+      "downloadLocation": "https://pypi.org/project/distro/1.9.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "docstring_parser",
+      "versionInfo": "0.18.0",
+      "SPDXID": "SPDXRef-Package-19",
+      "downloadLocation": "https://pypi.org/project/docstring_parser/0.18.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "et_xmlfile",
+      "versionInfo": "2.0.0",
+      "SPDXID": "SPDXRef-Package-20",
+      "downloadLocation": "https://pypi.org/project/et_xmlfile/2.0.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "fastapi",
+      "versionInfo": "0.168.3",
+      "SPDXID": "SPDXRef-Package-21",
+      "downloadLocation": "https://pypi.org/project/fastapi/0.168.3/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "filetype",
+      "versionInfo": "1.2.0",
+      "SPDXID": "SPDXRef-Package-22",
+      "downloadLocation": "https://pypi.org/project/filetype/1.2.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "greenlet",
+      "versionInfo": "3.5.6",
+      "SPDXID": "SPDXRef-Package-23",
+      "downloadLocation": "https://pypi.org/project/greenlet/3.5.6/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "h11",
+      "versionInfo": "0.16.0",
+      "SPDXID": "SPDXRef-Package-24",
+      "downloadLocation": "https://pypi.org/project/h11/0.16.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "haystack-ai",
+      "versionInfo": "3.6.0",
+      "SPDXID": "SPDXRef-Package-25",
+      "downloadLocation": "https://pypi.org/project/haystack-ai/3.6.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "httpcore",
+      "versionInfo": "1.0.9",
+      "SPDXID": "SPDXRef-Package-26",
+      "downloadLocation": "https://pypi.org/project/httpcore/1.0.9/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "httpcore2",
+      "versionInfo": "2.18.1",
+      "SPDXID": "SPDXRef-Package-27",
+      "downloadLocation": "https://pypi.org/project/httpcore2/2.18.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "httptools",
+      "versionInfo": "0.9.0",
+      "SPDXID": "SPDXRef-Package-28",
+      "downloadLocation": "https://pypi.org/project/httptools/0.9.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "httpx",
+      "versionInfo": "0.29.0",
+      "SPDXID": "SPDXRef-Package-29",
+      "downloadLocation": "https://pypi.org/project/httpx/0.29.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "httpx2",
+      "versionInfo": "2.18.1",
+      "SPDXID": "SPDXRef-Package-30",
+      "downloadLocation": "https://pypi.org/project/httpx2/2.18.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "idna",
+      "versionInfo": "3.22",
+      "SPDXID": "SPDXRef-Package-31",
+      "downloadLocation": "https://pypi.org/project/idna/3.22/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "iniconfig",
+      "versionInfo": "2.3.1",
+      "SPDXID": "SPDXRef-Package-32",
+      "downloadLocation": "https://pypi.org/project/iniconfig/2.3.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "Jinja2",
+      "versionInfo": "3.1.6",
+      "SPDXID": "SPDXRef-Package-33",
+      "downloadLocation": "https://pypi.org/project/Jinja2/3.1.6/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "jiter",
+      "versionInfo": "0.21.0",
+      "SPDXID": "SPDXRef-Package-34",
+      "downloadLocation": "https://pypi.org/project/jiter/0.21.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "jsonschema-specifications",
+      "versionInfo": "2025.9.1",
+      "SPDXID": "SPDXRef-Package-35",
+      "downloadLocation": "https://pypi.org/project/jsonschema-specifications/2025.9.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "jsonschema",
+      "versionInfo": "4.26.0",
+      "SPDXID": "SPDXRef-Package-36",
+      "downloadLocation": "https://pypi.org/project/jsonschema/4.26.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "lazy_imports",
+      "versionInfo": "1.2.0",
+      "SPDXID": "SPDXRef-Package-37",
+      "downloadLocation": "https://pypi.org/project/lazy_imports/1.2.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "Mako",
+      "versionInfo": "1.4.3",
+      "SPDXID": "SPDXRef-Package-38",
+      "downloadLocation": "https://pypi.org/project/Mako/1.4.3/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "MarkupSafe",
+      "versionInfo": "3.0.4",
+      "SPDXID": "SPDXRef-Package-39",
+      "downloadLocation": "https://pypi.org/project/MarkupSafe/3.0.4/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "more-itertools",
+      "versionInfo": "11.2.1",
+      "SPDXID": "SPDXRef-Package-40",
+      "downloadLocation": "https://pypi.org/project/more-itertools/11.2.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "mpmath",
+      "versionInfo": "1.3.0",
+      "SPDXID": "SPDXRef-Package-41",
+      "downloadLocation": "https://pypi.org/project/mpmath/1.3.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "networkx",
+      "versionInfo": "3.7",
+      "SPDXID": "SPDXRef-Package-42",
+      "downloadLocation": "https://pypi.org/project/networkx/3.7/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "numpy",
+      "versionInfo": "2.5.5",
+      "SPDXID": "SPDXRef-Package-43",
+      "downloadLocation": "https://pypi.org/project/numpy/2.5.5/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "openai",
+      "versionInfo": "3.74.1",
+      "SPDXID": "SPDXRef-Package-44",
+      "downloadLocation": "https://pypi.org/project/openai/3.74.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "opencv-python-headless",
+      "versionInfo": "5.1.0.95",
+      "SPDXID": "SPDXRef-Package-45",
+      "downloadLocation": "https://pypi.org/project/opencv-python-headless/5.1.0.95/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "openpyxl",
+      "versionInfo": "3.1.5",
+      "SPDXID": "SPDXRef-Package-46",
+      "downloadLocation": "https://pypi.org/project/openpyxl/3.1.5/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "opentelemetry-api",
+      "versionInfo": "1.46.2",
+      "SPDXID": "SPDXRef-Package-47",
+      "downloadLocation": "https://pypi.org/project/opentelemetry-api/1.46.2/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "packaging",
+      "versionInfo": "26.4",
+      "SPDXID": "SPDXRef-Package-48",
+      "downloadLocation": "https://pypi.org/project/packaging/26.4/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "pgvector",
+      "versionInfo": "0.5.1",
+      "SPDXID": "SPDXRef-Package-49",
+      "downloadLocation": "https://pypi.org/project/pgvector/0.5.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "pillow",
+      "versionInfo": "13.0.0",
+      "SPDXID": "SPDXRef-Package-50",
+      "downloadLocation": "https://pypi.org/project/pillow/13.0.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "pluggy",
+      "versionInfo": "1.7.0",
+      "SPDXID": "SPDXRef-Package-51",
+      "downloadLocation": "https://pypi.org/project/pluggy/1.7.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "posthog",
+      "versionInfo": "8.19.1",
+      "SPDXID": "SPDXRef-Package-52",
+      "downloadLocation": "https://pypi.org/project/posthog/8.19.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "psycopg-binary",
+      "versionInfo": "3.3.10",
+      "SPDXID": "SPDXRef-Package-53",
+      "downloadLocation": "https://pypi.org/project/psycopg-binary/3.3.10/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "psycopg-pool",
+      "versionInfo": "3.3.4",
+      "SPDXID": "SPDXRef-Package-54",
+      "downloadLocation": "https://pypi.org/project/psycopg-pool/3.3.4/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "psycopg",
+      "versionInfo": "3.3.10",
+      "SPDXID": "SPDXRef-Package-55",
+      "downloadLocation": "https://pypi.org/project/psycopg/3.3.10/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "pycparser",
+      "versionInfo": "3.12",
+      "SPDXID": "SPDXRef-Package-56",
+      "downloadLocation": "https://pypi.org/project/pycparser/3.12/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "pydantic_core",
+      "versionInfo": "2.50.5",
+      "SPDXID": "SPDXRef-Package-57",
+      "downloadLocation": "https://pypi.org/project/pydantic_core/2.50.5/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "pydantic-settings",
+      "versionInfo": "2.16.4",
+      "SPDXID": "SPDXRef-Package-58",
+      "downloadLocation": "https://pypi.org/project/pydantic-settings/2.16.4/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "pydantic",
+      "versionInfo": "2.14.4",
+      "SPDXID": "SPDXRef-Package-59",
+      "downloadLocation": "https://pypi.org/project/pydantic/2.14.4/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "Pygments",
+      "versionInfo": "2.21.0",
+      "SPDXID": "SPDXRef-Package-60",
+      "downloadLocation": "https://pypi.org/project/Pygments/2.21.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "pytest-asyncio",
+      "versionInfo": "1.5.0",
+      "SPDXID": "SPDXRef-Package-61",
+      "downloadLocation": "https://pypi.org/project/pytest-asyncio/1.5.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "pytest",
+      "versionInfo": "9.2.0",
+      "SPDXID": "SPDXRef-Package-62",
+      "downloadLocation": "https://pypi.org/project/pytest/9.2.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "python-dateutil",
+      "versionInfo": "4.0.0",
+      "SPDXID": "SPDXRef-Package-63",
+      "downloadLocation": "https://pypi.org/project/python-dateutil/4.0.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "python-dotenv",
+      "versionInfo": "1.2.4",
+      "SPDXID": "SPDXRef-Package-64",
+      "downloadLocation": "https://pypi.org/project/python-dotenv/1.2.4/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "python-multipart",
+      "versionInfo": "0.0.37",
+      "SPDXID": "SPDXRef-Package-65",
+      "downloadLocation": "https://pypi.org/project/python-multipart/0.0.37/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "PyYAML",
+      "versionInfo": "6.0.5",
+      "SPDXID": "SPDXRef-Package-66",
+      "downloadLocation": "https://pypi.org/project/PyYAML/6.0.5/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "redis",
+      "versionInfo": "8.2.1",
+      "SPDXID": "SPDXRef-Package-67",
+      "downloadLocation": "https://pypi.org/project/redis/8.2.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "referencing",
+      "versionInfo": "0.37.0",
+      "SPDXID": "SPDXRef-Package-68",
+      "downloadLocation": "https://pypi.org/project/referencing/0.37.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "requests",
+      "versionInfo": "2.34.2",
+      "SPDXID": "SPDXRef-Package-69",
+      "downloadLocation": "https://pypi.org/project/requests/2.34.2/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "rpds-py",
+      "versionInfo": "2026.9.1",
+      "SPDXID": "SPDXRef-Package-70",
+      "downloadLocation": "https://pypi.org/project/rpds-py/2026.9.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "sniffio",
+      "versionInfo": "1.3.1",
+      "SPDXID": "SPDXRef-Package-71",
+      "downloadLocation": "https://pypi.org/project/sniffio/1.3.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "SQLAlchemy",
+      "versionInfo": "2.1.10",
+      "SPDXID": "SPDXRef-Package-72",
+      "downloadLocation": "https://pypi.org/project/SQLAlchemy/2.1.10/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "starlette",
+      "versionInfo": "1.11.2",
+      "SPDXID": "SPDXRef-Package-73",
+      "downloadLocation": "https://pypi.org/project/starlette/1.11.2/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "starplus-api",
+      "versionInfo": "1.0.0",
+      "SPDXID": "SPDXRef-Package-74",
+      "downloadLocation": "https://pypi.org/project/starplus-api/1.0.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "sympy",
+      "versionInfo": "1.14.0",
+      "SPDXID": "SPDXRef-Package-75",
+      "downloadLocation": "https://pypi.org/project/sympy/1.14.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "tenacity",
+      "versionInfo": "9.2.1",
+      "SPDXID": "SPDXRef-Package-76",
+      "downloadLocation": "https://pypi.org/project/tenacity/9.2.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "tqdm",
+      "versionInfo": "4.70.2",
+      "SPDXID": "SPDXRef-Package-77",
+      "downloadLocation": "https://pypi.org/project/tqdm/4.70.2/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "truststore",
+      "versionInfo": "0.10.5",
+      "SPDXID": "SPDXRef-Package-78",
+      "downloadLocation": "https://pypi.org/project/truststore/0.10.5/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "typing_extensions",
+      "versionInfo": "4.16.0",
+      "SPDXID": "SPDXRef-Package-79",
+      "downloadLocation": "https://pypi.org/project/typing_extensions/4.16.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "typing-inspection",
+      "versionInfo": "0.4.5",
+      "SPDXID": "SPDXRef-Package-80",
+      "downloadLocation": "https://pypi.org/project/typing-inspection/0.4.5/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "tzdata",
+      "versionInfo": "2026.6",
+      "SPDXID": "SPDXRef-Package-81",
+      "downloadLocation": "https://pypi.org/project/tzdata/2026.6/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "urllib3",
+      "versionInfo": "2.8.1",
+      "SPDXID": "SPDXRef-Package-82",
+      "downloadLocation": "https://pypi.org/project/urllib3/2.8.1/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "uvicorn",
+      "versionInfo": "0.58.0",
+      "SPDXID": "SPDXRef-Package-83",
+      "downloadLocation": "https://pypi.org/project/uvicorn/0.58.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "watchfiles",
+      "versionInfo": "1.3.0",
+      "SPDXID": "SPDXRef-Package-84",
+      "downloadLocation": "https://pypi.org/project/watchfiles/1.3.0/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "websockets",
+      "versionInfo": "17.4",
+      "SPDXID": "SPDXRef-Package-85",
+      "downloadLocation": "https://pypi.org/project/websockets/17.4/",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "jsqr",
+      "versionInfo": "1.4.0",
+      "SPDXID": "SPDXRef-Package-86",
+      "downloadLocation": "https://registry.npmjs.org/jsqr/-/jsqr-1.4.0.tgz",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "katex",
+      "versionInfo": "0.16.22",
+      "SPDXID": "SPDXRef-Package-87",
+      "downloadLocation": "https://registry.npmjs.org/katex/-/katex-0.16.22.tgz",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "marked",
+      "versionInfo": "15.0.12",
+      "SPDXID": "SPDXRef-Package-88",
+      "downloadLocation": "https://registry.npmjs.org/marked/-/marked-15.0.12.tgz",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "dompurify",
+      "versionInfo": "3.5.2",
+      "SPDXID": "SPDXRef-Package-89",
+      "downloadLocation": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.2.tgz",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "solver-poster",
+      "versionInfo": "NOASSERTION",
+      "SPDXID": "SPDXRef-Package-90",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-1"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-6"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-7"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-8"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-10"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-11"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-12"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-13"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-14"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-15"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-16"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-17"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-18"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-19"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-20"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-21"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-22"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-23"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-24"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-25"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-26"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-27"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-28"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-29"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-30"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-31"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-32"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-33"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-34"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-35"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-36"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-37"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-38"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-39"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-40"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-41"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-42"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-43"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-44"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-45"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-46"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-47"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-48"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-49"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-50"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-51"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-52"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-53"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-54"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-55"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-56"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-57"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-58"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-59"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-60"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-61"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-62"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-63"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-64"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-65"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-66"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-67"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-68"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-69"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-70"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-71"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-72"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-73"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-74"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-75"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-76"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-77"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-78"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-79"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-80"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-81"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-82"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-83"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-84"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-85"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-86"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-87"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-88"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-89"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-0",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-90"
+    }
+  ]
+}

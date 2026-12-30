@@ -25,6 +25,11 @@ final class Provider {
  static URL endpoint(String base,boolean embedding)throws IOException{
   return new URL(prefix(base)+(embedding?"/embeddings":"/chat/completions"));
  }
+ static String snapshot(String provider,String model,String legacyBase)throws IOException{
+  if(provider.isEmpty())return space(legacyBase,model);
+  String base=provider.contains("://")?provider:"https://"+provider;
+  return space(base,model);
+ }
  static String space(String base,String model)throws IOException{
   String path=prefix(base),suffix="/compatible-mode/v1";
   URL u=new URL(path);

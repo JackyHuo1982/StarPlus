@@ -2,9 +2,15 @@
 
 > **主仓库保持私有。** [私有 Releases](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/releases/latest) 提供含公共教学库的 HomeEdition。仅限授权账号访问。家庭备份、原始照片、管理码和家庭模型配置仅保留在受保护的本地环境中。
 >
-> 本次 `v1.1.0-catalog.3` 的安装版本选择见[安装表](../guide/install.md)，制品验收按[交付测试](../development/testing.md)执行。下表用于额外检查公开分发条件。
+> 本次 `v1.1.0-catalog.4` 的安装版本选择见[安装表](../guide/install.md)，制品验收按[交付测试](../development/testing.md)执行。下表用于额外检查公开分发条件。
 
-[教学库更新验收](./catalog-2.md)
+[教学库更新验收](./catalog-4.md)
+
+## 私有发布流程
+
+将候选提交推到 candidate/ 下的分支，检查文档与代码回归。为该提交创建私有 Release 草稿，上传三个受审安装包、SBOM、说明及 SHA-256 清单。手动运行 release.yml 并指定同一候选分支。工作流校验草稿、签名及摘要，并实际执行 Windows 新装、升级、回退和 Android 模拟器安装。全部通过后才允许按该提交更新 main，确认附件未变，再发布。禁止使用私人凭据或家庭包参与此流程。
+
+[前一版历史记录](./history-catalog-3.md)
 
 ## 识别发行边界
 
@@ -64,4 +70,4 @@ python scripts/release-audit.py --public
 
 使用入口见 [用户指南](../guide/index.md)，实现证据见 [架构](../architecture/index.md) 与 [开发指南](../development/index.md)。仓库根目录的 `SECURITY.md`、`CONTRIBUTING.md` 和 `THIRD_PARTY_NOTICES.md` 分别提供私密报告、贡献流程和随附声明核对表。
 
-[查看早期 1.1.0 六阶段整改与验证清单](./verification.md)
+[查看早期 1.1.0 六阶段整改与验证清单](./history-36.md)

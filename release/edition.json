@@ -1,0 +1,10 @@
+{
+  "tag": "v1.1.0-catalog.4",
+  "version": "1.1.0",
+  "catalog": "catalog.4",
+  "android_code": 13,
+  "android_cert": "ecb5ecf85caedd90fab74fa2209306be118286d45de6b26c87dad7b56b0cee23",
+  "previous": "v1.1.0-catalog.3",
+  "previous_installer": "cdd04187c9597bdd822c677af51d212df4090212538f2093c71efd780dd88cbb",
+  "previous_apk": "c1cccc843058b2fc3bc34217d8bd9f2161866f6fbbc7c9933f0c66884aa46107"
+}

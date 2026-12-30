@@ -1,0 +1,11 @@
+{
+  "tag": "v1.1.0-catalog.4",
+  "sha256": {
+    "StarPlus-V1.1.0-HomeEdition-Installer-x64.exe": "e6f6cd324bd1c7e9c33d6f0747d941c5f67a1fa18fc1bfec0f250e9003e88840",
+    "StarPlus-V1.1.0-HomeEdition-Update-x64.exe": "ee32ab0461ebfd2cbbc6c9abbeaadd3b92a7ec009613ff8452ff8dad4d3e579c",
+    "StarPlus-V1.1.0-HomeEdition-Android.apk": "690645f3f9615b81b5bdc0f4c28c7d8899602d3eeb5d79e050952e2a8b0ba1c8",
+    "HomeEdition-SBOM.spdx.json": "5f46efa4c09c2ef52ae51478006fffe06d78e8ae6230dd371809ee3d70d96812",
+    "HomeEdition-ReleaseNotes.md": "530f44412be36c03823a9aa82fb0c717a5995f4903e828044c9929870557d872",
+    "HomeEdition-SHA256SUMS.txt": "876fefa937f6e1397679acf04c409653e01918243fa5dda17349fc1c3039e650"
+  }
+}

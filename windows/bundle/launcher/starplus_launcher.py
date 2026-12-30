@@ -625,9 +625,19 @@ class StarPlusService:
             return
         launcher = INSTALL_ROOT / "launcher"
         importer, catalog = launcher / "import_examples.py", launcher / "catalog"
-        if importer.is_file() or catalog.exists():
+        if (INSTALL_ROOT / "HomeEdition.json").is_file() or importer.is_file() or catalog.exists():
             if not importer.is_file() or not catalog.is_dir():
                 raise RuntimeError("公共教学库安装文件不完整，已保留数据和初始化标记。")
+            edition = INSTALL_ROOT / "HomeEdition.json"
+            if edition.is_file():
+                import hashlib
+                manifest = json.loads(edition.read_bytes())
+                if manifest.get("edition") != "HomeEdition" or not manifest.get("files"):
+                    raise RuntimeError("教学库版本信息无效。请从原安装包修复。")
+                for name, expected in manifest["files"].items():
+                    with (launcher / name).open("rb") as handle:
+                        if hashlib.file_digest(handle, "sha256").hexdigest() != expected:
+                            raise RuntimeError("教学库校验失败，已保留原有资料。请从原安装包修复。")
             # Allow as much time as restoring a family seed, plus an allowance for
             # slow-disk COPY and readback. This does not change model timeouts.
             size = sum(p.stat().st_size for p in catalog.iterdir() if p.is_file())
@@ -670,7 +680,11 @@ class StarPlusService:
 
         api_env = self._build_api_env(cfg)
         self._run_migrations(api_env)
+        progress = DATA_ROOT / "boot-stage.txt"
+        if (INSTALL_ROOT / "HomeEdition.json").is_file() and (DATA_ROOT / "pg-bootstrap.pending").exists():
+            api_env["STARPLUS_BOOT_PROGRESS"] = str(progress)
         self._initialize_catalog(api_env)
+        api_env.pop("STARPLUS_BOOT_PROGRESS", None)
         marker = DATA_ROOT / "family-key-import.pending"
         if marker.is_file():
             helper = INSTALL_ROOT / "launcher" / "family_keys.py"
@@ -1064,6 +1078,46 @@ class TrayApp:
 # ---------------------------------------------------------------------------
 
 
+def show_boot_progress(done: threading.Event) -> None:
+    """Transient first-install status. A missing desktop must not block bootstrap."""
+    user = ctypes.windll.user32
+    create = user.CreateWindowExW
+    create.restype = wt.HWND
+    width, height = 460, 118
+    x, y = (user.GetSystemMetrics(0)-width)//2, (user.GetSystemMetrics(1)-height)//2
+    hwnd = create(0x80, "STATIC", "星奕辅导 · 首次启动", 0x90C00001, x, y, width, height,
+                  None, None, None, None)
+    if not hwnd:
+        return
+    handle = wt.HWND(hwnd)
+    stages = {"Reading catalog": "正在读取公共教学库", "knowledge_nodes": "正在建立知识点",
+              "textbook_catalog": "正在载入教材目录", "knowledge_textbook_refs": "正在核对章节",
+              "exam_points": "正在导入考点", "questions": "正在导入公共题库",
+              "question_versions": "正在核对题目版本", "knowledge_edges": "正在建立知识关系",
+              "exam_point_knowledge_map": "正在关联知识点", "question_exam_points": "正在核对考点",
+              "Catalog verified": "正在启动星奕辅导"}
+    msg = wt.MSG()
+    previous = ""
+    try:
+        while not done.is_set():
+            try:
+                stage = (DATA_ROOT / "boot-stage.txt").read_text("utf8")
+            except OSError:
+                stage = ""
+            label = stages.get(stage, "正在初始化本地数据库")
+            if stage.startswith(("COPY ", "VERIFY ")):
+                label = "正在加载向量索引" if stage.startswith("COPY ") else "正在校验教学向量"
+            if label != previous:
+                user.SetWindowTextW(handle, "星奕辅导 · " + label + "，请勿关闭电脑")
+                previous = label
+            while user.PeekMessageW(ctypes.byref(msg), None, 0, 0, 1):
+                user.TranslateMessage(ctypes.byref(msg))
+                user.DispatchMessageW(ctypes.byref(msg))
+            done.wait(.15)
+    finally:
+        user.DestroyWindow(handle)
+
+
 def main() -> int:
     # 单实例互斥锁
     kernel32 = ctypes.windll.kernel32
@@ -1080,8 +1134,20 @@ def main() -> int:
         return 0
 
     service = StarPlusService()
+    done = threading.Event()
+    if (INSTALL_ROOT / "HomeEdition.json").is_file() and (
+        not ENV_FILE.exists() or (DATA_ROOT / "pg-bootstrap.pending").exists()
+    ):
+        try:
+            (DATA_ROOT / "boot-stage.txt").unlink(missing_ok=True)
+        except OSError:
+            pass
+        threading.Thread(target=show_boot_progress,args=(done,),daemon=True).start()
     try:
-        service.start()
+        try:
+            service.start()
+        finally:
+            done.set()
     except Exception as exc:
         log(f"启动失败: {exc}")
         msgbox(

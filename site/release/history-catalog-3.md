@@ -1,4 +1,4 @@
-# 教学库第二次更新验收
+# 历史记录 · catalog.3 验收
 
 版本 1.1.0，发行标签 v1.1.0-catalog.3。适用于 [Windows 家庭版及 Android 试用签名版](../guide/install.md)。旧 36 项记录仅描述历史基线。
 

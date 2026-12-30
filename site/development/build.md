@@ -81,17 +81,20 @@ Android API 29 起，目标 API 35。使用 JDK 17、Android 35 平台、构建�
 pwsh -File android/build.ps1 -Mode Clean -ToolsRoot '..\tools' -Vault '..\test-signing' -InitializeSigning
 ~~~
 
-仅首次创建独立测试签名时使用初始化开关。后续复用相同的签名目录。家庭版选择 Family，提供原始私有快照、原签名材料和受信任的证书 SHA-256。禁止用测试证书覆盖家庭应用。Android 源 Manifest 默认版本码为 8，HomeEdition 在临时构建目录改为 12。
+仅首次创建独立测试签名时使用初始化开关。后续复用相同的签名目录。家庭版选择 Family，提供原始私有快照、原签名材料和受信任的证书 SHA-256。禁止用测试证书覆盖家庭应用。Android 源 Manifest 默认版本码为 8，HomeEdition 在临时构建目录改为 13。
 
 ## HomeEdition 内置公共教学库
 
-首次创建资料时加载 14,272 道题、3,767 个考点、12,100 个知识点、15,645 条知识关系和 18,039 条预计算向量。旧试用库迁移条件见[安装表](../guide/install.md)。离线可浏览，在线模型需自行配置。构建只读取主仓库 [data 目录](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/tree/main/data)，无需连接原始数据库。教学数据仅限非商业用途，署名及许可随包附于 NOTICE.txt。
+首次创建资料时加载 14,272 道题、3,767 个考点、12,100 个知识点、16,241 条知识关系和 18,039 条预计算向量。旧试用库迁移条件见[安装表](../guide/install.md)。离线可浏览，在线模型需自行配置。构建只读取主仓库 [data 目录](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/tree/main/data)，无需连接原始数据库。教学数据仅限非商业用途，署名及许可随包附于 NOTICE.txt。
 
 ~~~powershell
-python -B packaging/clean.py 'C:\Program Files\StarPlus\runtime' '..\home-stage' --home
+python -B packaging/clean.py 'C:\Program Files\StarPlus\runtime' '..\home-stage' --home --previous '..\previous-stage\bundle'
 ISCC.exe '..\home-stage\clean.iss'
+ISCC.exe '..\home-stage\update.iss'
 pwsh -File android/build.ps1 -Mode Clean -HomeEdition -ToolsRoot '..\tools' -Vault '..\test-signing'
 python -B tests/public_examples.py android/release/StarPlus-V1.1.0-HomeEdition-Android.apk ../home-stage/bundle/launcher/catalog
 ~~~
 
-Windows 安装程序以 HomeEdition 命名，家庭数据迁移包仍通过 mobile.iss 单独构建。Windows 首次迁移完成后用单个事务写入公共教学库与现有向量。Android HomeEdition 内部版本码为 12，家庭版与普通空库版仍为 8。Android HomeEdition 和普通空库版使用同一试用签名，历史家庭签名与试用签名不同。请勿卸载已有家庭版来试用。
+上例 previous-stage 是适配的 catalog.3 原版构建目录，按该标签在全新目录用同一运行时生成。缺少可信旧版时仅构建完整包，去掉 --previous 参数及对应路径，跳过 update.iss。
+
+Windows 安装程序以 HomeEdition 命名，家庭数据迁移包仍通过 mobile.iss 单独构建。Windows 首次迁移完成后用单个事务写入公共教学库与现有向量。Android HomeEdition 内部版本码为 13，家庭版与普通空库版仍为 8。Android HomeEdition 和普通空库版使用同一试用签名，历史家庭签名与试用签名不同。请勿卸载已有家庭版来试用。

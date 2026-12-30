@@ -184,6 +184,14 @@ public final class Admin {
     case "logout":expiry=0;stopIndex();pending=null;cancelFetch();discard();break;
     case "config":return settings().toString();
     case "save":update(o);break;
+    case "catalogStorage":{
+     synchronized(Main.setupLock){
+      boolean clean=o.optBoolean("clean");
+      if(clean)require(a.cfg.optBoolean("emptyProfile")&&new File(a.data,CatalogUpgrade.MARKER).isFile()&&new File(a.data,"bank").length()>0,"请先核对当前教学库");
+      long bytes=CatalogUpgrade.prune(a.getFilesDir(),clean);
+      return r.put("bytes",bytes).put("copies",CatalogUpgrade.backups(a.getFilesDir()).length).toString();
+     }
+    }
     case "media":return mediaAudit(o.optBoolean("clean")).toString();
     case "stats":return runtime().put("free",a.getFilesDir().getUsableSpace()).put("active",a.calls.size()).put("points",new File(a.data,"pv").length()/3108).put("questions",new File(a.data,"qv").length()/3108).toString();
     case "get":case "put":{

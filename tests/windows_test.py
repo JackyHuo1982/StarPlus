@@ -40,6 +40,12 @@ class Packaging(unittest.TestCase):
             self.assertTrue(0 <= score <= 1)
             book = books[book_id]
             fields = (book[7], book[5], book[6], chapter, page)
+            if book[8]=="K12-KGraph 章节索引":
+                self.assertIsNone(page)
+                self.assertEqual((method,score),("exact",1.0))
+                self.assertEqual(book[5]==0, book[2]=="high_school")
+                grade = "一二三四五六七八九"[book[5]-1]+"年级" if book[5] else ""
+                fields = ("K12-KGraph", book[7], grade+("" if book[6]=="全一册" else book[6]), chapter)
             actual.append((k, " ".join(str(x) for x in fields if x)))
         self.assertTrue(actual)
         self.assertCountEqual(expected, actual)
@@ -129,6 +135,14 @@ class Launcher(unittest.TestCase):
             self.assertTrue(self.service._lock.acquire(blocking=False))
             self.service._lock.release()
             self.service.stop()
+
+    def test_missing_pair_keeps_home_marker(self):
+        (self.root/"HomeEdition.json").write_text("{}")
+        marker = self.root / "pg-bootstrap.pending"
+        marker.write_text("empty")
+        with self.assertRaisesRegex(RuntimeError, "安装文件不完整"):
+            self.service._initialize_catalog({})
+        self.assertTrue(marker.exists())
 
     def test_catalog_marker_and_budget(self):
         launcher = self.root / "launcher"

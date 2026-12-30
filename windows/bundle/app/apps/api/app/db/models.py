@@ -951,11 +951,11 @@ class TextbookCatalog(Base):
 
     __table_args__ = (
         CheckConstraint(
-            "stage IN ('primary', 'junior_high')",
+            "stage IN ('primary', 'junior_high') OR (stage = 'high_school' AND grade = 0 AND pages = 0 AND status_label = 'K12-KGraph 章节索引')",
             name="chk_textbook_catalog_stage",
         ),
         CheckConstraint(
-            "grade BETWEEN 1 AND 12",
+            "grade BETWEEN 1 AND 12 OR (stage = 'high_school' AND grade = 0 AND pages = 0 AND status_label = 'K12-KGraph 章节索引')",
             name="chk_textbook_catalog_grade",
         ),
     )

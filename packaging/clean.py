@@ -1,6 +1,8 @@
 """Stage only tracked app files and a pinned, separately supplied Windows runtime."""
 import argparse
 import hashlib
+import json
+import zipfile
 from pathlib import Path
 import shutil
 import subprocess
@@ -50,11 +52,60 @@ def stage(runtime, target):
     print("PASS staged clean Windows bundle")
 
 
+def sha(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream,"sha256").hexdigest()
+
+
+def edition(bundle):
+    directory = bundle / "launcher"
+    files = [directory/"import_examples.py", *(directory/"catalog").iterdir()]
+    release = json.loads((root/"release/edition.json").read_bytes())
+    info = {"edition":"HomeEdition", "release":release["catalog"],
+            "files":{f.relative_to(directory).as_posix():sha(f) for f in sorted(files)}}
+    (bundle/"HomeEdition.json").write_bytes(json.dumps(info,sort_keys=True).encode())
+
+
+def patch(previous, target):
+    """Ship only changed program/data files. Never embed old unreviewed files."""
+    bundle = target / "bundle"
+    if (previous/"HomeEdition.json").exists() or not (previous/"launcher/catalog/qv").is_file():
+        raise ValueError("Expected a clean catalog.3 stage")
+    hashes = {}
+    with zipfile.ZipFile(target/"update.zip","w") as archive:
+        for path in sorted(f for f in bundle.rglob("*") if f.is_file()):
+            rel = path.relative_to(bundle)
+            if rel.parts[0]=="runtime":
+                continue
+            src = previous/rel
+            old = sha(src) if src.is_file() else None
+            new = sha(path)
+            name = rel.as_posix()
+            hashes[name] = [old,new]
+            if old!=new:
+                if name == "launcher/catalog/qv" and old and path.stat().st_size==src.stat().st_size:
+                    # Preserve unchanged rows byte for byte on the target computer.
+                    rows = []
+                    with src.open("rb") as f, path.open("rb") as g:
+                        while chunk := g.read(3108):
+                            if chunk != f.read(3108):
+                                rows.append([g.tell()-len(chunk),chunk.hex()])
+                    archive.writestr(name+".rows", json.dumps(rows))
+                else:
+                    archive.write(path,name)
+        archive.writestr("hashes.json", json.dumps(hashes,sort_keys=True))
+    shutil.copyfile(root/"packaging/home_update.py",target/"home_update.py")
+    recipe = (root/"packaging/home_update.iss").read_text("utf-8-sig")
+    recipe = recipe.replace("#PYTHON_SHA#",sha(bundle/"runtime/python/python.exe"))
+    (target/"update.iss").write_bytes(recipe.encode("utf-8-sig"))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("runtime",type=Path)
     parser.add_argument("target",type=Path)
     parser.add_argument("--home",action="store_true")
+    parser.add_argument("--previous",type=Path,help="Optional catalog.3 staged bundle for upgrade")
     args = parser.parse_args()
     stage(args.runtime.resolve(),args.target.resolve())
     if args.home:
@@ -67,3 +118,7 @@ if __name__ == "__main__":
         recipe = iss.read_text("utf-8-sig").replace("StarPlus-Clean-{#ReleaseVersion}-x64",
             "StarPlus-V1.1.0-HomeEdition-Installer-x64").replace("空库安装包","Windows 家庭版安装包")
         iss.write_text(recipe,encoding="utf-8-sig")
+
+        edition(args.target/"bundle")
+        if args.previous:
+            patch(args.previous,args.target)

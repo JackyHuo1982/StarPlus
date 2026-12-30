@@ -1,5 +1,6 @@
 """Transactional Home Edition import and post-crash verification after Alembic."""
 import json
+from collections import Counter
 import os
 from pathlib import Path
 import struct
@@ -27,6 +28,12 @@ INDEXES = (
 
 
 def progress(stage):
+    indicator = os.environ.get("STARPLUS_BOOT_PROGRESS")
+    if indicator:
+        try:
+            Path(indicator).write_text(stage, encoding="utf8")
+        except OSError:
+            pass
     print(f"{time.monotonic()-started:.2f}s {stage}", flush=True)
 
 
@@ -51,6 +58,10 @@ def load_tables(db, seed, resume):
             db.execute(insert(model), rows)
         check_table(db, model, rows, keys or ("id",))
 
+    seed_rows(seed, load)
+
+
+def seed_rows(seed, load):
     extra = seed["extra"]
     levels = {k:(level,grade) for k,level,grade in seed["levels"]}
     load(KnowledgeNode, [
@@ -80,7 +91,7 @@ def load_tables(db, seed, resume):
                     stem_plain=details[k][0],content_hash=details[k][1],answer_md=answer,
                     solution_md=steps,publish_status="published",difficulty=extra["difficulty"][k],
                     vector_sync_status="synced",license_scope="starplus_original" if k in originals else "open_taxonomy",
-                    current_version=1)
+                    current_version=1,source_note=extra.get("task_types", {}).get(k))
                for k,sub,g,stem,answer,steps,kind in seed["bank"]]
     load(Question, records)
     load(QuestionVersion, [
@@ -91,18 +102,25 @@ def load_tables(db, seed, resume):
         dict(source_id=UUID(a),target_id=UUID(b),relation_type=rel,weight=w)
         for (a,b,rel),w in zip(seed["edges"],seed["weights"],strict=True)],
          "source_id", "target_id", "relation_type")
+    primary = dict(reversed(seed["map"]))
     load(ExamPointKnowledgeMap, [
-        dict(exam_point_id=UUID(a),knowledge_id=UUID(b),is_primary=True) for a,b in seed["map"]],
+        dict(exam_point_id=UUID(a),knowledge_id=UUID(b),is_primary=primary[a]==b) for a,b in seed["map"]],
          "exam_point_id", "knowledge_id")
+    positions = Counter()
+
+    def position(q):
+        positions[q] += 1
+        return positions[q]
+
     load(QuestionExamPoint, [
-        dict(question_id=UUID(a),exam_point_id=UUID(b),question_ver=1) for a,b in seed["links"]],
+        dict(question_id=UUID(a),exam_point_id=UUID(b),question_ver=1,sort_order=position(a)) for a,b in seed["links"]],
          "question_id", "exam_point_id", "question_ver")
 
 
-def vector_rows(seed, group, filename):
+def vector_rows(seed, group, filename, source=catalog):
     details = {k:v for k,v,_ in seed["detail"]}
     point_text = dict(seed["point_text"])
-    with (catalog / filename).open("rb") as stream:
+    with (source / filename).open("rb") as stream:
         for sid, subject, grade, *fields in seed[group]:
             uid,*vec = VECTOR.unpack(stream.read(VECTOR.size))
             if uid.decode() != sid:
@@ -153,13 +171,17 @@ def load_vectors(db, seed, resume):
     check_table(db, RetrievalState, states, ("index_name",))
 
 
+def read_seed(directory):
+    return {key: json.loads((directory/key).read_bytes()) for key in
+            "bank points nodes edges weights map links extra detail levels point_text textbooks".split()}
+
+
 def initialize():
     profile = Path(os.environ["STARPLUS_ENV_FILE"]).resolve().parent
     if (profile/"pg-bootstrap.pending").read_text("ascii") != "empty":
         raise RuntimeError("Only a new empty profile can be initialized")
     progress("Reading catalog")
-    seed = {key: json.loads((catalog/key).read_bytes()) for key in
-            "bank points nodes edges weights map links extra detail levels point_text textbooks".split()}
+    seed = read_seed(catalog)
     with Session(create_engine(os.environ["STARPLUS_DATABASE_SYNC_URL"])) as db, db.begin():
         if not Path(db.scalar(text("SHOW data_directory"))).samefile(profile/"pgdata"):
             raise RuntimeError("Unexpected database")

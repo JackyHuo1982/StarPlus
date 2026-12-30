@@ -1,10 +1,10 @@
 import {defineConfig} from 'vitepress'
 import {createHash} from 'node:crypto'
 const groups=[
- ['用户指南','guide',[['选择平台',''],['安装与入口','install'],['拍题与学习','study'],['模型和语音','models'],['备份与恢复','backup'],['常见问题','faq']]],
- ['技术架构','architecture',[['阅读路线',''],['01–03 运行环境','runtime'],['04–07 感知与求解','solve'],['08–12 学习与互动','learning'],['13–14 数据与知识','data'],['15–16 调度与构建','delivery']]],
- ['开发指南','development',[['目录与模块',''],['环境与构建','build'],['接口索引','api'],['数据字典','database'],['测试与验收','testing']]],
- ['参与项目','release',[['发布检查',''],['教学库更新验收','catalog-2'],['阅读本站源码','../handbook']]]
+ ['用户指南','guide',[['选择平台',''],['双端功能','features'],['安装与入口','install'],['Windows 升级','upgrade'],['Android 升级','android-upgrade'],['拍题与学习','study'],['模型和语音','models'],['配置示例','model-examples'],['备份与恢复','backup'],['常见问题','faq']]],
+ ['技术架构','architecture',[['阅读路线',''],['01–03 运行环境','runtime'],['04–07 感知与求解','solve'],['08–12 学习与互动','learning'],['13–14 数据与知识','data'],['15–16 调度与构建','delivery'],['双端差异','platform-differences'],['数据质量','data-quality']]],
+ ['开发指南','development',[['目录与模块',''],['环境与构建','build'],['接口索引','api'],['数据字典','database'],['测试与验收','testing'],['教学库维护','catalog-maintenance']]],
+ ['参与项目','release',[['发布检查',''],['教学库更新验收','catalog-4'],['阅读本站源码','../handbook']]]
 ]
 const base='/StarPlus-V1.1.0-HomeEdition-Installer/'
 export default defineConfig({

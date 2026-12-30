@@ -966,6 +966,17 @@ async def get_knowledge_node_ancestors(
 # ---------------------------------------------------------------------------
 
 
+# Only controlled catalog labels may leave this boundary. Source notes remain private.
+_CATALOG_TASKS = frozenset("choice fill equation calculation proof application solution general".split())
+_CATALOG_SCOPES = ("open_taxonomy", "starplus_original")
+
+
+def _catalog_task(q: Question) -> str | None:
+    if q.license_scope in _CATALOG_SCOPES and q.source_note in _CATALOG_TASKS:
+        return q.source_note
+    return None
+
+
 @router.get("/api/v2/questions")
 async def list_public_questions(
     subject: str | None = Query(default=None, max_length=32),
@@ -991,7 +1002,13 @@ async def list_public_questions(
     if grade_level:
         base_stmt = base_stmt.where(Question.grade_level == grade_level.strip())
     if question_type:
-        base_stmt = base_stmt.where(Question.question_type == question_type.strip())
+        requested = question_type.strip()
+        kinds = [Question.question_type == requested]
+        if requested in _CATALOG_TASKS:
+            kinds.append(Question.license_scope.in_(_CATALOG_SCOPES) & (Question.source_note == requested))
+        if requested == "general":
+            kinds.append(Question.license_scope.in_(_CATALOG_SCOPES) & (Question.source_note == "solution"))
+        base_stmt = base_stmt.where(or_(*kinds))
     if keyword and keyword.strip():
         kw = f"%{keyword.strip()}%"
         base_stmt = base_stmt.where(
@@ -1125,7 +1142,7 @@ async def list_public_questions(
             "subject": q.subject,
             "grade_level": q.grade_level,
             "grade_detail": q.grade_detail,
-            "question_type": q.question_type,
+            "question_type": q.question_type, "task_type": _catalog_task(q),
             "difficulty": q.difficulty,
             "stem_md": q.stem_md,
             "answer_md": q.answer_md,
@@ -1207,7 +1224,7 @@ async def get_public_question_detail(
         "subject": q.subject,
         "grade_level": q.grade_level,
         "grade_detail": q.grade_detail,
-        "question_type": q.question_type,
+        "question_type": q.question_type, "task_type": _catalog_task(q),
         "difficulty": q.difficulty,
         "stem_md": q.stem_md,
         "answer_md": q.answer_md,
