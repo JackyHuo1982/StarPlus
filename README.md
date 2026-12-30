@@ -3,7 +3,7 @@
   <h1>星奕辅导 · StarPlus V1.0-Dev Build</h1>
   <p><strong>面向 K12 学生的开源拍照辅导与知识图谱学习系统</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg" alt="License: AGPL-3.0" />
+    <img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0" />
     <img src="https://img.shields.io/badge/Python-3.13-3776AB.svg" alt="Python 3.13" />
     <img src="https://img.shields.io/badge/FastAPI-SSE%20Streaming-009688.svg" alt="FastAPI" />
     <img src="https://img.shields.io/badge/PostgreSQL-16%20%2B%20pgvector-336791.svg" alt="PostgreSQL 16 + pgvector" />
@@ -175,7 +175,7 @@ StarPlus-V1.0-Dev-Build/
 ├── compose.yaml                            # 完整容器化部署（Nginx:8080 + API + PG16 + Redis7）
 ├── start_starplus.ps1 / stop_starplus.ps1  # Windows 本机开发一键启停脚本
 ├── .env.example                            # 非密钥环境变量模板
-└── LICENSE                                 # GNU AGPL-3.0 开源协议
+└── LICENSE                                 # Apache License 2.0 开源协议
 ```
 
 ---
@@ -269,5 +269,5 @@ $env:PYTHONPATH = "$PWD\apps\api"
 
 ## 开源许可协议（License）
 
-- **源代码许可**：本项目原创源代码采用 **[GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)** 协议开源。任何基于本项目源代码的修改、分发或通过网络向第三方提供服务（包括 Web / SaaS 部署），均须遵守 AGPL-3.0 条款并开放对应修改后的源代码。
+- **源代码许可**：本项目原创源代码采用 **[Apache License 2.0 (Apache-2.0)](LICENSE)** 协议开源。你可以自由使用、修改、分发或商业化使用本项目源代码框架，仅须保留版权声明与本协议文本。
 - **第三方数据声明**：本项目导入脚本所引用的第三方开源题库、标准考点、教材目录与知识图谱数据，其版权与许可均归原开源项目与对应出版社所有（如 `CC BY-NC 4.0` / `CC BY-NC-SA 4.0`），**仅供个人学习与非商业研究使用**；如需对外分发或使用相关数据，请严格遵守各自原许可协议。

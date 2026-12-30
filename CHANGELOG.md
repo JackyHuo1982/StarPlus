@@ -14,7 +14,7 @@
 - **教研与运维管理后台 (`/admin`)**：模型与加密密钥管理（DPAPI / Fernet）、L1–L5 Prompt 插件、单步讲解模板、公共考点管理、题库与图谱批量导入/分桶去重审核、工单与运行观测瀑布。
 - **手机端局域网极简适配（`≤ 768px`）**：极简拍照首页、原生相机拉起、触屏四角大把手裁剪 + 90° 旋转、解题页双悬浮球折叠考点抽屉与竖向操作菜单、星云/星河/题库按需展开。
 - **零 Docker Windows 一键打包工程 (`packaging/`)**：便携 Python 3.13 + 便携 PostgreSQL 16 (pgvector) + Win32 托盘启动器 + Inno Setup 6 安装脚本（含防火墙局域网放行）。
-- **开源合规与自动化基础设施**：新增 GNU AGPL-3.0 `LICENSE`、方案 D「星奕矩阵」矢量品牌 LOGO、公开脱敏教育种子库（Release `v1.0.0` 附件）以及 GitHub Actions CI（Python 3.13 37 项 `pytest` + Node 20 JS 语法校验）。
+- **开源合规与自动化基础设施**：新增 Apache License 2.0 `LICENSE`、方案 D「星奕矩阵」矢量品牌 LOGO、公开脱敏教育种子库（Release `v1.0.0` 附件）以及 GitHub Actions CI（Python 3.13 37 项 `pytest` + Node 20 JS 语法校验）。
 
 ### 安全与稳定性加固（Security & Fixed）
 - 完成 3 轮全栈代码审计修复：加固生产鉴权与 SSRF 防线、SSE 断线宽限与 Redis 冷却重连、沙箱防 DoS 与流式上传限流、`index_outbox` 温和消费与 pgvector 向量对账。

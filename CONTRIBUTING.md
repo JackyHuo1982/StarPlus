@@ -56,6 +56,6 @@ Get-ChildItem apps/web/js/*.js | ForEach-Object { node --check $_.FullName }
 
 ## 4. 开源协议与数据合规
 
-- **源代码**：向本项目提交的代码将遵循 **[GNU AGPL-3.0](LICENSE)** 协议开源。
+- **源代码**：向本项目提交的代码将遵循 **[Apache License 2.0](LICENSE)** 协议开源。
 - **安全红线**：严禁提交任何真实 API Key、密码、`.env`、`admin_code.local.txt` 或包含个人隐私的题图/数据库文件。
 - **教育数据**：请勿向仓库直接提交受版权或商业限制的教材 PDF、付费题库；如涉及开源教育数据导入脚本，必须清晰标注上游出处与原始许可协议（如 `CC BY-NC-SA 4.0`）。
