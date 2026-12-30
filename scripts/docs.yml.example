@@ -1,0 +1,31 @@
+name: Private documentation checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/release-audit.py --self-test && python scripts/release-audit.py
+      - run: node --check windows/bundle/app/apps/web/js/student.js
+      - run: python -X utf8 android/tests/verify114.py
+      - run: npm ci --ignore-scripts
+      - run: npm run docs:build
+        env:
+          DOCS_BROWSER: /usr/bin/google-chrome
+      - run: npm run docs:test
+        env:
+          DOCS_BROWSER: /usr/bin/google-chrome

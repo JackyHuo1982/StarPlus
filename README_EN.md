@@ -1,0 +1,42 @@
+![StarPlus](site/public/banner.svg)
+
+# StarPlus · Guided learning from a photo
+
+[中文首页](README.md) · [User guide](site/guide/index.md) · [Architecture](site/architecture/index.md) · [Development](site/development/index.md) · [Release checklist](site/release/index.md)
+
+**Private review.** This source snapshot covers the Windows desktop app, the browser client and the independent Android 1.1.4 app. The Windows family installer baseline is 1.0.12. No public redistribution license has been granted. The repository does not include family installers, personal records or production credentials.
+
+## What students can do
+
+Photograph one exercise or select a question on a full worksheet. Keep shared instructions and nested subquestions together. Read the solution one step at a time, ask for a simpler explanation, play speech or try another method. On Windows, selecting “完全理解” unlocks the next step. Saved exercises, common exam topics and the knowledge graph support later review.
+
+[Watch a short crop demo](site/public/demo.mp4) · [Explore the learning flow](site/architecture/learning.md)
+
+![Windows frontend with an original sample and simulated empty responses](site/public/crop.png)
+
+## Choose a platform
+
+- **Windows and H5** use the desktop service. A phone can pair as a camera, or a parent can authorize its browser for direct use. These are distinct flows.
+- **Android** uses its own WebView, Java bridge, local data and verification logic. It does not require a running PC for independent use. New AI responses still require network access. The family snapshot does not automatically synchronize subsequent records.
+- **Parents** configure visual perception, text solving, multimodal solving, embeddings and optional speech. Do not expose real credentials in issue reports.
+
+## Follow the code
+
+Start at [the Windows launcher](windows/bundle/launcher/starplus_launcher.py), then open [FastAPI](windows/bundle/app/apps/api/app/main.py), [the solver](windows/bundle/app/apps/api/app/api/v2_solve.py) and [the browser client](windows/bundle/app/apps/web/js/student.js). Under the default policy, solving and Haystack retrieval start concurrently after perception. Textbook-grounded mode waits for references. See the [sequence diagrams](site/architecture/solve.md), [endpoint index](site/development/api.md) and [database dictionary](site/development/database.md).
+
+The [Android app](android/app/) has a separate build path. The [early MVP](legacy-mvp/) and [historical design notes](docs/) are for reference. Review [build prerequisites](site/development/build.md) before attempting an application build.
+
+## Preview the Chinese handbook
+
+Use Node.js 24, Python 3.11+ and Chrome or Edge. After installing packages, run `npx playwright install chromium` if no browser is available.
+
+```sh
+npm ci --ignore-scripts
+npm run docs:build
+npm run docs:test
+npm run docs:preview
+```
+
+Open the printed loopback URL with path `/StarPlus/`. Search locally or use the source map to inspect static references. No backend or model account is needed.
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Change history](CHANGELOG.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)

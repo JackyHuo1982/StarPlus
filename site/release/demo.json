@@ -1,0 +1,12 @@
+{
+  "fixture": "synthetic-demo-v1",
+  "purpose": "Documentation only. Never import into the production database.",
+  "question": "一个长方形的长为 8 厘米，宽为 3 厘米。（1）求周长。（2）① 求面积。② 宽不变，长增加 2 厘米，求增加的面积。",
+  "parts": [
+    {"id": "1", "steps": ["长与宽相加得到 11 厘米", "两组对边共 22 厘米"], "answer": "22 厘米"},
+    {"id": "2", "children": [
+      {"id": "2.1", "steps": ["长乘宽得到 8 × 3"], "answer": "24 平方厘米"},
+      {"id": "2.2", "steps": ["新增部分的宽是 3 厘米", "新增面积为 2 × 3"], "answer": "6 平方厘米"}
+    ]}
+  ]
+}

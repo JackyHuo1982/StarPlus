@@ -1,0 +1,17 @@
+{
+  "name": "starplus-handbook",
+  "private": true,
+  "scripts": {
+    "docs:prepare": "node scripts/diagrams.mjs && python -X utf8 scripts/map.py",
+    "docs:build": "npm run docs:prepare && vitepress build site",
+    "docs:dev": "npm run docs:prepare && vitepress dev site",
+    "docs:preview": "vitepress preview site",
+    "docs:test": "python -X utf8 scripts/check-links.py && node scripts/test.mjs"
+  },
+  "devDependencies": {
+    "mermaid": "12.4.1",
+    "playwright": "1.66.1",
+    "vitepress": "2.0.0-alpha.21",
+    "vue": "^3.5.0"
+  }
+}

@@ -1,0 +1,5 @@
+.vitepress/cache/
+.vitepress/dist/
+public/figures/
+.vitepress/theme/network.json
+.vitepress/home.png

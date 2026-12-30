@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 384 384">
+<title>星奕辅导</title>
+<defs>
+<radialGradient id="night" cx="44%" cy="44%" r="77%"><stop stop-color="#111e40"/><stop offset="1" stop-color="#060d23"/></radialGradient>
+<linearGradient id="rim" x2="0.88" y2="1"><stop stop-color="#4cc7ff"/><stop offset=".55" stop-color="#4967ad"/><stop offset="1" stop-color="#303974"/></linearGradient>
+<linearGradient id="grid" gradientUnits="userSpaceOnUse" x1="94" y1="94" x2="290" y2="107"><stop stop-color="#46c9ff"/><stop offset=".5" stop-color="#799dfa"/><stop offset="1" stop-color="#ac8cff"/></linearGradient>
+<linearGradient id="low" gradientUnits="userSpaceOnUse" x1="94" y1="290" x2="290" y2="290"><stop stop-color="#605fd3"/><stop offset=".55" stop-color="#6288f2"/><stop offset="1" stop-color="#4ccaff"/></linearGradient>
+<linearGradient id="ray" gradientUnits="userSpaceOnUse" x1="94" y1="290" x2="279" y2="107"><stop stop-color="#5656be"/><stop offset=".55" stop-color="#719fff"/><stop offset="1" stop-color="#ad8aff"/></linearGradient>
+<linearGradient id="column" gradientUnits="userSpaceOnUse" x1="94" y1="94" x2="94" y2="290"><stop stop-color="#54bcff"/><stop offset="1" stop-color="#555cc8"/></linearGradient>
+<linearGradient id="right" gradientUnits="userSpaceOnUse" x1="290" y1="130" x2="290" y2="290"><stop stop-color="#b694ff"/><stop offset=".45" stop-color="#979dff"/><stop offset="1" stop-color="#4ccaff"/></linearGradient>
+</defs>
+<rect x="3" y="3" width="378" height="378" rx="89" fill="url(#night)" stroke="url(#rim)" stroke-width="6"/>
+<g fill="none" stroke-width="7.5" stroke-linecap="round">
+<path stroke="url(#column)" d="M94 94V290M192 94V290"/>
+<path stroke="url(#right)" d="M290 139V290"/>
+<path stroke="url(#grid)" d="M94 94H245M94 192H290"/>
+<path stroke="url(#low)" d="M94 290H290"/>
+<path stroke="url(#ray)" d="M94 192L268 105M94 290L274 110M192 290L279 116"/>
+<g fill="#0c1632">
+<circle cx="94" cy="94" r="13.5" stroke="#46c9ff"/>
+<circle cx="192" cy="94" r="13.5" stroke="#9995ff"/>
+<circle cx="94" cy="192" r="13.5" stroke="#558de4"/>
+<circle cx="192" cy="192" r="13.5" stroke="#719fff"/>
+<circle cx="290" cy="192" r="13.5" stroke="#a399ff"/>
+<circle cx="94" cy="290" r="13.5" stroke="#605fd3"/>
+<circle cx="192" cy="290" r="13.5" stroke="#6288f2"/>
+<circle cx="290" cy="290" r="13.5" stroke="#4ccaff"/>
+</g></g>
+<path fill="#fff" transform="translate(290 94) scale(1)" d="M0-34C4-11 11-4 34 0C11 4 4 11 0 34C-4 11-11 4-34 0C-11-4-4-11 0-34Z"/>
+</svg>

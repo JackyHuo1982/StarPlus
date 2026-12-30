@@ -10,3 +10,4 @@ pgdata/
 media/
 *.password
 *.local.txt
+node_modules/
