@@ -1,6 +1,6 @@
-# StarPlus-Installer Windows 家庭版 1.1.0
+# StarPlus V1.1.0 HomeEdition Installer · Windows 家庭版
 
-本目录保存 Windows 家庭版源码。历史基线来自本机安装目录和 1.0.12 构建归档。当前源码已修改，不能再按旧版 146 文件的校验值判断发布是否成功。业务配置、密钥、管理员口令、学习记录、原图、种子、运行时均不得提交到本仓库。正式数据的加密备份见 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data)。
+本目录保存 Windows 家庭版源码。历史基线来自本机安装目录和 1.0.12 构建归档。当前源码已修改，不能再按旧版 146 文件的校验值判断发布是否成功。业务配置、密钥、管理员口令、学习记录、原图、种子、运行时均不得提交到本仓库。正式数据的加密备份在本地单独保管。
 
 ## 运行时与版本
 

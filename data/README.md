@@ -1,6 +1,6 @@
 # 星奕辅导公共教学库
 
-[下载 Windows 家庭版或 Android 安装包](https://github.com/JackyHuo1982/StarPlus-Installer/releases/latest)。选择 HomeEdition，在新建资料时自动加载下表内容。已有资料不会被覆盖。浏览题库不需要模型密钥。拍照辅导、语音和在线查询向量需要用户配置相应服务。
+[下载 Windows 家庭版或 Android 安装包](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/releases/latest)。选择 HomeEdition，在新建资料时自动加载下表内容。已有资料不会被覆盖。浏览题库不需要模型密钥。拍照辅导、语音和在线查询向量需要用户配置相应服务。
 
 | 文件 | 数量 | 内容（按字段顺序） |
 | --- | ---: | --- |

@@ -12,7 +12,7 @@ npm run docs:build
 npm run docs:preview
 ```
 
-完成构建后，Windows 用户也可以双击仓库根目录的「打开星奕文档.cmd」。它在随机本机端口启动只读预览，关闭终端即可停止。使用 npm 时，打开终端显示地址的 `/StarPlus-Installer/` 路径。只供本人阅读时保持默认回环监听。发布物在 `site/.vitepress/dist`，不要把整个仓库当作网站根目录。开发时可用 `npm run docs:dev`，结构图或源码变动后重新运行构建。
+完成构建后，Windows 用户也可以双击仓库根目录的「打开星奕文档.cmd」。它在随机本机端口启动只读预览，关闭终端即可停止。使用 npm 时，打开终端显示地址的 `/StarPlus-V1.1.0-HomeEdition-Installer/` 路径。只供本人阅读时保持默认回环监听。发布物在 `site/.vitepress/dist`，不要把整个仓库当作网站根目录。开发时可用 `npm run docs:dev`，结构图或源码变动后重新运行构建。
 
 ## 文件位置
 

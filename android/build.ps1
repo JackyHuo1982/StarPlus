@@ -65,7 +65,7 @@ try {
   New-Item -ItemType Directory -Force "$work/teaching/assets"|Out-Null
   & $Python -B "$PSScriptRoot/../packaging/catalog.py" "$work/teaching/assets/catalog"
   Check-ExitCode
-  $apk="$PSScriptRoot/release/StarPlus-V1.1-HomeEdition-Android.apk"
+  $apk="$PSScriptRoot/release/StarPlus-V1.1.0-HomeEdition-Android.apk"
   $manifest="$work/AndroidManifest.xml"
   [void]$meta.SetAttribute('versionCode','http://schemas.android.com/apk/res/android','10')
   [IO.File]::WriteAllText("$work/assets/legacy-points.json",'{}')

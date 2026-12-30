@@ -1,4 +1,4 @@
-# 第一次使用 StarPlus-Installer
+# 第一次使用 StarPlus V1.1.0 HomeEdition Installer
 
 想在电脑大屏上看一道几何题？打开 Windows 学生端，用手机扫码传图，在电脑上框住题干和配图，确认后再开始。只带手机出门时，可以在已安装的 Android 独立版里直接拍题。
 

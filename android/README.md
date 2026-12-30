@@ -1,4 +1,4 @@
-# StarPlus-Installer Android 1.1.0
+# StarPlus V1.1.0 HomeEdition Installer · Android
 
 包名为 `cn.starplus.tutor`，最低 API 29，目标 API 35。统一显示版本为 **1.1.0**，内部升级序号为 **versionCode 8**。旧家庭版 1.1.4 使用序号 7。核对升级时请同时检查包名、序号与签名证书，不能只看版本名称。测试签名无法覆盖原签名应用，切勿为绕过签名问题卸载旧应用。
 
@@ -20,7 +20,7 @@ python -X utf8 android/tests/build_contract.py Clean
 
 ## 家庭版构建与升级
 
-1. 从 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data) 加密备份恢复原 `mobile112.spx`、签名 `sign.p12`、`sign.password` 及 `家庭导入密码.txt`。文件名中的 112 表示沿用的快照格式。默认快照路径为 `android/build/mobile112.spx`，默认私有目录为 `%LOCALAPPDATA%/StarPlusAndroidPrivate`。
+1. 从本地加密备份恢复原 `mobile112.spx`、签名 `sign.p12`、`sign.password` 及 `家庭导入密码.txt`。文件名中的 112 表示沿用的快照格式。默认快照路径为 `android/build/mobile112.spx`，默认私有目录为 `%LOCALAPPDATA%/StarPlusAndroidPrivate`。
 2. 对可信的原始家庭 APK 运行 `apksigner.bat verify --print-certs`，取得签名证书的 SHA-256 摘要。原家庭 APK 1.1.4 文件的 SHA-256 为 `5497C0E4B74CA8AA7B845C2AB4C35767DBFC41A69363E6D4CB4A8A16CF4FC5CD`，文件摘要与证书摘要用途不同。
 3. 在私有构建环境使用带 cryptography 的 Python。以下命令中的变量分别指向可信证书摘要、Python 可执行文件、快照及私有目录。
 

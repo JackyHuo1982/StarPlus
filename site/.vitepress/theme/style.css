@@ -6,7 +6,7 @@
 .planet img{width:100%;max-height:415px}
 .eyebrow,.portals span{font:600 13px/1.6 'Segoe UI',sans-serif;letter-spacing:.16em;color:var(--vp-c-brand-1)}
 .planet>div{container-type:inline-size}
-.planet h1{font-size:clamp(24px,9.4cqi,60px);line-height:1.15;font-weight:750;margin:16px 0 20px;letter-spacing:.02em}
+.planet h1{font-size:clamp(22px,8.1cqi,52px);line-height:1.15;font-weight:750;margin:16px 0 20px;letter-spacing:.02em}
 .planet h2,.tour h2{font-size:clamp(23px,2vw,31px);font-weight:620;line-height:1.5;margin-bottom:14px}
 .planet h2+p,.portals p,.tour small, .landing footer{color:var(--vp-c-text-2);line-height:1.85}
 .planet h2+p{max-width:465px;font-size:16px}
@@ -35,3 +35,5 @@
 .vp-doc td{min-width:88px;overflow-wrap:normal}
 .vp-doc td code{white-space:nowrap}
 @media(max-width:780px){.landing{padding:0 22px}.planet,.tour,.portals{grid-template-columns:1fr;gap:14px}.planet{padding:44px 0 16px}.planet img{height:215px}.portals a{padding:16px 19px}.portals b{margin:5px 0}.actions a{padding:10px 13px;font-size:14px}.tour{margin:42px 0}.tour img{margin-top:6px}.landing footer a{margin-left:0}}
+
+.VPNavBarTitle .title{min-width:0;white-space:normal;line-height:1.12;font-size:clamp(12px,1.1vw,16px);max-width:240px}

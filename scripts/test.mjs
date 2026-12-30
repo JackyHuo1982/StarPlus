@@ -3,7 +3,7 @@ import {spawn} from 'node:child_process'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {setTimeout as wait} from 'node:timers/promises'
-const port=42731, base='http://127.0.0.1:'+port+'/StarPlus-Installer/'
+const port=42731, base='http://127.0.0.1:'+port+'/StarPlus-V1.1.0-HomeEdition-Installer/'
 const server=spawn(process.execPath,['node_modules/vitepress/bin/vitepress.js','preview','site','--host','127.0.0.1','--port',String(port)],{stdio:'inherit'})
 let browser
 try{

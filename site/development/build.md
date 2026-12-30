@@ -4,7 +4,7 @@
 
 ## 选择可执行的目标
 
-需要恢复家庭构建材料时，按 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data) 的说明操作。解密目录必须与源码工作区分开。
+需要恢复家庭构建材料时，按本地备份中的恢复说明操作。解密目录必须与源码工作区分开。
 
 |目标|只用源代码能完成吗|还需准备|
 |---|---|---|
@@ -69,13 +69,13 @@ pwsh -File android/build.ps1 -Mode Clean -ToolsRoot '..\tools' -Vault '..\test-s
 
 ## HomeEdition 内置公共教学库
 
-首次创建资料时加载 14,220 道题、3,767 个考点、12,100 个知识点及 17,987 条预计算向量。已有资料不覆盖。离线可浏览，在线模型需自行配置。构建只读取主仓库 [data 目录](https://github.com/JackyHuo1982/StarPlus-Installer/tree/main/data)，无需连接原始数据库。教学数据仅限非商业用途，署名及许可随包附于 NOTICE.txt。
+首次创建资料时加载 14,220 道题、3,767 个考点、12,100 个知识点及 17,987 条预计算向量。已有资料不覆盖。离线可浏览，在线模型需自行配置。构建只读取主仓库 [data 目录](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/tree/main/data)，无需连接原始数据库。教学数据仅限非商业用途，署名及许可随包附于 NOTICE.txt。
 
 ~~~powershell
 python -B packaging/clean.py 'C:\Program Files\StarPlus\runtime' '..\home-stage' --home
 ISCC.exe '..\home-stage\clean.iss'
 pwsh -File android/build.ps1 -Mode Clean -HomeEdition -ToolsRoot '..\tools' -Vault '..\test-signing'
-python -B tests/public_examples.py android/release/StarPlus-V1.1-HomeEdition-Android.apk ../home-stage/bundle/launcher/catalog
+python -B tests/public_examples.py android/release/StarPlus-V1.1.0-HomeEdition-Android.apk ../home-stage/bundle/launcher/catalog
 ~~~
 
 Windows 安装程序以 HomeEdition 命名，家庭数据迁移包仍通过 mobile.iss 单独构建。Windows 首次迁移完成后用单个事务写入公共教学库与现有向量。Android HomeEdition 内部版本码为 10，家庭版与普通空库版仍为 8。Android HomeEdition 和普通空库版使用同一试用签名，历史家庭签名与试用签名不同。请勿卸载已有家庭版来试用。

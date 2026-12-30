@@ -9,7 +9,7 @@ const cards=[['01','用户指南','从安装开始，学会拍题、追问和分
 <div class="landing">
 <section class="planet">
 <div><p class="eyebrow">星奕辅导　/　K12 学习助手</p>
-<h1>StarPlus-Installer</h1>
+<h1>StarPlus V1.1.0 HomeEdition Installer</h1>
 <h2>从拍下一道题，到看懂每一步。</h2>
 <p>用手机拍题，在电脑上逐步阅读讲解。遇到没看懂的步骤，可以展开追问，或听老师用更口语化的方式讲一遍。</p>
 <div class="actions"><a :href="url('/guide/')">开始使用　→</a><a :href="url('/map.html')">探索源码地图</a></div>

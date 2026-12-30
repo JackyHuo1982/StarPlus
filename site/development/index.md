@@ -6,7 +6,7 @@
 
 ## 先看顶层
 
-配套的加密备份保存在独立私有仓库 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data)。仅浏览文档或源码无需访问该仓库。
+家庭数据在本地单独加密备份。浏览源码和构建教学库无需访问家庭数据。
 
 |位置|职责|阅读建议|
 |---|---|---|

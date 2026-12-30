@@ -1,6 +1,6 @@
-![StarPlus-Installer](site/public/banner.svg)
+![StarPlus V1.1.0 HomeEdition Installer](site/public/banner.svg)
 
-# StarPlus-Installer
+# StarPlus V1.1.0 HomeEdition Installer
 
 **[Windows 家庭版 v1.1.0 · Android v1.1.0](CHANGELOG.md)**
 
@@ -8,9 +8,9 @@
 
 星奕辅导面向 K12 学生。学生用手机或电脑拍下题目，检查框选范围，再按自己的节奏阅读解答。遇到没看懂的一步，可以展开讲解、听语音、换解法或追问。家长通过管理入口配置模型与语音。
 
-**私有评审中。** 本仓库提供 Windows、Web/H5 和 Android 源码与文档。家庭安装包和真实学习资料由独立的私有仓库 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data) 加密保存，不在本仓库提供下载。项目自有代码采用 [AGPL-3.0-only](LICENSE)，仅限第 3 版。参阅[授权范围](LICENSING.md)、[发布检查](site/release/index.md)和[自动检查](.github/workflows/docs.yml)。
+**私有评审中。** 本仓库提供 Windows、Web/H5 和 Android 源码与文档。含个人配置的家庭安装包和真实学习资料在本地加密保存，不在本仓库提供下载。项目自有代码采用 [AGPL-3.0-only](LICENSE)，仅限第 3 版。参阅[授权范围](LICENSING.md)、[发布检查](site/release/index.md)和[自动检查](.github/workflows/docs.yml)。
 
-**[下载 Windows 和 Android 试用版](https://github.com/JackyHuo1982/StarPlus-Installer/releases/latest)** · 需登录有仓库访问权限的 GitHub 账号。HomeEdition 首次安装提供[公共教学库](data/README.md)（14,220 道题、3,767 个考点、12,100 个知识点，限非商业使用），普通 Clean 版从空库开始。联网辅导需自备模型配置。已有家庭版请勿用试用包升级。
+**[下载 Windows 和 Android 试用版](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/releases/latest)** · 需登录有仓库访问权限的 GitHub 账号。HomeEdition 首次安装提供[公共教学库](data/README.md)（14,220 道题、3,767 个考点、12,100 个知识点，限非商业使用），普通 Clean 版从空库开始。联网辅导需自备模型配置。已有家庭版请勿用试用包升级。
 
 ## 第一次来，从这里开始
 
@@ -85,6 +85,6 @@ npm run docs:test
 npm run docs:preview
 ```
 
-首次构建完成后，Windows 用户下次可直接双击 [打开星奕文档.cmd](打开星奕文档.cmd)。使用 npm 时，打开终端显示的本机地址，路径为 `/StarPlus-Installer/`。在「源码地图」中选择功能、接口、函数或表，沿引用查看上下游。静态匹配不能覆盖所有运行时调用。文档构建不需要业务数据库、管理码或模型密钥。
+首次构建完成后，Windows 用户下次可直接双击 [打开星奕文档.cmd](打开星奕文档.cmd)。使用 npm 时，打开终端显示的本机地址，路径为 `/StarPlus-V1.1.0-HomeEdition-Installer/`。在「源码地图」中选择功能、接口、函数或表，沿引用查看上下游。静态匹配不能覆盖所有运行时调用。文档构建不需要业务数据库、管理码或模型密钥。
 
 [贡献规范](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [安全反馈](SECURITY.md) · [第三方组件](THIRD_PARTY_NOTICES.md) · [路线图](ROADMAP.md)

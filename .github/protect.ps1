@@ -1,6 +1,6 @@
 param([switch]$Apply)
 $ErrorActionPreference='Stop'
-$repo='JackyHuo1982/StarPlus-Installer'
+$repo='JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer'
 $state=gh api "repos/$repo" | ConvertFrom-Json
 if ($LASTEXITCODE -or !$state.private -or $state.full_name -ne $repo -or $state.default_branch -ne 'main'){throw 'Expected private main repository'}
 $endpoint="repos/$repo/branches/main/protection"

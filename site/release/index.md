@@ -1,6 +1,6 @@
 # 发布准备与验收
 
-> **私有评审中。** 源码仓库与数据仓库 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data) 均保持私有。本阶段可以验证文档和发布阻断机制，不可直接分发当前家庭版。此页不包含下载链接或用户记录。
+> **私有评审中。** 主仓库保持私有，家庭数据仅保留本地加密备份。本阶段可以验证文档和发布阻断机制，不可直接分发当前家庭版。此页不包含下载链接或用户记录。
 
 ## 识别发行边界
 
@@ -45,7 +45,7 @@ python scripts/release-audit.py --public
 
 ## AGPL-3.0-only 授权与交付
 
-本项目自有程序采用 [AGPL-3.0-only](https://github.com/JackyHuo1982/StarPlus-Installer/blob/main/LICENSE)，仅第 3 版。详见[授权范围](https://github.com/JackyHuo1982/StarPlus-Installer/blob/main/LICENSING.md)。许可证允许商用。工作流不发布网站、安装包或 StarPlus-Installer-Data 中的备份。
+本项目自有程序采用 [AGPL-3.0-only](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/blob/main/LICENSE)，仅第 3 版。详见[授权范围](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/blob/main/LICENSING.md)。许可证允许商用。工作流不发布网站、安装包或本地家庭备份。
 
 - 分发桌面程序或 APK 前，按第 6 条落实与该版本对应的完整源码、构建及安装材料。用可替代的初始化流程隔离私密凭据与学习数据。
 - 对允许网络交互的修改版，按第 13 条向远程交互用户显著提供免费取得对应源码的入口。验证这些用户确实能够下载。
@@ -57,7 +57,7 @@ python scripts/release-audit.py --public
 2. 审查解包清单及应用首次运行产生的文件，排除旧账户、设备授权、密钥、私人记录、题图和家庭签名材料。
 3. 使用合成题验证 Windows、H5 和 Android 的题干、分步解锁、多问导航、重启和重装，记录各平台支持范围。
 4. 核对最终二进制摘要、软件物料清单、授权原文、变更记录与回退步骤。至少由一名独立维护者复查。
-5. 由所有者另行决定发行对象、授权及托管方式。StarPlus-Installer-Data 及其恢复材料始终排除在发布范围外。
+5. 由所有者另行决定发行对象、授权及托管方式。本地离线备份及其恢复材料始终排除在发布范围外。
 
 使用入口见 [用户指南](../guide/index.md)，实现证据见 [架构](../architecture/index.md) 与 [开发指南](../development/index.md)。仓库根目录的 `SECURITY.md`、`CONTRIBUTING.md` 和 `THIRD_PARTY_NOTICES.md` 分别提供私密报告、贡献流程和随附声明核对表。
 

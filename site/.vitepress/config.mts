@@ -6,9 +6,9 @@ const groups=[
  ['开发指南','development',[['目录与模块',''],['环境与构建','build'],['接口索引','api'],['数据字典','database'],['测试与验收','testing']]],
  ['参与项目','release',[['发布检查',''],['阅读本站源码','../handbook']]]
 ]
-const base='/StarPlus-Installer/'
+const base='/StarPlus-V1.1.0-HomeEdition-Installer/'
 export default defineConfig({
- base,lang:'zh-CN',title:'StarPlus-Installer',description:'StarPlus-Installer · 拍照辅导使用手册与开发者文档',
+ base,lang:'zh-CN',title:'StarPlus V1.1.0 HomeEdition Installer',description:'StarPlus V1.1.0 HomeEdition Installer · 拍照辅导使用手册与开发者文档',
  appearance:{initialValue:'dark'},head:[['link',{rel:'icon',href:base+'logo.svg'}]],
  markdown:{config(md){
  const orig=md.renderer.rules.fence
@@ -19,10 +19,10 @@ export default defineConfig({
  return '<figure class="arch"><a href="'+u+'" target="_blank" rel="noopener"><img src="'+u.slice(base.length-1)+'" alt="架构图，打开可放大查看" />打开原图 ↗</a></figure>'
  }
  }},
- themeConfig:{logo:'/logo.svg',siteTitle:'StarPlus-Installer',nav:[{text:'使用手册',link:'/guide/'},{text:'技术架构',link:'/architecture/'},{text:'源码地图',link:'/map'},{text:'开发指南',link:'/development/'},{text:'发布准备',link:'/release/'}],
+ themeConfig:{logo:'/logo.svg',siteTitle:'StarPlus V1.1.0 HomeEdition Installer',nav:[{text:'使用手册',link:'/guide/'},{text:'技术架构',link:'/architecture/'},{text:'源码地图',link:'/map'},{text:'开发指南',link:'/development/'},{text:'发布准备',link:'/release/'}],
  sidebar:groups.map(([text,dir,links])=>({text,collapsed:false,items:links.map(([text,file])=>({text,link:file.startsWith('../')?'/handbook':'/'+dir+'/'+file}))})),
  search:{provider:'local',options:{translations:{button:{buttonText:'搜索文档',buttonAriaLabel:'搜索文档'},modal:{noResultsText:'没有匹配内容',resetButtonTitle:'清空输入'}}}},
  outline:{label:'本页导航',level:[2,3]},docFooter:{prev:'上一篇',next:'下一篇'},sidebarMenuLabel:'文档目录',returnToTopLabel:'返回顶部',darkModeSwitchLabel:'深色模式',
- socialLinks:[{icon:'github',link:'https://github.com/JackyHuo1982/StarPlus-Installer'}]
+ socialLinks:[{icon:'github',link:'https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer'}]
  }
 })

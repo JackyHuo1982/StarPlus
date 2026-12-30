@@ -64,5 +64,5 @@ if __name__ == "__main__":
             "星奕辅导 Windows 家庭版。首次安装含公共教学库，不含个人数据。请家长在后台配置模型。".encode())
         iss = args.target / "clean.iss"
         recipe = iss.read_text("utf-8-sig").replace("StarPlus-Clean-{#ReleaseVersion}-x64",
-            "StarPlus-V1.1-HomeEdition-Installer-x64").replace("空库安装包","Windows 家庭版安装包")
+            "StarPlus-V1.1.0-HomeEdition-Installer-x64").replace("空库安装包","Windows 家庭版安装包")
         iss.write_text(recipe,encoding="utf-8-sig")

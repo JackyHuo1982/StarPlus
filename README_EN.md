@@ -1,14 +1,14 @@
-![StarPlus-Installer](site/public/banner.svg)
+![StarPlus V1.1.0 HomeEdition Installer](site/public/banner.svg)
 
-# StarPlus-Installer
+# StarPlus V1.1.0 HomeEdition Installer
 
 **[Windows Family v1.1.0 · Android v1.1.0](CHANGELOG.md)**
 
 [中文首页](README.md) · [User guide](site/guide/index.md) · [Architecture](site/architecture/index.md) · [Development](site/development/index.md) · [Release checklist](site/release/index.md)
 
-**Private review.** This source snapshot covers the Windows desktop app, the browser client and the independent Android app. Original project code is licensed under [AGPL-3.0-only](LICENSE). See the [scope and notices](LICENSING.md). Family installers, personal records and production credentials are backed up separately in the encrypted private repository [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data).
+**Private review.** This source snapshot covers the Windows desktop app, the browser client and the independent Android app. Original project code is licensed under [AGPL-3.0-only](LICENSE). See the [scope and notices](LICENSING.md). Family installers, personal records and production credentials are backed up separately in an encrypted offline archive.
 
-**[Download the Windows and Android trial installers](https://github.com/JackyHuo1982/StarPlus-Installer/releases/latest)** with an authorized GitHub account. HomeEdition includes the [noncommercial teaching catalog](data/README.md) with 14,220 questions, 3,767 exam points and 12,100 knowledge nodes on first installation. Clean starts empty. Online tutoring requires your own model credentials. Do not use them to upgrade a family installation.
+**[Download the Windows and Android trial installers](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/releases/latest)** with an authorized GitHub account. HomeEdition includes the [noncommercial teaching catalog](data/README.md) with 14,220 questions, 3,767 exam points and 12,100 knowledge nodes on first installation. Clean starts empty. Online tutoring requires your own model credentials. Do not use them to upgrade a family installation.
 
 ## What students can do
 
@@ -41,6 +41,6 @@ npm run docs:test
 npm run docs:preview
 ```
 
-Open the printed loopback URL with path `/StarPlus-Installer/`. Search locally or use the source map to inspect static references. No backend or model account is needed.
+Open the printed loopback URL with path `/StarPlus-V1.1.0-HomeEdition-Installer/`. Search locally or use the source map to inspect static references. No backend or model account is needed.
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Change history](CHANGELOG.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
