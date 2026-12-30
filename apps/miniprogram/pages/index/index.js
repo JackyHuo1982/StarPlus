@@ -6,7 +6,7 @@ Page({
   },
 
   onLoad(options) {
-    const base = (app.globalData.webBaseUrl || 'http://127.0.0.1:8765').replace(/\/+$/, '');
+    const base = (app.globalData.webBaseUrl || 'http://127.0.0.1:18765').replace(/\/+$/, '');
     const userId = encodeURIComponent(options?.user_id || app.globalData.userId || 'guest');
     const token = app.globalData.token ? `&token=${encodeURIComponent(app.globalData.token)}` : '';
     const webUrl = `${base}/?source=miniprogram&user_id=${userId}${token}`;

@@ -94,7 +94,7 @@ docker exec starplus-postgres rm -f /tmp/seed.dump
 | :--- | :--- | :--- |
 | `STARPLUS_ENV` | `development` | 运行环境：`development` / `staging` / `production` / `test` |
 | `STARPLUS_HOST` | `127.0.0.1` | 监听地址（需局域网访问时设为 `0.0.0.0`） |
-| `STARPLUS_PORT` | `18765`（脚本）/ `8765`（代码默认） | API 与 Web 服务监听端口 |
+| `STARPLUS_PORT` | `18765` | API 与 Web 服务监听端口 |
 | `STARPLUS_LOG_LEVEL` | `INFO` | 日志级别：`DEBUG` / `INFO` / `WARNING` / `ERROR` |
 | `STARPLUS_MOCK_MODE` | `false` | 是否启用离线 Mock 解题模式（生产环境必须 `false`） |
 

@@ -14,8 +14,8 @@ if exist "%PID_FILE%" (
     )
     del /q "%PID_FILE%" >nul 2>&1
 ) else (
-    echo [StarPlus 1.0] 未找到 PID 文件，尝试清理监听 8765 端口的本机进程...
-    powershell -NoProfile -Command "Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }"
+    echo [StarPlus 1.0] 未找到 PID 文件，尝试清理监听 18765 端口的本机进程...
+    powershell -NoProfile -Command "Get-NetTCPConnection -LocalPort 18765 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }"
 )
 
 if /i "%1"=="--all" (

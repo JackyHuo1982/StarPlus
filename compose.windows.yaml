@@ -9,7 +9,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-starplus}
       TZ: Asia/Shanghai
     ports:
-      - "127.0.0.1:${POSTGRES_PORT:-55435}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-55436}:5432"
     volumes:
       - starplus_win_pgdata:/var/lib/postgresql/data
       - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
@@ -25,7 +25,7 @@ services:
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
     ports:
-      - "127.0.0.1:${REDIS_PORT:-56385}:6379"
+      - "127.0.0.1:${REDIS_PORT:-56386}:6379"
     volumes:
       - starplus_win_redisdata:/data
     healthcheck:

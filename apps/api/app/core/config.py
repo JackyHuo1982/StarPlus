@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     app_version: str = "1.0.0"
     protocol_version: str = "v2"
     host: str = "127.0.0.1"
-    port: int = 8765
+    port: int = 18765
     log_level: str = "INFO"
 
     # Mock 模式（无真实上游模型或离线验收时按需启用）
@@ -49,11 +49,11 @@ class Settings(BaseSettings):
 
     # 数据库配置（生产强制 PostgreSQL 16 + pgvector；单测支持 SQLite 隔离库）
     database_url: str = Field(
-        default="postgresql+asyncpg://starplus:starplus_dev_change_me@127.0.0.1:55435/starplus",
+        default="postgresql+asyncpg://starplus:starplus_dev_change_me@127.0.0.1:55436/starplus",
         description="SQLAlchemy 异步数据库连接串",
     )
     database_sync_url: str = Field(
-        default="postgresql+psycopg://starplus:starplus_dev_change_me@127.0.0.1:55435/starplus",
+        default="postgresql+psycopg://starplus:starplus_dev_change_me@127.0.0.1:55436/starplus",
         description="Alembic / 同步脚本数据库连接串",
     )
     require_postgres: bool = False
@@ -62,7 +62,7 @@ class Settings(BaseSettings):
     db_echo: bool = False
 
     # Redis 配置（单测或本机无 Redis 时支持内存降级，降级后按冷却间隔自动尝试重连真实 Redis）
-    redis_url: str = "redis://127.0.0.1:56385/0"
+    redis_url: str = "redis://127.0.0.1:56386/0"
     redis_fallback_memory: bool = True
     redis_reconnect_cooldown_sec: float = 15.0
 
@@ -106,7 +106,7 @@ class Settings(BaseSettings):
     # 是否允许模型 base_url 指向私网/本机地址（None 时仅开发/测试环境允许，生产默认禁止防 SSRF）
     allow_private_model_base_url: bool | None = None
     cors_origins: str = (
-        "http://127.0.0.1:8765,http://localhost:8765,"
+        "http://127.0.0.1:18765,http://localhost:18765,"
         "http://127.0.0.1:8080,http://localhost:8080"
     )
 

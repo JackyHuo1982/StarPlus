@@ -12,7 +12,7 @@ if not exist "%ROOT_DIR%\.env" (
     echo [StarPlus 1.0] 已从 .env.example 生成 .env（模型密钥请通过后台加密录入）
 )
 
-echo [StarPlus 1.0] 1/3 启动 PostgreSQL 16 (55435) 与 Redis 7 (56385)...
+echo [StarPlus 1.0] 1/3 启动 PostgreSQL 16 (55436) 与 Redis 7 (56386)...
 docker compose -f "%ROOT_DIR%\compose.windows.yaml" up -d
 if errorlevel 1 (
     echo [警告] Docker Compose 启动失败，请确认 Docker Desktop (Linux 容器引擎) 正在运行。
@@ -47,5 +47,5 @@ if errorlevel 1 (
 .venv\Scripts\python.exe -c "import asyncio; from app.db.init_db import init_database; asyncio.run(init_database(create_tables=False))"
 popd
 
-echo [StarPlus 1.0] 初始化完成！运行 scripts\start.cmd 启动本机 8765 服务。
+echo [StarPlus 1.0] 初始化完成！运行 scripts\start.cmd 启动本机 18765 服务。
 endlocal
