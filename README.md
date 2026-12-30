@@ -2,12 +2,13 @@
 
 # 星奕辅导 · StarPlus
 
+**[Windows 家庭版 v1.0.12 · Android 独立版 v1.1.4](CHANGELOG.md)**
+
 [English](README_EN.md) · [使用手册](site/guide/index.md) · [16 张架构图](site/architecture/index.md) · [开发目录](site/development/index.md) · [接口](site/development/api.md) · [数据字典](site/development/database.md) · [版本记录](CHANGELOG.md)
 
 学生用手机或电脑拍下题目，检查框选范围，再按自己的节奏阅读解答。遇到没看懂的一步，可以展开讲解、听语音、换解法或追问。家长通过管理入口配置模型与语音。
 
-**私有评审中** · Windows 家庭版 1.0.12 · Android 1.1.4 · Web/H5
-本仓库提供源码与文档。家庭安装包和真实学习资料不提供下载。项目自有代码采用 [AGPL-3.0-only](LICENSE)，仅限第 3 版。参阅[授权范围](LICENSING.md)、[发布检查](site/release/index.md)和[自动检查](.github/workflows/docs.yml)。
+**私有评审中。** 本仓库提供 Windows、Web/H5 和 Android 源码与文档。家庭安装包和真实学习资料不提供下载。项目自有代码采用 [AGPL-3.0-only](LICENSE)，仅限第 3 版。参阅[授权范围](LICENSING.md)、[发布检查](site/release/index.md)和[自动检查](.github/workflows/docs.yml)。
 
 ## 第一次来，从这里开始
 
