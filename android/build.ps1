@@ -61,15 +61,17 @@ try {
   Copy-Item -LiteralPath "$PSScriptRoot/app/assets/$name" -Destination $dest
  }
  if($HomeEdition){
-  & $Python -B "$PSScriptRoot/../packaging/examples.py" "$work/assets/examples.json"
+  # Windows aapt2 emits backslashes for nested assets. jar preserves APK paths.
+  New-Item -ItemType Directory -Force "$work/teaching/assets"|Out-Null
+  & $Python -B "$PSScriptRoot/../packaging/catalog.py" "$work/teaching/assets/catalog"
   Check-ExitCode
   $apk="$PSScriptRoot/release/StarPlus-V1.1-HomeEdition-Android.apk"
   $manifest="$work/AndroidManifest.xml"
-  [void]$meta.SetAttribute('versionCode','http://schemas.android.com/apk/res/android','9')
+  [void]$meta.SetAttribute('versionCode','http://schemas.android.com/apk/res/android','10')
   [IO.File]::WriteAllText("$work/assets/legacy-points.json",'{}')
   $meta.OwnerDocument.Save($manifest)
   $js="$work/assets/app.js"
-  $content=[IO.File]::ReadAllText($js).Replace('1.1.0（8）','1.1.0（9）')
+  $content=[IO.File]::ReadAllText($js).Replace('1.1.0（8）','1.1.0（10）')
   [IO.File]::WriteAllText($js,$content)
  }
  javac -sourcepath "$work/classes" -encoding UTF-8 -source 8 -target 8 -bootclasspath "$sdk/core-lambda-stubs.jar;$android" -d "$work/classes" @(Get-ChildItem "$PSScriptRoot/app/*.java" | ForEach-Object {$_.FullName})
@@ -84,6 +86,10 @@ try {
  Check-ExitCode
  if($Mode -eq 'Family'){
   & $Python -X utf8 "$PSScriptRoot/bundle_family.py" $Vault $Snapshot "$work/base.apk"
+  Check-ExitCode
+ }
+ if($HomeEdition){
+  jar uf "$work/base.apk" -C "$work/teaching" assets/catalog
   Check-ExitCode
  }
  jar uf "$work/base.apk" -C "$work/dex" classes.dex

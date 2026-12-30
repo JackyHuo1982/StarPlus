@@ -58,11 +58,11 @@ if __name__ == "__main__":
     stage(args.runtime.resolve(),args.target.resolve())
     if args.home:
         launcher = args.target / "bundle/launcher"
-        subprocess.run([sys.executable,"-B",root/"packaging/examples.py",launcher/"examples.json"],check=True)
+        subprocess.run([sys.executable,"-B",root/"packaging/catalog.py",launcher/"catalog","--desktop"],check=True)
         shutil.copyfile(root/"packaging/import_examples.py",launcher/"import_examples.py")
         (args.target/"bundle/README_INSTALL.txt").write_bytes(
-            "星奕辅导公开示例版。首次安装含九科示例，不含个人数据。请家长在后台配置模型。".encode())
+            "星奕辅导 Windows 家庭版。首次安装含公共教学库，不含个人数据。请家长在后台配置模型。".encode())
         iss = args.target / "clean.iss"
         recipe = iss.read_text("utf-8-sig").replace("StarPlus-Clean-{#ReleaseVersion}-x64",
-            "StarPlus-V1.1-HomeEdition-Installer-x64").replace("空库安装包","公开示例安装包")
+            "StarPlus-V1.1-HomeEdition-Installer-x64").replace("空库安装包","Windows 家庭版安装包")
         iss.write_text(recipe,encoding="utf-8-sig")

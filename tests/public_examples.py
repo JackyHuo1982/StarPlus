@@ -20,11 +20,22 @@ assert set(map(tuple,s["map"]))==set(zip([x[0] for x in s["points"]],[x[0] for x
 assert len(s["edges"])==9 and {x for row in s["edges"] for x in row[:2]}==ids("nodes")
 assert all(q[3] and q[4] and q[5] for q in s["bank"])
 assert not any(key in json.dumps(s) for key in ("api_key","admin_code","model_configs","https://"))
+import catalog
+from tempfile import TemporaryDirectory
+
+catalog.validate()
 if len(sys.argv)>1:
-    with zipfile.ZipFile(sys.argv[1]) as apk:
-        assert not apk.testzip() and "family.bin" not in apk.namelist()
+    with TemporaryDirectory() as tmp, zipfile.ZipFile(sys.argv[1]) as apk:
+        dest = Path(tmp)/"catalog"
+        catalog.stage(dest,True)
+        assert not apk.testzip() and not any(n.endswith(("family.bin","examples.json",".spx")) for n in apk.namelist())
         assert apk.read("assets/legacy-points.json")==b"{}"
-        assert json.loads(apk.read("assets/examples.json"))==s
-        assert "1.1.0（9）" in apk.read("assets/app.js").decode()
-        assert apk.read("assets/examples.json")==Path(sys.argv[2]).read_bytes()
-print("PASS original examples, 9 subjects, 18 linked questions, 9 edges")
+        assert "1.1.0（10）" in apk.read("assets/app.js").decode()
+        assert all("\\" not in item.orig_filename for item in apk.infolist() if item.orig_filename.startswith("assets/catalog"))
+        expected = set(catalog.COMMON+["pv","qv","NOTICE.txt"])
+        assert {n.split("/")[-1] for n in apk.namelist() if n.startswith("assets/catalog/") and not n.endswith("/")}==expected
+        for file in dest.iterdir():
+            assert file.read_bytes()==(Path(sys.argv[2])/file.name).read_bytes(),file.name
+            if file.name in expected:
+                assert apk.read("assets/catalog/"+file.name)==file.read_bytes(),file.name
+        print("PASS APK and Windows snapshot match")

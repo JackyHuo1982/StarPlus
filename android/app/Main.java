@@ -205,21 +205,22 @@ public class Main extends Activity {
  synchronized(setupLock){try(InputStream in=getContentResolver().openInputStream(u)){unpack(in,pass);}}
  }
  static final Object setupLock=new Object();
- void initializeEmpty()throws Exception{
+ void initializeEmpty(java.util.zip.ZipFile apk)throws Exception{
   if(data.exists())throw new IOException("已有数据目录，禁止覆盖");
   File tmp=new File(getFilesDir(),"empty-profile");
   clear(tmp);if(!tmp.mkdir())throw new IOException();
   for(String name:new String[]{"bank","points","history","nodes","edges","links","mistakes","map"})
    write(new File(tmp,name),"[]".getBytes(UTF_8));
   write(new File(tmp,"extra"),"{\"nodes\":{},\"points\":{},\"difficulty\":{},\"mistakes\":{},\"papers\":[],\"indexes\":[]}".getBytes(UTF_8));
-  boolean samples=Arrays.asList(getAssets().list("")).contains("examples.json");
+  boolean samples=apk.getEntry("assets/catalog/bank")!=null;
   if(samples){
-   JSONObject examples=new JSONObject(new String(read(getAssets().open("examples.json"),1024*1024),UTF_8));
-   for(String name:new String[]{"bank","points","nodes","edges","links","map"})
-    write(new File(tmp,name),examples.getJSONArray(name).toString().getBytes(UTF_8));
-   write(new File(tmp,"extra"),examples.getJSONObject("extra").toString().getBytes(UTF_8));
-  }
-  for(String name:new String[]{"pv","qv"})write(new File(tmp,name),new byte[0]);
+   byte[] buffer=new byte[65536];
+   for(String name:new String[]{"bank","points","nodes","edges","links","map","extra","pv","qv","NOTICE.txt"}){
+    try(InputStream in=apk.getInputStream(apk.getEntry("assets/catalog/"+name));OutputStream out=new FileOutputStream(new File(tmp,name))){
+     for(int n;(n=in.read(buffer))!=-1;)out.write(buffer,0,n);
+    }
+   }
+  }else for(String name:new String[]{"pv","qv"})write(new File(tmp,name),new byte[0]);
   JSONObject initial=new JSONObject().put("limits",new JSONArray("[180,180,60]")).put("emptyProfile",true).put("samples",samples);
   for(String name:new String[]{"vision","coach","diagram","embedding"})
    initial.put(name,new JSONObject().put("model","").put("key","").put("temperature",name.equals("vision")?0:0.1));
@@ -240,7 +241,7 @@ public class Main extends Activity {
   ZipEntry entry=apk.getEntry("family.bin");
   if(entry!=null){try(InputStream in=apk.getInputStream(entry)){unpack(in,null);}}
   else if(upgrading){cfg=unlock();upgrading=false;}
-  else initializeEmpty();
+  else initializeEmpty(apk);
  }
  if(cfg==null)throw new IOException();
  emit("sys","installed","");
