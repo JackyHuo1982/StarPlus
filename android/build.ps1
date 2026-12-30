@@ -56,7 +56,7 @@ try {
  $env:SP_SIGN=$null
  foreach($name in Get-Content "$PSScriptRoot/assets.list"){
   if($name -notmatch '^(fonts/)?[a-zA-Z0-9_.-]+\.(js|css|html|woff2|svg|mp3|LICENSE)$|^(prompts|legacy-points)\.json$'){throw "Unexpected asset $name"}
-  $dest="$work/assets/$name"
+  $dest=if($name.StartsWith("fonts/")){"$work/teaching/assets/$name"}else{"$work/assets/$name"}
   New-Item -ItemType Directory -Force (Split-Path -Parent $dest)|Out-Null
   Copy-Item -LiteralPath "$PSScriptRoot/app/assets/$name" -Destination $dest
  }
@@ -67,11 +67,11 @@ try {
   Check-ExitCode
   $apk="$PSScriptRoot/release/StarPlus-V1.1.0-HomeEdition-Android.apk"
   $manifest="$work/AndroidManifest.xml"
-  [void]$meta.SetAttribute('versionCode','http://schemas.android.com/apk/res/android','10')
+  [void]$meta.SetAttribute('versionCode','http://schemas.android.com/apk/res/android','11')
   [IO.File]::WriteAllText("$work/assets/legacy-points.json",'{}')
   $meta.OwnerDocument.Save($manifest)
   $js="$work/assets/app.js"
-  $content=[IO.File]::ReadAllText($js).Replace('1.1.0（8）','1.1.0（10）')
+  $content=[IO.File]::ReadAllText($js).Replace('1.1.0（8）','1.1.0（11）')
   [IO.File]::WriteAllText($js,$content)
  }
  javac -sourcepath "$work/classes" -encoding UTF-8 -source 8 -target 8 -bootclasspath "$sdk/core-lambda-stubs.jar;$android" -d "$work/classes" @(Get-ChildItem "$PSScriptRoot/app/*.java" | ForEach-Object {$_.FullName})
@@ -88,6 +88,8 @@ try {
   & $Python -X utf8 "$PSScriptRoot/bundle_family.py" $Vault $Snapshot "$work/base.apk"
   Check-ExitCode
  }
+ jar uf "$work/base.apk" -C "$work/teaching" assets/fonts
+ Check-ExitCode
  if($HomeEdition){
   jar uf "$work/base.apk" -C "$work/teaching" assets/catalog
   Check-ExitCode

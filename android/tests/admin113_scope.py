@@ -1,9 +1,9 @@
 """Host replay of Android's candidate heap and model compatibility check. No live data or network."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import subprocess
+import subprocess, os
 base=Path(__file__).resolve().parents[1]
-j=next((base/'tools').glob('jdk-17*/bin'))
+j=Path(os.environ['JAVA_HOME'])/'bin' if 'JAVA_HOME' in os.environ else next((base/'tools').glob('jdk-17*/bin'))
 src=(base/'app/Main.java').read_text('utf8')
 def segment(begin,end):return src[src.index(begin):src.index(end,src.index(begin))]
 code="""import java.io.*; import java.nio.*; import java.util.*; import static java.nio.charset.StandardCharsets.UTF_8;
@@ -11,7 +11,7 @@ class Main{
  static class JSONObject extends HashMap<String,String>{String optString(String k,String alt){return getOrDefault(k,alt);} String getString(String k){return get(k);}}
  static class JSONArray extends ArrayList<Object>{JSONArray put(Object o){add(o);return this;}}
  static class Admin {static JSONArray rank(Main a,String file,float[] q,JSONArray out,int n,Set<String> allowed,String space){return out;}}
- File data=new File("."); Set<String> cancelled=new HashSet<>(); String API="https://base";
+ Map<String,Map<String,String[]>> scopes=new HashMap<>(); File data=new File("."); Set<String> cancelled=new HashSet<>(); String API="https://base";
  """+segment(" static class Hit"," // Build compact scope")+segment(" String vectorSpace"," String snapshotSpace")+segment(" static boolean accepts"," Set<String> scope")+src[src.index(" JSONArray search("):src.rindex("}")]+"""
  public static void main(String[]args)throws Exception{
   Main a=new Main();JSONObject cfg=new JSONObject();cfg.put("model","m1");
@@ -36,6 +36,8 @@ class Main{
  }
 }"""
 with TemporaryDirectory() as tmp:
+ for cls in ('CatalogUpgrade','Provider','VectorRows'):
+  (Path(tmp)/(cls+'.java')).write_text((base/'app'/(cls+'.java')).read_text('utf8').replace("package cn.starplus.tutor;",""),encoding="utf8")
  (Path(tmp)/'Main.java').write_text(code,encoding='utf8')
  subprocess.run([j/'javac','-encoding','UTF-8','Main.java'],cwd=tmp,check=True)
  subprocess.run([j/'java','-ea','Main'],cwd=tmp,check=True)

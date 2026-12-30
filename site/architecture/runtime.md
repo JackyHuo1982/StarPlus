@@ -40,7 +40,11 @@ flowchart TD
   Port --> Env["构造 API 进程环境"]
   Boot --> Env
   Env --> Migration["检查 Alembic 迁移"]
-  Migration --> Server["启动 Uvicorn"]
+  Migration --> Catalog{"首次初始化 HomeEdition？"}
+  Catalog -->|是| Import["事务写入或复核教学库与向量"]
+  Import -->|成功| Server["启动 Uvicorn"]
+  Import -->|失败| Halt["保留初始化标记并提示重试"]
+  Catalog -->|否| Server
   Server --> Probe{"健康检查及 db_ok 通过？"}
   Probe -->|通过| Open["记录运行端口并启动学生窗口"]
   Probe -->|超时或进程退出| Fail["停止本次服务并报告日志"]
@@ -50,7 +54,7 @@ flowchart TD
 
 窗口和后台生命周期不同。关闭页面后服务可能仍在托盘中，安全退出由启动器负责。若首个实例尚未创建托盘，第二次点击不会启动第二套服务。
 
-定位：`Launcher` 的 `_start_postgres_process`（567 行起）、`StarPlusService.start`（647 行起）、`stop`、`main`，以及 `API/main.py`。
+入口见 `Launcher` 的 `_start_postgres_process`、`_initialize_catalog`、`StarPlusService.start`、`stop`、`main`，以及 `API/main.py`。HomeEdition 按安装包中教学数据的大小计算初始化时限，复核时需检查题目与向量、映射和教材定位。实际览题前先查看启动日志中的导入耗时。
 
 ## 03 · Android 独立运行架构
 
@@ -69,8 +73,12 @@ flowchart TD
   Capture --> View
 ```
 
-`Android/Main.java` 在 38–44 行按角色分配线程池，使用 `Phone` 和 `Parent` 两个 JavaScript 接口。`Mobile.java` 接收相机、文件及系统分享结果，`Capture.java` 为相机提供内容入口。`Admin.java` 封装家长操作。家庭包的数据入口可读取 `family.bin`，不能用携带私人配置的包做公开演示。
+`Android/Main.java` 按角色分配线程池，使用 `Phone` 和 `Parent` 两个 JavaScript 接口。`Mobile.java` 接收相机、文件及系统分享结果，`Capture.java` 为相机提供内容入口。`Admin.java` 封装家长操作。家庭包的数据入口可读取 `family.bin`，不能用携带私人配置的包做公开演示。
 
 `Android/assets/app.js` 的 `solve` 先启动 `getPoints`，教材依据模式才显式等待结果。`solver.js` 对本地候选评分。`Main.java` 的 `snapshotSpace` 核对维度及模型标识，向量空间不匹配时不能假定旧向量适用。此路径没有启动 PostgreSQL 或 Python 服务。`verify.js` 与电脑 SymPy 的覆盖边界见[图 11](./learning.md)。
+
+HomeEdition 的 `CatalogUpgrade.java` 负责判断旧试用库能否迁移。`Provider.java` 统一模型 HTTPS 地址。`StreamState.java` 区分空事件和实际输出，只有正常完成并收到正文或音频才结束交付。服务拒绝、长度截断等状态单独处理。
+
+检索分支收到向量后先返回考点候选，再完成相似题扫描。两次返回使用同一请求标识。排查等待时区分考点候选到达时间、前端重排时间、相似题完成时间和主解答首字时间。
 
 [继续看求解和检索 →](./solve.md)

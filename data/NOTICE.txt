@@ -11,3 +11,7 @@ StarPlus 做了筛选、去重、字段转换、跨库映射和向量化。请�
 仅限非商业用途。商业使用请另向权利人取得授权。软件 AGPL-3.0-only 不替代以上数据许可。
 Adapted for StarPlus by filtering, deduplication, mapping and embedding. Noncommercial use only.
 No endorsement or warranty is implied.
+
+StarPlus 1.1.0 catalog.2 新增 52 道原创题及解析（CC BY-NC 4.0）。
+新增 RELATED 表示同章节学习关联，依据 K12-KGraph 的 appears_in 映射，非先修断言。
+教材仅含目录定位，不含教材正文、下载链接或个人笔记。

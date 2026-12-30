@@ -4,13 +4,13 @@
 
 **[Windows 家庭版 v1.1.0 · Android v1.1.0](CHANGELOG.md)**
 
-[English](README_EN.md) · [使用手册](site/guide/index.md) · [16 张架构图](site/architecture/index.md) · [开发目录](site/development/index.md) · [接口](site/development/api.md) · [数据字典](site/development/database.md) · [版本记录](CHANGELOG.md)
+[安装与升级](site/guide/install.md) · [数据备份与恢复](site/guide/backup.md) · [English](README_EN.md) · [使用手册](site/guide/index.md) · [16 张架构图](site/architecture/index.md) · [开发目录](site/development/index.md) · [接口](site/development/api.md) · [数据字典](site/development/database.md) · [版本记录](CHANGELOG.md)
 
 星奕辅导面向 K12 学生。学生用手机或电脑拍下题目，检查框选范围，再按自己的节奏阅读解答。遇到没看懂的一步，可以展开讲解、听语音、换解法或追问。家长通过管理入口配置模型与语音。
 
 **私有评审中。** 本仓库提供 Windows、Web/H5 和 Android 源码与文档。含个人配置的家庭安装包和真实学习资料在本地加密保存，不在本仓库提供下载。项目自有代码采用 [AGPL-3.0-only](LICENSE)，仅限第 3 版。参阅[授权范围](LICENSING.md)、[发布检查](site/release/index.md)和[自动检查](.github/workflows/docs.yml)。
 
-**[下载 Windows 和 Android 试用版](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/releases/latest)** · 需登录有仓库访问权限的 GitHub 账号。HomeEdition 首次安装提供[公共教学库](data/README.md)（14,220 道题、3,767 个考点、12,100 个知识点，限非商业使用），普通 Clean 版从空库开始。联网辅导需自备模型配置。已有家庭版请勿用试用包升级。
+**[下载 Windows 和 Android 试用版](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/releases/latest)** · 需登录有仓库访问权限的 GitHub 账号。HomeEdition 首次安装提供[公共教学库](data/README.md)（14,272 道题、3,767 个考点、12,100 个知识点，限非商业使用），Windows 仅供全新安装，默认关闭局域网。Android 试用签名版内部版本码为 11，支持识别到的原版试用库升级。普通 Clean 版从空库开始。联网辅导需自备模型配置。已有家庭版请勿用试用包升级。
 
 ## 第一次来，从这里开始
 

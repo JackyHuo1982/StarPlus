@@ -83,7 +83,7 @@ function configPanel(){
  let html=hint('四个角色独立保存。未填写新密钥时保留原密钥。连接测试会使用已保存的配置，真实模式可能消耗额度。');
  for(const [k,t] of Object.entries(roles)){
   const o=m[k];
-  html+=section(t+' · '+o.model,form(field('model','模型名称',o.model)+field('base','兼容接口域名（HTTPS）',o.base,'url')+
+  html+=section(t+' · '+o.model,form(field('model','模型名称',o.model)+field('base','HTTPS 服务地址（仅域名默认 /compatible-mode/v1，可含 /v1 等前缀）',o.base,'url')+
     field('key',o.configured?'更换密钥（已配置）':'模型密钥','','password')+
     (k==='embedding'?'':field('temperature',k==='vision'?'温度固定为 0，关闭思考':'温度',k==='vision'?0:o.temperature??.1,'number','min="0" max="2" step=".1"'+(k==='vision'?' readonly':'')))+
     (k==='coach'?field('max_tokens','输出上限（留空默认 12,288）',o.max_tokens||'','number','min="1" max="262144"'):'')+

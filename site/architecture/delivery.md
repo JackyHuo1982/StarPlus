@@ -31,33 +31,32 @@ flowchart TD
 
 追踪一次慢请求时，优先查看 `API/services/solve_trace.py` 和 `Web/js/monitor.js`。并发区间会重叠，直接相加会高估墙钟时长。模型池等待、首段正文、上游连续静默和验证冲突分别定位，不要只看一个错误码。
 
-## 16 · 两条构建路径与发行边界
+## 16 · 安装包构建与数据边界
 
 ```mermaid
 flowchart TD
-  Repo["核对源码版本"] --> Win["Windows 家庭版基线 · windows/bundle"]
-  Win --> Family["独立构建目录合入 family-overlay"]
-  Family --> Runtime["匹配运行时、种子与私有材料"]
-  Runtime --> Full["mobile.iss 家庭完整包"]
-  Family --> Patch["update13.iss 家庭升级包"]
-  Repo --> Android["android/app 与 build.ps1"]
-  Android --> Dex["javac 与 D8 生成 classes.dex"]
-  Android --> Base["AAPT2 编译资源并链接 APK"]
-  Base --> Pack["bundle_family.py 加入家庭快照"]
-  Pack --> Sign["合入 DEX、对齐、签名与校验"]
-  Dex --> Sign
-  Full --> Private["仅限私有家庭交付"]
-  Patch --> Private
-  Sign --> Private
-  Repo -.-> Future["独立空库构建与分发审查"]
+  Repo["审核源码、版本及输入目录"] --> Public["HomeEdition · 教学库"]
+  Public --> Verify["catalog.py · 清单、关联与向量校验"]
+  Verify --> Win["clean.py --home · 运行时与教学库"]
+  Win --> Exe["Inno Setup · Windows 家庭版"]
+  Verify --> Android["build.ps1 -Mode Clean -HomeEdition"]
+  Android --> Apk["APK · 字体、教学库、DEX、签名"]
+  Apk --> Compare["双端资源与安装检查"]
+  Exe --> Compare
+  Compare --> Release["私有 Releases · 校验清单"]
+  Repo --> Empty["Clean · 空库测试构建"]
+  Repo --> Private["仅限私人迁移"]
+  Private --> Family["mobile.iss · 家庭种子与加密配置"]
+  Private --> Patch["update13.iss · 历史升级"]
+  Private --> Sign["Family · 家庭快照和原签名"]
 ```
 
-上图整理的是构建依赖及发布限制。它不代表仓库每次提交会自动生成或发布安装包。
+**HomeEdition** 在两个平台均使用主仓库的教学资料，排除私人模型、学习记录与家庭签名。安装包版本显示 1.1.0。发布前核对[构建步骤](../development/build.md)与[交付验收表](../development/testing.md)，无需在目标机器重新生成已有向量。
 
-**Windows**：见 `windows/README.md`、`windows/mobile.iss` 和 `windows/update13.iss`。共用启动器，家庭密钥导入模块单独保留。不要直接在当前安装目录覆盖或把家庭导入逻辑当成当前启动流程。完整包需要运行时与私有材料，源码目录中的依赖清单不能代替实际二进制环境。升级包仅覆盖脚本明确列出的程序文件，面向已有家庭版，不能在新电脑上替代完整安装。
+**Windows** 由 `packaging/clean.py --home` 写入 launcher/catalog 和导入器，首次建库迁移完成后执行批量导入。保留安装中断标记供重试。私人迁移包使用 `windows/mobile.iss` 与私有配置。历史增量更新使用 `windows/update13.iss`，仅支持指定当前用户版本，不能替代新装程序。
 
-**Android**：`android/build.ps1` 用 `javac`、`d8`、`aapt2` 构建。`android/bundle_family.py` 依赖本地 `build/mobile112.spx`，会将家庭数据写入 `family.bin`。源码仓缺少快照和原签名材料时，不能承诺单靠克隆即可重建可覆盖升级的家庭包。`apksigner verify` 验证包签名，不验证家庭材料适合公开，也不替代设备上的升级测试。
+**Android** 使用 javac、D8、AAPT2 和 jar 构建。HomeEdition 在临时 Manifest 设置内部版本码 11，试用签名与私人签名分开。应用由 CatalogUpgrade 判断原基础资料是否可迁移，先准备替换目录，再切换和校验。旧示例库保留 18 道额外题。导入私人家庭快照或未知版本的本地库时不自动覆盖。
 
-**发布前检查**：公开构建路径必须去除家庭配置、学习记录、测试图片、签名材料和可还原个人信息的日志，另行确认依赖、题库及媒体授权。旧安装包和已解密快照均不得用作公开样例。此页仅说明边界，不触发构建、部署或可见性修改。
+**分发控制**　只有经过核对的 HomeEdition 才进入本次私有发布。独立保管旧版私人安装包、加密配置和签名。应用源码许可与非商业教学数据许可分别适用。公开分发前另行核对资料和授权。
 
 [返回技术架构导览](./index.md)

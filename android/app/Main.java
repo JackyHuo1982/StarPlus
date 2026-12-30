@@ -14,6 +14,7 @@ import org.json.*;
 import java.net.*;
 import java.io.*;
 import java.nio.*;
+import java.nio.file.Files;
 import java.nio.charset.StandardCharsets;
 import java.security.*;
 import java.util.*;
@@ -44,6 +45,7 @@ public class Main extends Activity {
  }
  final Set<String> outputSeen=ConcurrentHashMap.newKeySet();
  boolean upgrading;
+ volatile boolean refreshing;
  @Override protected void onNewIntent(Intent i){super.onNewIntent(i);mobile.intent(i);}
  boolean originalFamily(){
   try{
@@ -80,7 +82,12 @@ public class Main extends Activity {
  synchronized(setupLock){
   if(!data.exists()&&prev.exists()&&!prev.renameTo(data))toast("家庭数据恢复未完成，请重试");
  }
- try{cfg=unlock();upgrading=cfg!=null&&originalFamily();}catch(Exception e){toast("家庭配置暂时无法读取");}
+ try{cfg=unlock();
+  boolean trial=cfg!=null&&cfg.optBoolean("emptyProfile");
+  upgrading=cfg!=null&&!trial&&originalFamily();
+  if(CatalogUpgrade.eligible(data,trial))try(ZipFile apk=new ZipFile(getPackageCodePath())){
+   refreshing=CatalogUpgrade.bundled(apk);
+  }}catch(Exception e){toast("家庭配置暂时无法读取");}
  getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);web=new WebView(this);setContentView(web);
  View container=(View)web.getParent();container.setOnApplyWindowInsetsListener((v,i)->{v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());return i.consumeSystemWindowInsets();});
  web.setBackgroundColor(0xfff6f8fd);
@@ -212,14 +219,10 @@ public class Main extends Activity {
   for(String name:new String[]{"bank","points","history","nodes","edges","links","mistakes","map"})
    write(new File(tmp,name),"[]".getBytes(UTF_8));
   write(new File(tmp,"extra"),"{\"nodes\":{},\"points\":{},\"difficulty\":{},\"mistakes\":{},\"papers\":[],\"indexes\":[]}".getBytes(UTF_8));
-  boolean samples=apk.getEntry("assets/catalog/bank")!=null;
+  boolean samples=CatalogUpgrade.bundled(apk);
   if(samples){
-   byte[] buffer=new byte[65536];
-   for(String name:new String[]{"bank","points","nodes","edges","links","map","extra","pv","qv","NOTICE.txt"}){
-    try(InputStream in=apk.getInputStream(apk.getEntry("assets/catalog/"+name));OutputStream out=new FileOutputStream(new File(tmp,name))){
-     for(int n;(n=in.read(buffer))!=-1;)out.write(buffer,0,n);
-    }
-   }
+   for(String name:CatalogUpgrade.FILES)Files.deleteIfExists(new File(tmp,name).toPath());
+   CatalogUpgrade.extract(apk,tmp);
   }else for(String name:new String[]{"pv","qv"})write(new File(tmp,name),new byte[0]);
   JSONObject initial=new JSONObject().put("limits",new JSONArray("[180,180,60]")).put("emptyProfile",true).put("samples",samples);
   for(String name:new String[]{"vision","coach","diagram","embedding"})
@@ -231,12 +234,58 @@ public class Main extends Activity {
   if(unlockAt(tmp)==null||!tmp.renameTo(data))throw new IOException();
   cfg=unlock();
  }
+ void refreshCatalog()throws Exception{
+  if(!CatalogUpgrade.eligible(data,cfg!=null&&cfg.optBoolean("emptyProfile")))return;
+  String id=CatalogUpgrade.identity(data);
+  boolean examples=CatalogUpgrade.EXAMPLES.equals(id);
+  // Never replace a restored bank, imported family snapshot or user-edited base.
+  if(!examples&&!CatalogUpgrade.EMPTY.equals(id)&&!CatalogUpgrade.V10.equals(id))return;
+  File stage=new File(getFilesDir(),"catalog-stage");
+  clear(stage);
+  if(!stage.mkdir())throw new IOException();
+  try(ZipFile apk=new ZipFile(getPackageCodePath())){
+   CatalogUpgrade.extract(apk,stage);
+   File[] files=data.listFiles();
+   if(files==null)throw new IOException();
+   for(File src:files){
+    File dest=new File(stage,src.getName());
+    if(!dest.exists())Files.copy(src.toPath(),dest.toPath());
+   }
+   if(examples){
+    for(String key:new String[]{"bank","points","nodes","links","map","edges"})
+     CatalogUpgrade.appendRows(new File(stage,key),new File(data,key));
+    JSONObject old=new JSONObject(new String(Files.readAllBytes(new File(data,"extra").toPath()),UTF_8));
+    File extraFile=new File(stage,"extra");
+    JSONObject extra=new JSONObject(new String(Files.readAllBytes(extraFile.toPath()),UTF_8));
+    for(String key:new String[]{"difficulty","points","nodes"}){
+     JSONObject rows=old.getJSONObject(key);
+     for(Iterator<String> it=rows.keys();it.hasNext();){
+      String k=it.next();extra.getJSONObject(key).put(k,rows.get(k));
+      if(key.equals("difficulty"))extra.getJSONObject("versions").put(k,1);
+     }
+    }
+    write(extraFile,extra.toString().getBytes(UTF_8));
+   }
+   JSONObject verified=unlockAt(stage);
+   if(verified==null||!verified.optBoolean("emptyProfile"))throw new IOException();
+   File previous=new File(getFilesDir(),"previous");
+   if(previous.exists()&&!previous.renameTo(new File(getFilesDir(),"familyRecovery-"+System.currentTimeMillis())))throw new IOException();
+   CatalogUpgrade.swap(data,stage,previous);
+   cfg=verified;cachedSpace=null;scopes.clear();
+   // The new directory is active; retain the old, immutable trial catalog for local recovery.
+   previous.renameTo(new File(getFilesDir(),"catalog-before-11-"+System.currentTimeMillis()));
+  }finally{clear(stage);}
+ }
  void setup(){
  synchronized(setupLock){
  try {
  File fallback=new File(getFilesDir(),"previous");
  if(!data.exists()&&fallback.exists()&&!fallback.renameTo(data))throw new IOException();
- if(!upgrading&&new File(data,"config").exists())cfg=unlock();
+ if(refreshing){
+  refreshCatalog();
+  refreshing=false;
+ }
+ else if(!upgrading&&new File(data,"config").exists())cfg=unlock();
  else try(java.util.zip.ZipFile apk=new java.util.zip.ZipFile(getPackageCodePath())){
   ZipEntry entry=apk.getEntry("family.bin");
   if(entry!=null){try(InputStream in=apk.getInputStream(entry)){unpack(in,null);}}
@@ -318,15 +367,15 @@ public class Main extends Activity {
  @JavascriptInterface public void ready(){mobile.online();}
  @JavascriptInterface public void theme(boolean dark){mobile.theme(dark);}
  @JavascriptInterface public void pair(String url){mobile.pair(url);}
- @JavascriptInterface public void prepareFamily(){if(cfg==null||upgrading)pool.execute(Main.this::setup);}
+ @JavascriptInterface public void prepareFamily(){if(cfg==null||upgrading||refreshing)pool.execute(Main.this::setup);}
 
  @JavascriptInterface public void pick(String type){runOnUiThread(()->choose(type));}
  @JavascriptInterface public void intro(){runOnUiThread(()->{try{
  android.content.res.AssetFileDescriptor f=getAssets().openFd("intro.mp3");cue=new MediaPlayer();cue.setDataSource(f.getFileDescriptor(),f.getStartOffset(),f.getLength());f.close();cue.setOnPreparedListener(p->{if(p==cue&&!isFinishing())p.start();});cue.setOnCompletionListener(p->{if(p==cue){cue=null;p.release();}});cue.prepareAsync();}catch(Exception e){}});}
- @JavascriptInterface public String info(){JSONObject config=cfg;if(config==null||upgrading)return "{}";
+ @JavascriptInterface public String info(){JSONObject config=cfg;if(config==null||upgrading||refreshing)return "{}";
  try{JSONObject o=new JSONObject();for(String role:new String[]{"vision","diagram","coach","embedding"})o.put(role,config.getJSONObject(role).getString("model"));
  JSONObject sp=config.getJSONObject("speech");
- o.put("initialized",true).put("samples",config.optBoolean("samples")).put("emptyProfile",config.optBoolean("emptyProfile"));
+ o.put("initialized",true).put("samples",config.optBoolean("samples")||new File(data,CatalogUpgrade.MARKER).isFile()).put("emptyProfile",config.optBoolean("emptyProfile"));
  if(config.optBoolean("emptyProfile"))for(String role:new String[]{"vision","coach","diagram"}){
   JSONObject model=config.getJSONObject(role);
   if(!model.optBoolean("mock")&&(model.optString("key").isEmpty()||model.optString("model").isEmpty()))o.put("vision","");
@@ -402,7 +451,6 @@ public class Main extends Activity {
  body.remove("localSubject");body.remove("localGrade");
  boolean tts=role.equals("speech"),emb=role.equals("embedding"),vision=role.equals("vision");
  JSONArray limits=config.getJSONArray("limits");
- String endpoint=tts?"/api/v1/services/audio/tts/SpeechSynthesizer":"/compatible-mode/v1/"+(emb?"embeddings":"chat/completions");
  int timeout=vision?65:tts?40:emb?20:limits.optInt(role.equals("diagram")?1:0,300);
  if(tts){if(!model.optBoolean("enabled"))throw new IOException("提示：语音配置未启用");
  body=new JSONObject().put("model","qwen-audio-3.1-tts-flash").put("input",new JSONObject().put("text",body.getString("text")).put("voice",model.getString("voice")).put("format","pcm").put("sample_rate",24000));}
@@ -425,7 +473,8 @@ public class Main extends Activity {
  body.remove("complex");}}
  JSONObject details=new JSONObject();for(String k:new String[]{"model","temperature","enable_thinking","thinking_budget","max_tokens","stream","dimensions"})if(body.has(k))details.put(k,body.get(k));
  details.put("attempt",attempt+1).put("timeout",timeout).put("idle",Math.min(timeout,limits.optInt(2,60)));emit(id,"requestInfo",details.toString());
- HttpURLConnection con=(HttpURLConnection)new URL(model.optString("base",API)+endpoint).openConnection();
+ URL endpoint=tts?new URL(model.optString("base",API)+"/api/v1/services/audio/tts/SpeechSynthesizer"):Provider.endpoint(model.optString("base",API),emb);
+ HttpURLConnection con=(HttpURLConnection)endpoint.openConnection();
  con.setInstanceFollowRedirects(false);con.setRequestMethod("POST");con.setConnectTimeout(15000);con.setReadTimeout(Math.min(timeout,limits.optInt(2,60))*1000);
  con.setRequestProperty("Content-Type","application/json");con.setRequestProperty("Authorization","Bearer "+model.getString("key"));if(tts)con.setRequestProperty("X-DashScope-SSE","enable");
  byte[] request=body.toString().getBytes(UTF_8);con.setDoOutput(true);con.setFixedLengthStreamingMode(request.length);calls.put(id,con);
@@ -442,28 +491,49 @@ public class Main extends Activity {
  JSONObject changes=new JSONObject(parent.overlay());
  boolean compatible=space.equals(snapshotSpace());
  JSONArray points=search("pv",q,256,id,scope("points",changes,subject,grade),space,compatible);
+ if(cancelled.contains(id))return;
+ if(!space.equals(vectorSpace(cfg.getJSONObject("embedding"))))throw new IOException("提示：向量模型已切换，请重试");
+ // A point card does not need the larger related-question scan.
+ emit(id,"part",new JSONObject().put("points",points).put("baseActive",compatible).toString());
  JSONArray related=search("qv",q,300,id,scope("bank",changes,subject,grade),space,compatible);
  if(!space.equals(vectorSpace(cfg.getJSONObject("embedding"))))throw new IOException("提示：向量模型已切换，请重试");
  emit(id,"done",new JSONObject().put("points",points).put("related",related).put("baseActive",compatible).toString());return;
  }
- StringBuilder output=new StringBuilder();ByteArrayOutputStream pcm=new ByteArrayOutputStream();long last=0;boolean complete=false;
+ StringBuilder output=new StringBuilder();ByteArrayOutputStream pcm=new ByteArrayOutputStream();long last=0;StreamState streamState=new StreamState();
  try(BufferedReader br=new BufferedReader(new InputStreamReader(con.getInputStream(),UTF_8))){
  String line;
  while((line=br.readLine())!=null){
  if(cancelled.contains(id))return;
  if(!line.startsWith("data:"))continue;String value=line.substring(5).trim();
- if(value.equals("[DONE]")){complete=true;break;}if(value.isEmpty())continue;
- JSONObject pkt=new JSONObject(value);outputSeen.add(id);
- if(tts){JSONObject o=pkt.getJSONObject("output");JSONObject a=o.optJSONObject("audio");if(a!=null&&!a.isNull("data"))pcm.write(dec(a.getString("data")));
- if("stop".equals(o.optString("finish_reason"))){complete=true;break;}continue;}
+ if(value.equals("[DONE]")){streamState.complete=true;break;}if(value.isEmpty())continue;
+ JSONObject pkt=new JSONObject(value);
+ if(pkt.has("error")&&!pkt.isNull("error"))throw new IOException("提示：模型服务返回错误，未生成完整内容");
+ if(tts){
+  JSONObject o=pkt.getJSONObject("output"),a=o.optJSONObject("audio");
+  if(a!=null&&!a.isNull("data")){
+   byte[] bytes=dec(a.getString("data"));pcm.write(bytes);
+   streamState.delta("","",bytes.length);
+   if(streamState.started())outputSeen.add(id);
+  }
+  streamState.finish(o.optString("finish_reason",""));
+  if(streamState.complete)break;
+  continue;
+ }
  JSONArray choices=pkt.optJSONArray("choices");if(choices==null||choices.length()==0)continue;
  JSONObject ch=choices.getJSONObject(0),d=ch.optJSONObject("delta");
- if(d!=null&&!d.isNull("content"))output.append(d.optString("content",""));
+ if(d!=null){
+  if(!d.isNull("refusal")&&!d.optString("refusal","").isEmpty())streamState.finish("refusal");
+  String part=d.isNull("content")?"":d.optString("content","");
+  String thought=d.isNull("reasoning_content")?"":d.optString("reasoning_content","");
+  if(thought.isEmpty()&&!d.isNull("reasoning"))thought=d.optString("reasoning","");
+  streamState.delta(part,thought,0);
+  if(streamState.started())outputSeen.add(id);
+  output.append(part);
+ }
+ streamState.finish(ch.optString("finish_reason",""));
  if(!vision&&output.length()>0&&SystemClock.uptimeMillis()-last>140){emit(id,"part",output.toString());last=SystemClock.uptimeMillis();}
- if("length".equals(ch.optString("finish_reason")))throw new IOException("提示：返回内容达到模型上限，请分小问重试");
- if("stop".equals(ch.optString("finish_reason")))complete=true;
  }}
- if(!complete||(tts?pcm.size():output.length())==0)throw new IOException("提示：模型未返回完整内容，请重试");
+ streamState.requireComplete(tts);
  emit(id,"done",tts?enc(pcm.toByteArray()):output.toString());
  }finally{calls.remove(id);end.cancel(false);con.disconnect();}
  }
@@ -472,7 +542,7 @@ public class Main extends Activity {
  final Map<String,Map<String,String[]>> scopes=new ConcurrentHashMap<>();
  volatile String cachedSpace;
  String vectorSpace(JSONObject model)throws Exception{
-  return model.optString("base",API).toLowerCase(Locale.ROOT)+"|768|"+model.getString("model");
+  return Provider.space(model.optString("base",API),model.getString("model"));
  }
  String snapshotSpace(){
   if(cachedSpace!=null)return cachedSpace;
@@ -501,7 +571,7 @@ public class Main extends Activity {
  Set<String> scope(String kind,JSONObject changes,String subject,String grade)throws Exception{
   Map<String,String[]> base=scopes.get(kind);
   if(base==null){
-   base=new HashMap<>();
+   base=new LinkedHashMap<>();
    try(android.util.JsonReader reader=new android.util.JsonReader(new InputStreamReader(new BufferedInputStream(new FileInputStream(new File(data,kind))),UTF_8))){
     reader.beginArray();
     while(reader.hasNext()){
@@ -525,15 +595,18 @@ public class Main extends Activity {
  }
  JSONArray search(String file,float[] q,int n,String id,Set<String> allowed,String space,boolean compatible)throws Exception{
  PriorityQueue<Hit> top=new PriorityQueue<>((a,b)->Double.compare(a.score,b.score));double norm=0;for(float a:q)norm+=a*a;
- byte[] buf=new byte[36+768*4];ByteBuffer floats=ByteBuffer.wrap(buf).order(ByteOrder.LITTLE_ENDIAN);
- if(compatible)try(DataInputStream f=new DataInputStream(new BufferedInputStream(new FileInputStream(new File(data,file)),65536))){
- while(true){if(cancelled.contains(id)||Thread.currentThread().isInterrupted())throw new InterruptedIOException();try{f.readFully(buf);}catch(EOFException done){break;}
- String uuid=new String(buf,0,36,UTF_8);if(!allowed.contains(uuid))continue;
- double dot=0,m=0;floats.position(36);
- for(int i=0;i<768;i++){float x=floats.getFloat();dot+=q[i]*x;m+=x*x;}
- double score=dot/Math.sqrt(norm*m);
- if(score>0&&(top.size()<n||score>top.peek().score)){top.offer(new Hit(uuid,score));if(top.size()>n)top.poll();}
- }}
+ if(compatible){
+  Map<String,String[]> order=scopes.get(file.equals("pv")?"points":"bank");
+  Set<String> ordered=order!=null&&new File(data,CatalogUpgrade.MARKER).isFile()?order.keySet():null;
+  final double queryNorm=norm;
+  VectorRows.visit(new File(data,file),ordered,allowed,()->cancelled.contains(id),(uuid,row)->{
+   ByteBuffer floats=ByteBuffer.wrap(row).order(ByteOrder.LITTLE_ENDIAN);
+   double dot=0,m=0;floats.position(36);
+   for(int i=0;i<768;i++){float x=floats.getFloat();dot+=q[i]*x;m+=x*x;}
+   double score=dot/Math.sqrt(queryNorm*m);
+   if(score>0&&(top.size()<n||score>top.peek().score)){top.offer(new Hit(uuid,score));if(top.size()>n)top.poll();}
+  },top::clear);
+ }
  JSONArray out=new JSONArray();while(!top.isEmpty()){Hit h=top.poll();out.put(new JSONArray().put(h.id).put(h.score));}return Admin.rank(this,file,q,out,n,allowed,space);
  }
 }

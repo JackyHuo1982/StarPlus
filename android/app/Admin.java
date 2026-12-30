@@ -102,9 +102,9 @@ public final class Admin {
     require(rate>=.5&&rate<=2,"语速应在 0.5–2 之间");
     m.put("rate",rate).put("voice",voice).put("cache",o.optBoolean("cache")).put("enabled",o.optBoolean("enabled")).put("autoplay",o.optBoolean("autoplay"));
    }else{
-    String base=o.getString("base").trim().replaceAll("/+$","");
-    URL u=new URL(base);
-    require("https".equals(u.getProtocol())&&u.getHost().length()>0&&u.getUserInfo()==null&&u.getQuery()==null&&u.getPath().isEmpty()&&u.getRef()==null,"请输入 HTTPS 服务域名，不含路径");
+    String base;
+    try{base=Provider.normalize(o.getString("base"));}
+    catch(IOException e){throw new IllegalArgumentException(e.getMessage());}
     require(base.equals(m.optString("base",a.API))||!secret.isEmpty(),"更换服务地址时请重新输入该平台密钥");
     String name=o.getString("model").trim();require(name.length()>0&&name.length()<=128,"请填写模型名称");
     if(!k.equals("embedding")){
@@ -254,8 +254,7 @@ public final class Admin {
     JSONObject model=a.cfg.getJSONObject(role);
     if(model.optBoolean("mock")){notifyJS("done","模拟模式，无外部请求");return;}
     boolean emb=role.equals("embedding");
-    String path=emb?"/compatible-mode/v1/embeddings":"/compatible-mode/v1/chat/completions";
-    c=(HttpURLConnection)new URL(model.optString("base",a.API)+path).openConnection();c.setInstanceFollowRedirects(false);
+    c=(HttpURLConnection)Provider.endpoint(model.optString("base",a.API),emb).openConnection();c.setInstanceFollowRedirects(false);
     c.setConnectTimeout(15000);c.setReadTimeout(35000);c.setRequestMethod("POST");c.setDoOutput(true);
     c.setRequestProperty("Authorization","Bearer "+model.getString("key"));c.setRequestProperty("Content-Type","application/json");
     JSONObject body=new JSONObject().put("model",model.getString("model"));
@@ -398,7 +397,7 @@ public final class Admin {
       String hash=signature(row,kind.equals("points"),pendingRows!=null);
       if(hash.equals(index.getJSONObject("sign").optString(id))&&validVector(values.optString(id)))continue;
       if(!a.calls.isEmpty()){Thread.sleep(500);i--;continue;}
-      HttpURLConnection c=(HttpURLConnection)new URL(cfg.optString("base",a.API)+"/compatible-mode/v1/embeddings").openConnection();
+      HttpURLConnection c=(HttpURLConnection)Provider.endpoint(cfg.optString("base",a.API),true).openConnection();
       try{
        c.setInstanceFollowRedirects(false);c.setConnectTimeout(10000);c.setReadTimeout(25000);c.setRequestMethod("POST");c.setDoOutput(true);
        c.setRequestProperty("Authorization","Bearer "+cfg.getString("key"));c.setRequestProperty("Content-Type","application/json");

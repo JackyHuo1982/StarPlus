@@ -2,6 +2,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import sys
+import re
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -33,6 +34,8 @@ assets = ANDROID / 'app/assets'
 assert f'{version}（{code}）' in (assets / 'app.js').read_text('utf-8')
 names = (ANDROID / 'assets.list').read_text('utf-8').splitlines()
 assert sorted(names) == sorted(p.relative_to(assets).as_posix() for p in assets.rglob('*') if p.is_file())
+fonts = set(re.findall(r'url\((fonts/[^)]+\.woff2)\)', (assets/'katex.min.css').read_text('utf-8')))
+assert fonts and fonts.issubset(names)
 print('Runtime ports, manifest, asset list OK', version, code, len(names))
 for mode in sys.argv[1:]:
     assert mode in ('Clean', 'Family')
@@ -40,7 +43,12 @@ for mode in sys.argv[1:]:
         assert not apk.testzip()
         assert ('family.bin' in apk.namelist()) == (mode == 'Family')
         assert [n for n in apk.namelist() if n.endswith('.dex')] == ['classes.dex']
-        assert sorted(k[7:] for k in apk.namelist() if k.startswith('assets/')) == sorted(names)
+        # On Windows namelist() normalizes backslashes, while Android requires exact ZIP paths.
+        entries=[i.orig_filename for i in apk.infolist() if not i.is_dir()]
+        assert all("\\" not in name for name in entries)
+        assert len(entries)==len(set(entries))
+        assert sorted(k[7:] for k in entries if k.startswith('assets/')) == sorted(names)
+        assert all("assets/"+font in entries for font in fonts)
         for name in names:
             assert apk.read('assets/' + name) == (assets / name).read_bytes(), name
         print(mode, 'APK integrity, DEX, assets and snapshot boundary OK')

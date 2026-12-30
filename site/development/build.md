@@ -10,9 +10,11 @@
 |---|---|---|
 |阅读代码、检查 Python 与 JavaScript 语法|可以|本机 Python、Node.js|
 |Android 局部验算回归|可以|Python 3.10 或更高版本、Node.js|
+|Windows HomeEdition|需本机工具|匹配运行时、Python 3.11+、Inno Setup 6 和仓库的 data 目录|
+|Android HomeEdition|需本机工具|JDK 17、Android SDK、PowerShell 7、Python、独立测试签名和 data 目录|
 |运行 Windows 家庭版完整服务|不能直接运行|匹配的 Python、PostgreSQL 16、pgvector、独立用户数据目录及初始化材料|
-|复建 Windows 家庭版安装包|不能直接生成|Inno Setup、运行时、种子、家庭配置和安装密码|
-|复建 Android 家庭 APK|不能直接生成|JDK、Android 工具链、内置 Python、家庭快照与签名材料|
+|复建 Windows 私人家庭迁移包|不能直接生成|Inno Setup、运行时、种子、家庭配置和安装密码|
+|复建 Android 私人快照 APK|不能直接生成|JDK、Android 工具链、内置 Python、家庭快照与签名材料|
 
 **不要把家庭构建当成公开发行流程。** 这套源码没有提供可公开派发的家庭数据、模型密钥或预先签名的通用安装包。空库构建路径见下文。对外分发仍需另行审核。
 
@@ -30,10 +32,24 @@ Get-Content android/app/AndroidManifest.xml
 
 `windows/runtime-inventory.txt` 是安装环境的依赖清单，包含 FastAPI、Alembic、Haystack、pgvector、SymPy 等。它不包含 Python 解释器、PostgreSQL 二进制、数据库扩展文件或各平台系统依赖。`legacy-mvp` 的依赖、迁移和启动脚本不能代替 Windows 家庭版。
 
+## 新开发机准备 Windows 运行时
+
+1. 为源码、构建输出、测试账户和签名材料使用不同目录。先查仓库根目录的 VERSION 和 packaging/runtime.sha256。保留一份原始校验清单。不要复制使用中的家庭资料目录。
+2. 优先取同批可信、已验证的 x64 运行时。若从头组装，按 windows/runtime-inventory.txt 准备 81 个匹配版本的离线 wheel，并按 [Windows 构建说明](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/blob/main/windows/README.md) 检查解释器、驱动和扩展。所需软件为 CPython 3.13.2、PostgreSQL 16.9 和同架构 pgvector 1.0.0。软件可从各自官方发行渠道取得，需另核签名和文件摘要。
+3. 保持 `runtime/python` 与 `runtime/pgsql` 并列。确认 Python 有对应标准库、site-packages 和桌面模块，PostgreSQL 有可执行文件、共享库、初始化资源及匹配的 vector 扩展。不要把 pgdata 或上一次测试的资料放进 runtime。
+4. 先运行下列检查。版本一致不保证运行时字节一致。clean.py 复制后忽略 Python 缓存并复算整个运行时的固定指纹。如果不一致，先找回已核准的版本。不可直接改写指纹绕过校验。
+
+~~~powershell
+python -B windows/prepare.py --bundle windows/bundle --runtime '..\runtime'
+python -B packaging/catalog.py
+~~~
+
+下文安装路径仅作示例。没有既有安装时，把每条命令中的 `C:\Program Files\StarPlus\runtime` 替换为上述独立的 `..\runtime`。编译器 `ISCC.exe` 应可从当前会话调用。
+
 ## Windows 家庭版运行路径
 
 1. 在独立 Windows 测试账户或虚拟机准备 `windows/bundle` 副本。不要直接在已有正式账户启动第二份启动器，系统托盘单实例、默认数据目录和端口会互相影响。
-2. 配齐 `runtime/python/python.exe`、`runtime/pgsql/bin/pg_ctl.exe`、pgvector 及配套初始化材料。启动器在 `seed/starplus_seed.dump` 存在时恢复种子，并处理 `seed/media`。无种子不能假定题库及两个向量表齐全。
+2. 配齐 `runtime/python/python.exe`、`runtime/pgsql/bin/pg_ctl.exe`、pgvector 及配套初始化材料。启动器在 `seed/starplus_seed.dump` 存在时恢复种子，并处理 `seed/media`。HomeEdition 无需家庭种子，首次启动在迁移后从 launcher/catalog 初始化。Clean 默认不装入公共题库。
 3. 在独立测试环境检查 `install_prefs.json`、数据根目录与网络边界。用户数据默认位于 `%LOCALAPPDATA%\StarPlus`，可由 `STARPLUS_DATA_ROOT` 指定独立目录。检查 `.env` 时不要把内容输出到日志。仅在可信的隔离网络中测试。
 4. 入口 `launcher/starplus_launcher.py` 启动或复用 PostgreSQL，组装数据库连接，在 `app/apps/api` 内运行 Alembic 迁移检查，然后启动 `uvicorn app.main:app`。应用生命周期还会初始化学习、组卷和时限表，不能以迁移文件数量判断全库结构。
 5. 查看运行时状态文件的实际端口。在本地访问 `/healthz`，确认 `db_ok` 和 `pgvector_enabled`，对照预期题库行数。使用内存回退时整体状态可能显示 `degraded`，要分项判断。最后检查学生端 `/` 和家长入口 `/admin`。
@@ -65,11 +81,11 @@ Android API 29 起，目标 API 35。使用 JDK 17、Android 35 平台、构建�
 pwsh -File android/build.ps1 -Mode Clean -ToolsRoot '..\tools' -Vault '..\test-signing' -InitializeSigning
 ~~~
 
-仅首次创建独立测试签名时使用初始化开关。后续复用相同的签名目录。家庭版选择 Family，提供原始私有快照、原签名材料和受信任的证书 SHA-256。禁止用测试证书覆盖家庭应用。Android 1.1.0 的内部版本码为 8。
+仅首次创建独立测试签名时使用初始化开关。后续复用相同的签名目录。家庭版选择 Family，提供原始私有快照、原签名材料和受信任的证书 SHA-256。禁止用测试证书覆盖家庭应用。Android 源 Manifest 默认版本码为 8，HomeEdition 在临时构建目录改为 11。
 
 ## HomeEdition 内置公共教学库
 
-首次创建资料时加载 14,220 道题、3,767 个考点、12,100 个知识点及 17,987 条预计算向量。已有资料不覆盖。离线可浏览，在线模型需自行配置。构建只读取主仓库 [data 目录](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/tree/main/data)，无需连接原始数据库。教学数据仅限非商业用途，署名及许可随包附于 NOTICE.txt。
+首次创建资料时加载 14,272 道题、3,767 个考点、12,100 个知识点、15,645 条知识关系和 18,039 条预计算向量。旧试用库迁移条件见[安装表](../guide/install.md)。离线可浏览，在线模型需自行配置。构建只读取主仓库 [data 目录](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/tree/main/data)，无需连接原始数据库。教学数据仅限非商业用途，署名及许可随包附于 NOTICE.txt。
 
 ~~~powershell
 python -B packaging/clean.py 'C:\Program Files\StarPlus\runtime' '..\home-stage' --home
@@ -78,4 +94,4 @@ pwsh -File android/build.ps1 -Mode Clean -HomeEdition -ToolsRoot '..\tools' -Vau
 python -B tests/public_examples.py android/release/StarPlus-V1.1.0-HomeEdition-Android.apk ../home-stage/bundle/launcher/catalog
 ~~~
 
-Windows 安装程序以 HomeEdition 命名，家庭数据迁移包仍通过 mobile.iss 单独构建。Windows 首次迁移完成后用单个事务写入公共教学库与现有向量。Android HomeEdition 内部版本码为 10，家庭版与普通空库版仍为 8。Android HomeEdition 和普通空库版使用同一试用签名，历史家庭签名与试用签名不同。请勿卸载已有家庭版来试用。
+Windows 安装程序以 HomeEdition 命名，家庭数据迁移包仍通过 mobile.iss 单独构建。Windows 首次迁移完成后用单个事务写入公共教学库与现有向量。Android HomeEdition 内部版本码为 11，家庭版与普通空库版仍为 8。Android HomeEdition 和普通空库版使用同一试用签名，历史家庭签名与试用签名不同。请勿卸载已有家庭版来试用。

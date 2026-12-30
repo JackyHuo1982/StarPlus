@@ -63,4 +63,10 @@ flowchart TD
 
 **从变更到检索**：虚线表示异步索引任务，不表示外键。`API/main.py` 启动的消费逻辑调用 `API/services/vector_outbox.py` 的 `consume_index_outbox_batch`，按任务实体和操作同步向量。业务变更与检索结果之间可能有短暂延迟。遇到“题库能找到，检索却没有”的情况，可以先看 `/healthz` 的 `pgvector_enabled` 和 `outbox_pending_count`，再查发布状态、学科与学段过滤、向量及候选阈值。
 
+## HomeEdition 数据快照
+
+`v1.1.0-catalog.2` 内置 14,272 道题、3,767 个考点、12,100 个知识点和 15,645 条知识关系。新增 52 道原创题补足直接配题。另增的 1,047 条 RELATED 根据原图谱同章或同节信息关联，不能用来决定学习先后。考点和题目向量合计 18,039 条，核对时同时检查模型身份、维度和内容版本。
+
+桌面端由 `packaging/import_examples.py` 批量导入教学数据和教材定位。安卓使用本机题库与目录线索。教材关系只提供目录位置，不能据此声称已读取对应课文。数据范围和许可见[数据目录](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/tree/main/data)。
+
 [继续看调度与交付 →](./delivery.md)

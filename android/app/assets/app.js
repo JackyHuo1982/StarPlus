@@ -217,16 +217,38 @@ async function getPoints(m,t,r,log){
  let evidence=[],rank={},offline=false;
  log.note('开始考点与相似题检索');
  try{
-  const [result,points,bank]=await Promise.all([
-   Solver.tracked(log,'embedding',{input:[m.stem_md.slice(0,3000)],localSubject:m.subject,localGrade:m.grade||m.stage}).then(parse).catch(()=>null),
-   ref('points'),ref('bank')
+  const points=ref('points');
+  let pointTask,early;
+  function showPoints(hits){
+   return points.then(rows=>Solver.ranked(m,hits,rows,true,t)).then(p=>{
+    if(t!==ticket)return [];
+    r.points=p.map(x=>x.row[3]);r.pointIds=p.map(x=>x.row[0]);alignPoints(r);
+    if(current===r&&$('#tags'))$('#tags').innerHTML=pointTags(r);
+    log.note('考点卡片已就绪',{count:p.length});
+    return p
+   })
+  }
+  const partial=raw=>{
+   if(t!==ticket||pointTask)return;
+   try{
+    early=parse(raw);
+    pointTask=showPoints(early.points||[]).catch(()=>null)
+   }catch{}
+  };
+  const [result,,bank]=await Promise.all([
+   Solver.tracked(log,'embedding',{input:[m.stem_md.slice(0,3000)],localSubject:m.subject,localGrade:m.grade||m.stage},partial).then(parse).catch(error=>{
+    if(String(error?.message||'').includes('向量模型已切换'))early=null;
+    return null
+   }),
+   points,ref('bank')
   ]);
   if(t!==ticket)return [];
-  offline=!result||result.baseActive===false;rank=result||{};
-  const p=await Solver.ranked(m,rank.points||[],points,true,t);
+  rank=result||early||{};offline=(!result&&!early)||rank.baseActive===false;
+  const first=await pointTask;
+  const p=early&&first?first:await showPoints(rank.points||[]);
+  if(t!==ticket)return [];
   const q=await Solver.ranked(m,rank.related||[],bank,false,t);
   if(t!==ticket)return [];
-  r.points=p.map(x=>x.row[3]);r.pointIds=p.map(x=>x.row[0]);alignPoints(r);
   r.related=q.filter(x=>!x.exact&&x.row[3]!==m.stem_md).slice(0,3).map(x=>x.row[0]);
   evidence=Solver.references(p,q);
   if(r.mode==='textbook_grounded'&&r.pointIds.length){

@@ -1,0 +1,40 @@
+"""Run with a disposable installation's embedded interpreter. Never use its live profile."""
+from pathlib import Path
+import json
+import os
+import socket
+import sys
+import tempfile
+from urllib.request import urlopen
+
+
+def port():
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1",0))
+        return sock.getsockname()[1]
+
+
+bundle=Path(sys.executable).resolve().parents[2]
+if not (bundle/"launcher/catalog/NOTICE.txt").is_file():
+    raise SystemExit("HomeEdition installer required")
+with tempfile.TemporaryDirectory(prefix="starplus-test-") as folder:
+    profile=Path(folder)/"isolated"
+    os.environ["STARPLUS_DATA_ROOT"]=str(profile)
+    sys.path.insert(0,str(bundle/"launcher"))
+    import starplus_launcher as launcher
+    assert launcher.INSTALL_ROOT==bundle and launcher.DATA_ROOT==profile
+    launcher.DEFAULT_PG_PORT=port()
+    launcher.DEFAULT_API_PORT=port()
+    service=launcher.StarPlusService()
+    for run in range(2):
+        try:
+            service.start()
+            assert service.host=="127.0.0.1"
+            with urlopen(f"http://127.0.0.1:{service.api_port}/healthz",timeout=15) as res:
+                health=json.load(res)
+            assert health["db_ok"] and health["pgvector_enabled"] and health["app_version"]=="1.1.0"
+            assert health["question_count"]==14272 and health["exam_point_count"]==3767
+            assert not (profile/"pg-bootstrap.pending").exists()
+            print("HomeEdition installed package verified",run+1)
+        finally:
+            service.stop()

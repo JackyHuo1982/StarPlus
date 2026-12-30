@@ -619,6 +619,35 @@ class StarPlusService:
         if res.returncode != 0:
             raise RuntimeError("Alembic 迁移失败，已停止启动。请检查日志和数据库备份。")
 
+    def _initialize_catalog(self, api_env: dict[str, str]) -> None:
+        pending = DATA_ROOT / "pg-bootstrap.pending"
+        if not pending.exists():
+            return
+        launcher = INSTALL_ROOT / "launcher"
+        importer, catalog = launcher / "import_examples.py", launcher / "catalog"
+        if importer.is_file() or catalog.exists():
+            if not importer.is_file() or not catalog.is_dir():
+                raise RuntimeError("公共教学库安装文件不完整，已保留数据和初始化标记。")
+            # Allow as much time as restoring a family seed, plus an allowance for
+            # slow-disk COPY and readback. This does not change model timeouts.
+            size = sum(p.stat().st_size for p in catalog.iterdir() if p.is_file())
+            budget = 900 + size // (128 * 1024)
+            started = time.monotonic()
+            log(f"公共教学库导入与核验开始：{size} 字节，时限 {budget} 秒")
+            try:
+                result = run_hidden([str(PY_EXE), "-B", str(importer)], cwd=APP_API_DIR,
+                                    env=api_env, timeout=budget)
+            except subprocess.TimeoutExpired as exc:
+                if exc.stdout:
+                    log(str(exc.stdout[-500:]))
+                raise RuntimeError("公共教学库初始化超时，已保留数据。请检查磁盘空间后重启重试。") from exc
+            finally:
+                log(f"公共教学库导入与核验耗时 {time.monotonic() - started:.2f} 秒")
+            if result.returncode:
+                raise RuntimeError("公共教学库初始化或核验失败，已保留数据和初始化标记。请查看启动日志。")
+            log(result.stdout.strip())
+        pending.unlink()
+
     def start(self) -> None:
         with self._lock:
             try:
@@ -641,13 +670,7 @@ class StarPlusService:
 
         api_env = self._build_api_env(cfg)
         self._run_migrations(api_env)
-        samples = INSTALL_ROOT / "launcher" / "import_examples.py"
-        if samples.is_file() and (DATA_ROOT / "pg-bootstrap.pending").exists():
-            result = run_hidden([str(PY_EXE), "-B", str(samples)], cwd=APP_API_DIR,
-                                env=api_env, timeout=120)
-            if result.returncode:
-                raise RuntimeError("示例库初始化失败，保留进度以便重试。")
-        (DATA_ROOT / "pg-bootstrap.pending").unlink(missing_ok=True)
+        self._initialize_catalog(api_env)
         marker = DATA_ROOT / "family-key-import.pending"
         if marker.is_file():
             helper = INSTALL_ROOT / "launcher" / "family_keys.py"

@@ -26,6 +26,24 @@ class Packaging(unittest.TestCase):
             self.assertIn("AppVersion={#ReleaseVersion}", script)
         self.assertFalse((ROOT / "family-overlay/launcher/starplus_launcher.py").exists())
 
+    def test_structured_textbook_locations_match_android(self):
+        data = ROOT.parent / "data"
+        catalog = json.loads((data / "textbooks.json").read_bytes())
+        books = {row[0]:row for row in catalog["books"]}
+        self.assertEqual(len(books), len(catalog["books"]))
+        nodes = json.loads((data / "extra.json").read_bytes())["nodes"]
+        expected = [(k, label) for k, node in nodes.items() for label in node["books"]]
+        actual = []
+        for k, book_id, chapter, page, method, score in catalog["refs"]:
+            self.assertIn(k, nodes)
+            self.assertIn(method, {"exact", "contains", "token", "chapter_prefix"})
+            self.assertTrue(0 <= score <= 1)
+            book = books[book_id]
+            fields = (book[7], book[5], book[6], chapter, page)
+            actual.append((k, " ".join(str(x) for x in fields if x)))
+        self.assertTrue(actual)
+        self.assertCountEqual(expected, actual)
+
     def test_update_allowlist(self):
         script = (ROOT / "update13.iss").read_text(encoding="utf-8-sig")
         files = script.split("[Files]")[1].split("[Code]")[0]
@@ -111,6 +129,42 @@ class Launcher(unittest.TestCase):
             self.assertTrue(self.service._lock.acquire(blocking=False))
             self.service._lock.release()
             self.service.stop()
+
+    def test_catalog_marker_and_budget(self):
+        launcher = self.root / "launcher"
+        catalog = launcher / "catalog"
+        catalog.mkdir(parents=True)
+        marker = self.root / "pg-bootstrap.pending"
+        with patch.object(self.launch, "run_hidden") as run:
+            self.service._initialize_catalog({})
+            run.assert_not_called()
+            marker.write_text("empty")
+            with self.assertRaisesRegex(RuntimeError, "安装文件不完整"):
+                self.service._initialize_catalog({})
+            self.assertTrue(marker.exists())
+            (launcher / "import_examples.py").touch()
+            (catalog / "pv").write_bytes(bytes(262144))
+            run.side_effect = [subprocess.TimeoutExpired("import", 902),
+                               subprocess.CompletedProcess([], 1),
+                               subprocess.CompletedProcess([], 0, stdout="verified")]
+            for message in ("超时", "核验失败"):
+                with self.assertRaisesRegex(RuntimeError, message):
+                    self.service._initialize_catalog({})
+                self.assertTrue(marker.exists())
+                self.assertEqual(run.call_args.kwargs["timeout"], 902)
+            self.service._initialize_catalog({})
+            self.assertFalse(marker.exists())
+            self.service._initialize_catalog({})
+            self.assertEqual(run.call_count, 3)
+
+    def test_plain_clean_and_family_do_not_import_catalog(self):
+        marker = self.root / "pg-bootstrap.pending"
+        with patch.object(self.launch, "run_hidden") as run:
+            for state in ("empty", "family-seed-digest"):
+                marker.write_text(state)
+                self.service._initialize_catalog({})
+                self.assertFalse(marker.exists())
+            run.assert_not_called()
 
     def test_resume_interrupted_restore(self):
         (self.pg / "PG_VERSION").write_text("16")

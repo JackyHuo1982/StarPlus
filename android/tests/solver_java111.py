@@ -1,7 +1,7 @@
 """Host JDK replay of production Java request assembly, queue, retries; network stubbed."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import subprocess
+import subprocess, os
 root=Path(__file__).resolve().parents[1]
 source=(root/'app/Main.java').read_text('utf8')
 def chunk(start,end):
@@ -86,9 +86,9 @@ class Runner {
  }
  public static void main(String[]a)throws Exception{try{new Runner().runAll();}catch(Throwable t){t.printStackTrace();System.exit(1);}System.exit(0);}
 }"""
-jdk=next((root/'tools').glob('jdk-17*'))/'bin'
+jdk=Path(os.environ['JAVA_HOME'])/'bin' if 'JAVA_HOME' in os.environ else next((root/'tools').glob('jdk-17*'))/'bin'
 with TemporaryDirectory() as tmp:
     f=Path(tmp)/'Runner.java'
     f.write_text(program,'utf8')
-    subprocess.run([jdk/'javac.exe','-encoding','UTF-8',f],check=True)
-    subprocess.run([jdk/'java.exe','-ea','-cp',tmp,'Runner'],timeout=9,check=True)
+    subprocess.run([jdk/'javac','-encoding','UTF-8',f],check=True)
+    subprocess.run([jdk/'java','-ea','-cp',tmp,'Runner'],timeout=9,check=True)

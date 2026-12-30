@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 import zipfile
+import re
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/"packaging"))
@@ -30,8 +31,15 @@ if len(sys.argv)>1:
         catalog.stage(dest,True)
         assert not apk.testzip() and not any(n.endswith(("family.bin","examples.json",".spx")) for n in apk.namelist())
         assert apk.read("assets/legacy-points.json")==b"{}"
-        assert "1.1.0（10）" in apk.read("assets/app.js").decode()
-        assert all("\\" not in item.orig_filename for item in apk.infolist() if item.orig_filename.startswith("assets/catalog"))
+        assert "1.1.0（11）" in apk.read("assets/app.js").decode()
+        assert all("\\" not in item.orig_filename for item in apk.infolist())
+        entries=[item.orig_filename for item in apk.infolist()]
+        assert len(entries)==len(set(entries))
+        fonts=set(re.findall(r"url\((fonts/[^)]+\.woff2)\)",apk.read("assets/katex.min.css").decode()))
+        assert len(fonts)==20
+        for font in fonts:
+            assert "assets/"+font in entries
+            assert apk.read("assets/"+font)==(root/"android/app/assets"/font).read_bytes()
         expected = set(catalog.COMMON+["pv","qv","NOTICE.txt"])
         assert {n.split("/")[-1] for n in apk.namelist() if n.startswith("assets/catalog/") and not n.endswith("/")}==expected
         for file in dest.iterdir():

@@ -60,3 +60,27 @@ python -B tests/windows_update.py --iscc 'D:\tools\ISCC.exe'
 |Android 安装与升级|使用同签名测试包分别新装、覆盖升级|核对记录保留、权限、相机和音频；另测电脑离线时的手机独立使用|
 
 记录平台、提交、前置条件、样例编号、预期与实际结果。把未执行项目标为待验证，测试附件只使用脱敏资料。
+
+## HomeEdition 交付验收表
+
+先按[构建说明](./build.md)准备两个本次生成的制品和上一版可信 APK。在当前终端配置 JDK 17 的 java、javac 和 Android 构建工具。执行以下命令时按实际目录替换示例路径。
+
+~~~powershell
+python -B android/tests/home_edition.py --previous-apk '..\previous\StarPlus-V1.1.0-HomeEdition-Android.apk'
+python -B tests/public_examples.py android/release/StarPlus-V1.1.0-HomeEdition-Android.apk ../home-stage/bundle/launcher/catalog
+apksigner.bat verify --verbose --print-certs android/release/StarPlus-V1.1.0-HomeEdition-Android.apk
+~~~
+
+下表列出每次发布的验收要求。执行后记录标签、Git 提交、设备型号或模拟器、系统版本、构建工具版本、运行时指纹和两个制品的 SHA-256。没有执行的场景标注待验证，避免将自动断言、模拟器运行和实体设备测试混记。
+
+|检查项|应看到的结果|
+|---|---|
+|版本与签名|当前发行标签 v1.1.0-catalog.2，界面 1.1.0，HomeEdition APK 内部码 11。核对包名、签名证书和受信任的升级来源|
+|APK 文件|ZIP 原始条目无反斜杠或重名，KaTeX CSS 指向 20 个可读字体。断网核对根号、分式、大小括号和化学式|
+|双端新装|无预置家庭密钥、授权设备和学习记录。题数 14,272，考点 3,767，节点 12,100，知识关系 15,645，向量 18,039。抽查教材定位|
+|Windows 重启|独立目录首次导入后重新启动，检查关系、版本、向量与初始化标记。中断后只在隔离目录重试|
+|Android 迁移|同签名试用空库、18 题版和 code 10 分别覆盖到 11。旧示例共 14,290 题，其他未改动基库为 14,272。二次启动不重复导入，个人记录不丢失。私人快照不自动替换|
+|模型与检索|用模拟服务检查默认与自定义前缀、空事件超时、已有正文的断流和异常结束。记录检索与 LLM 2 开始时间、考点与相似题到达时间|
+|许可与制品|对照许可声明、发布附件名称和下载后的 SHA-256，确认未带入个人配置、测试数据及签名文件|
+
+无参数的 `tests/public_examples.py` 只覆盖静态示例与教学数据。双端实包校验必须提供 APK 与 Windows 已暂存的 catalog 目录。运行结果附在对应私有 Release 的说明或脱敏验收记录中。

@@ -18,14 +18,18 @@ const errors=[]
 page.setDefaultTimeout(6000)
 page.on('pageerror',e=>errors.push(e.message))
 page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())})
-const links=new Set(),figs=new Set()
+const links=new Set(),figs=new Set(),anchors=new Set(),ids=new Map()
 const files=fs.readdirSync('site/.vitepress/dist',{recursive:true}).filter(f=>f.endsWith('.html')&&f!=='404.html')
 for(const f of files){
  const url=base+f.replaceAll('\\','/').replace(/index.html$/,'')
  await page.goto(url)
  await page.waitForSelector('.VPNav')
- const data=await page.evaluate(()=>({urls:Array.from(document.links,a=>a.href.split('#')[0]),figs:Array.from(document.querySelectorAll('.arch img'),x=>x.naturalWidth?x.src:'broken')}))
- for(const u of data.urls)if(u.startsWith('http://127.0.0.1'))links.add(u)
+ const data=await page.evaluate(()=>({ids:Array.from(document.querySelectorAll('[id]'),n=>n.id),urls:Array.from(document.links,a=>a.href),figs:Array.from(document.querySelectorAll('.arch img'),x=>x.naturalWidth?x.src:'broken')}))
+ ids.set(url,data.ids)
+ for(const u of data.urls)if(u.startsWith('http://127.0.0.1')){
+   links.add(u.split('#')[0])
+   if(new URL(u).hash)anchors.add(u)
+ }
  for(const u of data.figs)figs.add(u)
  if(f==='index.html')await page.screenshot({path:'site/.vitepress/home.png'})
  await page.setViewportSize({width:390,height:844})
@@ -34,7 +38,15 @@ for(const f of files){
  await page.setViewportSize({width:1440,height:900})
 }
 for(const u of links)if(!(await fetch(u)).ok)errors.push('link '+u)
-console.log({pages:files.length,links:links.size,figures:figs.size,errors:[...new Set(errors)].slice(0,12)})
+for(const u of anchors){
+ const [dest,id]=u.split('#')
+ if(!ids.has(dest)){
+   await page.goto(dest)
+   ids.set(dest,await page.evaluate(()=>Array.from(document.querySelectorAll('[id]'),n=>n.id)))
+ }
+ if(!ids.get(dest).includes(decodeURIComponent(id)))errors.push('anchor '+u)
+}
+console.log({anchors:anchors.size,pages:files.length,links:links.size,figures:figs.size,errors:[...new Set(errors)].slice(0,12)})
 const expected=new Set(fs.readdirSync('site/public/figures').filter(x=>/^fig[a-f0-9]{12}\.svg$/.test(x)))
 assert(expected.size>0)
 assert.deepEqual(new Set([...figs].map(u=>u.split('/').pop())),expected)

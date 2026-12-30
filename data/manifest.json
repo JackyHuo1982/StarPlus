@@ -1,28 +1,30 @@
 {
   "counts": {
-    "bank": 14220,
+    "bank": 14272,
     "points": 3767,
     "nodes": 12100,
-    "edges": 14598,
-    "links": 14220,
+    "edges": 15645,
+    "links": 14272,
     "map": 3767
   },
   "sha256": {
-    "bank.json": "f0426464526cb80bf32a354feef0f076842b0f4705453df2be847c4facd65ca9",
-    "detail.json": "4fb55a38dab59dc13af48b719051e70d7a622cab31c9419be76486ba629fdaf3",
-    "edges.json": "50977631c39e18779bac414e9a9215cf22dc2fecff2753e5ff8e09035cae95f2",
-    "extra.json": "05582a1c65726dad780952c7a029bc3eb1d569cb9c2f57b6da42a8ef376ba0ad",
+    "NOTICE.txt": "cbdd6058a94763cbbe715c1fb0b33d2cb5707de4465ef59f7aafa704a943b65b",
+    "bank.json": "5c9c49b884ef08a13af1cc10385541013420d42347993a9394b2227cb1097c90",
+    "detail.json": "7ce096416a1cbad3bd1d81e175e29d5a8c157e3c77bb09dff02f2b709ae8a3a3",
+    "edges.json": "10e78b2501e30d5d15f07192e127602298f9bde0f3d65ed2519f5f2f6b7226a0",
+    "extra.json": "308c2700deccb657e53ef34e524fe27f6c0b81ff1308aee084586ff48f9e68d9",
     "levels.json": "f872b25b22963555c3c0afa36f22b97193e47a20c296145f2d0c271fb1d0bfdb",
-    "links.json": "eb92d1eb456e06ead404e13979eb2a7e0a2717d44effc65af4a01c2b60677029",
+    "links.json": "0acc4a1bcb4d9365035e38e9e92f8d1416fd7a6cc980d0cea03d65c8a4629a31",
     "map.json": "f33a8b152ce0c3380aa61305a98bc8ded7760a6667c1b32f46b532aa9a5772c5",
     "nodes.json": "38579ec0bdbe2c47b8659b874c7529a3871019b2a45d732855625c41105c17d4",
-    "NOTICE.txt": "de4d0adbfe506a2b1321b4f37ed470c70ab6f2717ec325518a49899e6c9ef5b7",
     "point_text.json": "613b829b4d90335d8eb7e4ea8e63f367daccccdf851244e8debfa4f7d76c6278",
     "points.json": "4fc333fcef6d0f0960e9eaa4a8bbfc6e79a65d506196ef495ae82ecd0430ddd9",
     "pv-0.bin": "7e20faf99b3d338009aec3bfb4d9624c6f998e6d6d28c724f775d6960a1ab904",
-    "qv-0.bin": "dad1149267b748c35efa200d42c6e9d871eb4e7ba85652c3c9cfa52cf1e4eb84",
-    "qv-1.bin": "fa4d825e01bedafe76c08f70e58404436906cf45988f392afb07b7a4195e1516",
-    "qv-2.bin": "ce506793856951266f330c336afd9a6ed04c24e414843a08ac36ae8331a99c66",
-    "weights.json": "f11cd2f05d621d724aa2388e7311b65a9a30660a3690eb0824c9c26f08dbd9a6"
+    "qv-0.bin": "afa9265e623ecbfbec7a5396ae9ef45cdbf0af51774ba23fc0be1f12950b63c3",
+    "qv-1.bin": "fc6bd583f7f7a9ca36a0fb8b7013571ce22f1893733a915b8470d43fb21fdef7",
+    "qv-2.bin": "bdbed3a3e2999a2652c5a5268d0f38de1aad16ad74a3765643bc46e48dba5cce",
+    "textbooks.json": "69bd69321b5fa42153408ec05b388828deb91a36ba72fa4cebeb3e6766675094",
+    "topic-evidence.json": "6633f5ffa57dc286f508834a6fbe5abe9dfa924dd21ba8dddde867c2edb7f728",
+    "weights.json": "182188f573cd7eb944bafd4772eff54a40083390fa2236f558debe180e71f246"
   }
 }

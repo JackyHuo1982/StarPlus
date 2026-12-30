@@ -19,7 +19,7 @@ with connect_readonly() as db:
     def rows(query):
         return db.execute(query+" order by 1,2").fetchall()
 
-    q = " from questions q where publish_status='published' and license_scope='open_taxonomy' and current_version=1"
+    q = " from questions q where publish_status='published' and license_scope in ('open_taxonomy','starplus_original') and current_version=1"
     p = " from exam_points p where status='published' and content_version=1 and syllabus_version='cn-math-taxonomy-2026'"
     save("bank", rows("select id,subject,grade_level,stem_md,answer_md,solution_md,question_type"+q))
     save("detail", rows("select id,stem_plain,content_hash"+q))
@@ -40,6 +40,14 @@ with connect_readonly() as db:
             "select index_name,embedding_model,embedding_dim,status from retrieval_state where index_name in ('haystack_questions_vec','haystack_exam_points_vec')")])
     for k,*fields in rows("select knowledge_id,edition,grade,volume,chapter_title,page_no from knowledge_textbook_refs join textbook_catalog on id=textbook_id"):
         extra["nodes"][str(k)]["books"].append(" ".join(str(x) for x in fields if x))
+    extra["original_ids"]=[str(r[0]) for r in db.execute("select id"+q+" and license_scope='starplus_original' order by id")]
+    for index in extra["indexes"]:
+        if not index["model"]:
+            raise ValueError("Missing embedding identity. Verify the original model before export.")
+        index["provider"]=db.execute("select split_part(base_url,'/',3) from model_configs where role_key='embedding' and model_name=%s and enabled",(index["model"],)).fetchone()[0]
+    save("textbooks",dict(
+        books=db.execute("select id,sha256,stage,subject,subject_label,grade,volume,edition,status_label,is_revised_2022,pages from textbook_catalog where id in (select textbook_id from knowledge_textbook_refs) order by id").fetchall(),
+        refs=db.execute("select knowledge_id,textbook_id,chapter_title,page_no,match_method,match_score from knowledge_textbook_refs order by knowledge_id,textbook_id,chapter_title").fetchall()))
     save("extra",extra)
     save("point_text",rows("select v.id,v.content from haystack_exam_points_vec v where v.id in (select id"+p+")"))
     for short,table,where in [("qv","haystack_questions_vec",q),("pv","haystack_exam_points_vec",p)]:
