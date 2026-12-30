@@ -10,7 +10,7 @@
 
 ```powershell
 # 1. 克隆仓库
-git clone https://github.com/JackyHuo1982/StarPlus-V1.0-Dev-Build.git
+git clone https://github.com/JackyHuo1982/StarPlus.git
 cd StarPlus-V1.0-Dev-Build
 
 # 2. 创建虚拟环境并安装后端与测试依赖

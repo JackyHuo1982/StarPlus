@@ -8,7 +8,7 @@
     <img src="https://img.shields.io/badge/FastAPI-SSE%20Streaming-009688.svg" alt="FastAPI" />
     <img src="https://img.shields.io/badge/PostgreSQL-16%20%2B%20pgvector-336791.svg" alt="PostgreSQL 16 + pgvector" />
     <img src="https://img.shields.io/badge/Frontend-Native%20ESM%20%2B%20KaTeX-F59E0B.svg" alt="Native ESM" />
-    <a href="https://github.com/JackyHuo1982/StarPlus-V1.0-Dev-Build/actions/workflows/ci.yml"><img src="https://github.com/JackyHuo1982/StarPlus-V1.0-Dev-Build/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="https://github.com/JackyHuo1982/StarPlus/actions/workflows/ci.yml"><img src="https://github.com/JackyHuo1982/StarPlus/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   </p>
 </div>
 
@@ -16,7 +16,18 @@
 
 ## 项目简介
 
-**星奕辅导（StarPlus V1.0-Dev Build）** 是一套可完全部署在个人电脑或家庭局域网中的 K12 智能拍照解题与按步辅导系统。它不止于“调用大模型直接给答案”，而是将 **视觉纠偏去噪、L1–L5 分层 Prompt 编译、教材考点并发检索、SymPy 符号独立验算、四级理解原地追问、3D 考点星云 / 知识星河图谱、星港题库与沉浸刷题舱** 融为一体，同时支持 **Docker 开发部署** 与 **零 Docker 的 Windows 一键桌面安装包**。
+**星奕辅导（StarPlus）** 是一套可完全部署在个人电脑或家庭局域网中的 K12 智能拍照解题与按步辅导系统。它不止于“调用大模型直接给答案”，而是将 **视觉纠偏去噪、L1–L5 分层 Prompt 编译、教材考点并发检索、SymPy 符号独立验算、四级理解原地追问、3D 考点星云 / 知识星河图谱、星港题库与沉浸刷题舱** 融为一体，同时支持 **Docker 开发部署** 与 **零 Docker 的 Windows 一键桌面安装包**。
+
+---
+
+## 版本选择（同仓双分支）
+
+本仓库同时维护两个开源版本分支，按需选择：
+
+| 版本分支 | 适用人群与平台 | 核心特点 | 直达入口 |
+| :--- | :--- | :--- | :--- |
+| **V1.0 开发版（当前 `main` 分支）** | 开发者 / 二次开发 / Windows 桌面与局域网浏览器 | 极简原生全栈架构、Docker 开发底座、Windows 离线安装包、完整 37 项 CI 测试 | [浏览源码 (`main`)](https://github.com/JackyHuo1982/StarPlus/tree/main) · [下载 `v1.0.0`](https://github.com/JackyHuo1982/StarPlus/releases/tag/v1.0.0) |
+| **V1.1.0 家庭版（`v1.1.0-home-edition` 分支）** | 家庭日常使用（**Windows + Android 独立 App + Web/H5**） | 基于 V1.0 演进，新增**手机拍题转电脑学习、整卷识题、分步解锁、语音讲解（TTS）与 Android 独立版** | [查看家庭版导览](docs/HOME_EDITION.md) · [切换分支源码](https://github.com/JackyHuo1982/StarPlus/tree/v1.1.0-home-edition) · [下载 `v1.1.0`](https://github.com/JackyHuo1982/StarPlus/releases/tag/v1.1.0-catalog.4) |
 
 ---
 
@@ -24,6 +35,7 @@
 
 | 文档 | 适用对象 | 主要内容 |
 | :--- | :--- | :--- |
+| **[V1.1.0 家庭版导览 (docs/HOME_EDITION.md)](docs/HOME_EDITION.md)** | 家庭用户 / Android & Windows | 了解基于 V1.0 演进的 **Windows + Android 家庭版**特性、版本对比与安装包下载入口 |
 | **[用户使用指南 (docs/USER_GUIDE.md)](docs/USER_GUIDE.md)** | 家长 / 学生 / 首次部署者 | 模型 API Key 配置、拍照与四级精讲、3D 星云/星河/刷题舱玩法、手机局域网配置、后台管理与 FAQ |
 | **[技术架构与开发地图 (docs/ARCHITECTURE.md)](docs/ARCHITECTURE.md)** | 开发者 / 架构审阅者 | 功能→代码精准映射表、数据库 ER 图、SSE 流式与 L1–L5 Prompt 引擎、SymPy 沙箱、安全架构与 Windows 打包原理 |
 | **[API 与 SSE 接口参考 (docs/API_REFERENCE.md)](docs/API_REFERENCE.md)** | 前端 / 小程序 / 集成开发者 | 全量 REST 与 SSE 流式接口清单、鉴权请求头、SSE 事件契约与 Swagger 交互文档入口 |
@@ -233,7 +245,7 @@ powershell -ExecutionPolicy Bypass -File .\packaging\scripts\build_installer.ps1
    - 启动后进入 `http://127.0.0.1:18765/admin` → **「1. 模型与密钥管理」**，按需填入兼容 OpenAI 接口协议的 `vision`（视觉识题）、`coach`（解题精讲）、`embedding`（语义向量，可选）模型配置；
    - 密钥由服务端自动加密落库（Windows 使用 **DPAPI**，Linux/macOS 使用 **Fernet** 加密），日志系统自动脱敏。
 2. **导入公开种子库（一键点亮星云、星河与题库，推荐）**
-   - 仓库初始化默认保持**空库洁净启动**；如需 1 分钟拥有完整的 **3,767 个标准考点 + 12,100 个知识节点 + 14,598 条图谱边 + 239 册教材目录 + 14,320 道公共题库**，请从 [GitHub Releases (`v1.0.0`)](https://github.com/JackyHuo1982/StarPlus-V1.0-Dev-Build/releases/tag/v1.0.0) 下载已彻底脱敏的 `starplus-public-seed-v1.0.0.dump`（不含任何个人错题、原图或 API Key），在服务启动后执行：
+   - 仓库初始化默认保持**空库洁净启动**；如需 1 分钟拥有完整的 **3,767 个标准考点 + 12,100 个知识节点 + 14,598 条图谱边 + 239 册教材目录 + 14,320 道公共题库**，请从 [GitHub Releases (`v1.0.0`)](https://github.com/JackyHuo1982/StarPlus/releases/tag/v1.0.0) 下载已彻底脱敏的 `starplus-public-seed-v1.0.0.dump`（不含任何个人错题、原图或 API Key），在服务启动后执行：
      ```powershell
      docker cp starplus-public-seed-v1.0.0.dump starplus-win-postgres:/tmp/seed.dump
      docker exec starplus-win-postgres pg_restore -U starplus -d starplus --clean --if-exists --no-owner --no-privileges /tmp/seed.dump
