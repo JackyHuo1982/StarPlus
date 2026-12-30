@@ -113,7 +113,7 @@ def run_hidden(
 
 def is_port_free(port: int, host: str = "127.0.0.1") -> bool:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
         try:
             s.bind((host, port))
             return True
@@ -125,7 +125,7 @@ def pick_port(preferred: int, span: int = 20) -> int:
     for p in range(preferred, preferred + span):
         if is_port_free(p):
             return p
-    return preferred
+    raise RuntimeError("本机服务端口均被占用，请关闭冲突的程序后重试。")
 
 
 def get_lan_ips() -> list[str]:

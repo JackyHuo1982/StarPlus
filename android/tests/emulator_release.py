@@ -33,7 +33,15 @@ with ZipFile(args.current) as z:
 
 
 def adb(*cmd, timeout=100):
-    return subprocess.check_output(["adb", "-s", args.serial, *cmd], timeout=timeout)
+    for attempt in range(3):
+        result=subprocess.run(["adb", "-s", args.serial, *cmd], capture_output=True, timeout=timeout)
+        if not result.returncode:
+            return result.stdout
+        if attempt<2 and b"cannot connect to daemon" in result.stderr:
+            subprocess.run(["adb","start-server"],timeout=60)
+            time.sleep(3)
+            continue
+        raise RuntimeError((cmd[0],result.stderr[-300:],result.stdout[:140]))
 
 
 def shell(*cmd):
@@ -64,7 +72,7 @@ def find(label, *, click=False, scroll=False, tries=7):
             shell("rm", "-f", tmp)
             shell("uiautomator", "dump", tmp)
             tree=ET.fromstring(adb("exec-out","cat",tmp))
-        except (ET.ParseError, subprocess.CalledProcessError):
+        except (ET.ParseError, RuntimeError):
             time.sleep(1)
             continue
         last=[]

@@ -81,5 +81,7 @@ jobs:
           timeout 300 adb -s emulator-5554 wait-for-device
           timeout 300 bash -c 'until adb -s emulator-5554 shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
           adb -s emulator-5554 shell cmd connectivity airplane-mode enable
+          adb -s emulator-5554 shell wm size 1080x2340
+          adb -s emulator-5554 shell wm density 420
           adb -s emulator-5554 shell input keyevent 82
           python -B android/tests/emulator_release.py candidate/*.apk prior/*.apk --out frames --serial emulator-5554

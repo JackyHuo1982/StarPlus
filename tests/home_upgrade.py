@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib
 import json
+import socket
 import os
 import sys
 from urllib.request import urlopen
@@ -23,6 +24,11 @@ if mode=="prepare":
 else:
     assert (profile/"pgdata/PG_VERSION").is_file()
 assert (bundle/"HomeEdition.json").exists()==(mode=="upgrade")
+with socket.socket() as api, socket.socket() as pg:
+    api.bind(("127.0.0.1",0))
+    pg.bind(("127.0.0.1",0))
+    app.DEFAULT_API_PORT = api.getsockname()[1]
+    app.DEFAULT_PG_PORT = pg.getsockname()[1]
 service = app.StarPlusService()
 
 
@@ -41,7 +47,7 @@ try:
     service.start()
     with urlopen(service.student_url.rstrip("/")+"/healthz", timeout=20) as response:
         health=json.load(response)
-    assert health["db_ok"] and health["pgvector_enabled"]
+    assert health["db_ok"] and health["schema_ok"] and health["pgvector_enabled"]
     with psycopg.connect(dbname="starplus", user="starplus", host="127.0.0.1", port=service.pg_port) as db:
         assert Path(db.execute("SHOW data_directory").fetchone()[0]).samefile(profile/"pgdata")
         if mode=="prepare":

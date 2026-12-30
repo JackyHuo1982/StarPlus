@@ -1,6 +1,7 @@
 """Run with a disposable installation's embedded interpreter. Never use its live profile."""
 from pathlib import Path
 import json
+import psycopg
 import os
 import socket
 import sys
@@ -50,7 +51,11 @@ with tempfile.TemporaryDirectory(prefix="starplus-test-", dir=os.environ["LOCALA
             with urlopen(f"http://127.0.0.1:{service.api_port}/healthz",timeout=15) as res:
                 health=json.load(res)
             assert health["db_ok"] and health["pgvector_enabled"] and health["app_version"]=="1.1.0"
-            assert health["question_count"]==14272 and health["exam_point_count"]==3767
+            baseline=json.loads((Path(__file__).resolve().parents[1]/"data/manifest.json").read_bytes())["counts"]
+            assert health["schema_ok"] and health["question_count"]==baseline["bank"] and health["exam_point_count"]==baseline["points"]
+            with psycopg.connect(dbname="starplus",user="starplus",host="127.0.0.1",port=service.pg_port) as db:
+                assert Path(db.execute("SHOW data_directory").fetchone()[0]).samefile(profile/"pgdata")
+                assert db.execute("SELECT version_num FROM alembic_version").fetchone()[0]=="20261230_0008"
             assert not (profile/"pg-bootstrap.pending").exists()
             print("HomeEdition installed package verified",run+1)
         finally:

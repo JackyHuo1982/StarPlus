@@ -38,8 +38,10 @@ def fetch(folder,draft):
         check(link in release["body"] and (draft or a["url"]==link),"invalid link "+name)
         check(a["state"].lower()=="uploaded","unfinished "+name)
         if not (folder/name).is_file():
+            asset_id=a["apiUrl"].rsplit("/",1)[-1]
+            check(asset_id.isdecimal() and a["apiUrl"]==f"https://api.github.com/repos/{REPO}/releases/assets/{asset_id}","invalid asset URL")
             with (folder/name).open("xb") as dest:
-                subprocess.run(["gh","api",f"repos/{REPO}/releases/assets/{a['id']}","-H","Accept: application/octet-stream"],stdout=dest,check=True)
+                subprocess.run(["gh","api",f"repos/{REPO}/releases/assets/{asset_id}","-H","Accept: application/octet-stream"],stdout=dest,check=True)
         check(a["size"]==(folder/name).stat().st_size and a["digest"]=="sha256:"+sha(folder/name),name)
     check(release["body"].strip().replace("\r","")==(folder/NOTES).read_text("utf8").strip(),"release notes")
 

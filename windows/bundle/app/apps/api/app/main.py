@@ -193,7 +193,7 @@ def create_app() -> FastAPI:
                 )
                 pgvector_enabled = bool(ext_res.scalar())
                 schema_ok = bool((await session.execute(text("""
-                    SELECT EXISTS (SELECT 1 FROM alembic_version WHERE version_num = '20261224_0007')
+                    SELECT EXISTS (SELECT 1 FROM alembic_version WHERE version_num = '20261230_0008')
                        AND to_regclass('public.model_configs') IS NOT NULL
                        AND to_regclass('public.speech_config') IS NOT NULL
                        AND to_regclass('public.knowledge_nodes') IS NOT NULL

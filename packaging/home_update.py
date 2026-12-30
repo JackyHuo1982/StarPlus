@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import runpy
 import shutil
+import socket
 import sys
 import zipfile
 
@@ -252,7 +253,12 @@ def main(profile, reverse):
     sys.path.insert(0,str(newer/"launcher"))
     from sqlalchemy import create_engine
     service = launcher.StarPlusService()
-    service.pg_port = launcher.pick_port(launcher.DEFAULT_PG_PORT)
+    # Older launchers probe ports with SO_REUSEADDR. Never reuse that probe
+    # here, even during rollback. Only the verified local cluster is eligible.
+    with socket.socket() as probe:
+        probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        probe.bind(("127.0.0.1",0))
+        service.pg_port = probe.getsockname()[1]
     try:
         service._start_postgres_process()
         url = service._build_api_env({})["STARPLUS_DATABASE_SYNC_URL"]
