@@ -15,7 +15,6 @@
 |`windows/mobile.iss`、`windows/update13.iss`|家庭完整包与特定旧版本升级脚本|先核对适用版本与私有输入|
 |`android/`|独立 APK 代码、资源、测试和家庭打包脚本|先读 `app/Main.java`、`app/assets/app.js`|
 |`legacy-mvp/`|旧版扁平后端、前端、实验和测试|仅历史参考，测试结果不能代表正式版|
-|`docs/`|原始方案和历史图表|用于了解意图，实际边界应回查源码|
 |`site/`|当前用户与开发文档|文档生成物与私有恢复材料分开保存|
 
 ## 跟踪 Windows 拍照辅导

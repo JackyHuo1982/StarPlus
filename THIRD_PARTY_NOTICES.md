@@ -31,6 +31,6 @@ JDK、Android SDK、`@resvg/resvg-js` 等工具不作为应用源码授权的一
 
 - [旧版 vendor 清单](legacy-mvp/web/vendor/README.md) 与 [锁文件](legacy-mvp/web/vendor/package-lock.json) 记录 KaTeX 0.19.1、DOMPurify 3.5.1、modern-screenshot 4.7.0、smiles-drawer 2.4.2。保留目录内五份 LICENSE，含 chroma.js 声明。不得据此推断正式端拥有同一实现。
 - 文档工具以 [根锁文件](package-lock.json) 为准。VitePress、Vue、Mermaid 标记 MIT，Playwright 标记 Apache-2.0。构建后须核对最终分发的脚本、字体、图标、样式和嵌入内容及其传递依赖。
-- 应用 LOGO、ICO、启动音 `welcome.wav` 和 `intro.mp3`、截图、试题、考点映射、提示词、第三方数据及历史文档图片均需逐项记录来源与可用范围。无法证明权利的内容保持私有。示例须使用独立编写的合成数据。
+- 应用 LOGO、ICO、启动音 `welcome.wav` 和 `intro.mp3`、截图、试题、考点映射、提示词、第三方数据及文档图片均需逐项记录来源与可用范围。无法证明权利的内容保持私有。示例须使用独立编写的合成数据。
 
 完整对外清单须为最终产物逐个记录文件摘要、来源、固定版本、版权说明、授权原文、修改情况和复核人。以上仅为本仓已见资料清单，不等于完成再分发许可核准。

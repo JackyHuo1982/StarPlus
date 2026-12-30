@@ -8,6 +8,8 @@
 
 **Private review.** This source snapshot covers the Windows desktop app, the browser client and the independent Android app. Original project code is licensed under [AGPL-3.0-only](LICENSE). See the [scope and notices](LICENSING.md). Family installers, personal records and production credentials are backed up separately in the encrypted private repository [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data).
 
+**[Download the Windows and Android trial installers](https://github.com/JackyHuo1982/StarPlus-Installer/releases/tag/v1.1.0)** with an authorized GitHub account. Both start with an empty library and require your own model credentials for online tutoring. Do not use them to upgrade a family installation.
+
 ## What students can do
 
 Photograph one exercise or select a question on a full worksheet. Keep shared instructions and nested subquestions together. Read the solution one step at a time, ask for a simpler explanation, play speech or try another method. On Windows, selecting “完全理解” unlocks the next step. Saved exercises, common exam topics and the knowledge graph support later review.
@@ -26,7 +28,7 @@ Photograph one exercise or select a question on a full worksheet. Keep shared in
 
 Start at [the Windows launcher](windows/bundle/launcher/starplus_launcher.py), then open [FastAPI](windows/bundle/app/apps/api/app/main.py), [the solver](windows/bundle/app/apps/api/app/api/v2_solve.py) and [the browser client](windows/bundle/app/apps/web/js/student.js). Under the default policy, solving and Haystack retrieval start concurrently after perception. Textbook-grounded mode waits for references. See the [sequence diagrams](site/architecture/solve.md), [endpoint index](site/development/api.md) and [database dictionary](site/development/database.md).
 
-The [Android app](android/app/) has a separate build path. The [early MVP](legacy-mvp/) and [historical design notes](docs/) are for reference. Review [build prerequisites](site/development/build.md) before attempting an application build.
+The [Android app](android/app/) has a separate build path. The [early MVP](legacy-mvp/) is for reference. See the [current architecture](site/architecture/index.md) for the installer edition. Review [build prerequisites](site/development/build.md) before attempting an application build.
 
 ## Preview the Chinese handbook
 

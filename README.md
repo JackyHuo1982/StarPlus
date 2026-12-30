@@ -10,6 +10,8 @@
 
 **私有评审中。** 本仓库提供 Windows、Web/H5 和 Android 源码与文档。家庭安装包和真实学习资料由独立的私有仓库 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data) 加密保存，不在本仓库提供下载。项目自有代码采用 [AGPL-3.0-only](LICENSE)，仅限第 3 版。参阅[授权范围](LICENSING.md)、[发布检查](site/release/index.md)和[自动检查](.github/workflows/docs.yml)。
 
+**[下载 Windows 和 Android 试用版](https://github.com/JackyHuo1982/StarPlus-Installer/releases/tag/v1.1.0)** · 需登录有仓库访问权限的 GitHub 账号。试用版从空库开始，联网辅导需自备模型配置。已有家庭版请勿用试用包升级。
+
 ## 第一次来，从这里开始
 
 | 我想做什么 | 入口 |
@@ -66,7 +68,6 @@ android/
   app/                     Java 原生桥、界面资源、验算
   tests/                   安卓本地与设备测试
 legacy-mvp/                独立的早期工程
-docs/                      历史方案
 site/                      当前手册、架构与交互站
 scripts/                   图表、源码地图与发布检查
 ```
