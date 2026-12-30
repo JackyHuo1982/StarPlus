@@ -123,11 +123,11 @@ def main():
             if len(body)!=size or proc.stdout.read(1)!=b"\n":
                 raise ValueError("truncated object")
             for reason in sorted(inspect(path,body)):
-                # Only the exact d9907a5 development template has the two
+                # Only the exact 1.1.0 development template has the two
                 # reviewed local DSNs. A changed blob must be re-examined.
                 if (reason == "db-credential"
                     and path == "windows/bundle/app/apps/api/app/core/config.py"
-                    and oid == b"0a1b93779348252394d996c2ce6b7bc53fd0ea88"):
+                    and oid == b"76db569ebcb3e3de223c459b19756e4c07f9fe1d"):
                     print("REVIEWED: localhost development defaults in frozen config")
                     continue
                 # No contents, credential fragments or raw user-controlled filenames.

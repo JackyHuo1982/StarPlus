@@ -60,6 +60,58 @@ function localCheck(m,answer){
   if(/\d\s+\d/.test(s))throw Error();
   return s.replace(/\s+/g,'')
  }
+ // Fractions keep exact decimals through cancellation and division. Reject
+ // unsupported syntax and oversized intermediate values instead of rounding.
+ function rational(s){
+  if(s.length>220||typeof BigInt!=='function')throw Error();
+  const zero=BigInt(0),one=BigInt(1),ten=BigInt(10);
+  let i=0,depth=0;
+  function pair(n,d){
+   if(d===zero||n.toString(2).length>4096||d.toString(2).length>4096)throw Error();
+   if(d<zero){n=-n;d=-d}
+   let x=n<zero?-n:n,y=d;
+   while(y!==zero)[x,y]=[y,x%y];
+   return [n/x,d/x]
+  }
+  function power(){
+   if(++depth>36)throw Error();
+   const neg=s[i]==='-';if(neg)i++;
+   let n,d;
+   if(s[i]==='('){
+    i++;[n,d]=sum();if(s[i++]!==')')throw Error()
+   }else{
+    const m=/^(?:\d+(?:\.\d+)?|\.\d+)/.exec(s.slice(i));if(!m)throw Error();
+    i+=m[0].length;
+    n=BigInt(m[0].replace('.',''));d=ten**BigInt((m[0].split('.')[1]||'').length)
+   }
+   if(s[i]==='^'){
+    const m=/^-?\d+/.exec(s.slice(++i));if(!m||Math.abs(+m[0])>10||(+m[0]<=0&&n===zero))throw Error();
+    i+=m[0].length;
+    if(+m[0]<0)[n,d]=[d,n];
+    const k=BigInt(Math.abs(+m[0]));n=n**k;d=d**k
+   }
+   depth--;return pair(neg?-n:n,d)
+  }
+  function product(){
+   let [n,d]=power();
+   while(i<s.length&&'*/('.includes(s[i])){
+    const op=s[i];if(op!=='(')i++;
+    let [x,y]=power();
+    if(op==='/'){if(s[i]==='(')throw Error();[x,y]=[y,x]}
+    ;[n,d]=pair(n*x,d*y)
+   }
+   return [n,d]
+  }
+  function sum(){
+   let [n,d]=product();
+   while(s[i]==='+'||s[i]==='-'){
+    const op=s[i++],[x,y]=product();
+    [n,d]=pair(n*y+(op==='+'?x:-x)*d,d*y)
+   }
+   return [n,d]
+  }
+  const result=sum();if(i!==s.length)throw Error();return result
+ }
  function equal(a,b){
   if(a===b)return true;
   if(!Number.isFinite(a)||!Number.isFinite(b))return false;
@@ -307,9 +359,13 @@ function localCheck(m,answer){
    return sides.every(([x,y])=>equal(x,y))?pass('已将给出的解代入各式，两边数值相符。'):conflict('给出的解代回原式后两边数值不相等。')
   }
   if(!/[+\-*/^RSCTLEA]/.test(stem))return skip;
+  if(/^[0-9.()+*/^-]+$/.test(stem+a)){
+   const [x,d]=rational(stem),[y,e]=rational(a);
+   if(x===y&&d===e)return pass('本机精确复算的数值与答案相符。');
+   if(/\.\d+/.test(a)&&d!==BigInt(1))return skip;
+   return conflict('本机精确复算结果与答案不符。')
+  }
   const left=number(stem),right=number(a);
-  // A rounded nonzero rational must not acquire a zero result.
-  if(left!==right&&Math.abs(left-right)<1e-12&&!/[RSCTLEAπ]/.test(stem+a))return skip;
   // Near an elementary function's zero, distinguish an exact symbolic zero
   // (e.g. sin(pi)) from an unverified tiny nonzero approximation.
   if(/[SCTLE]/.test(stem+a)&&left!==right&&Math.min(Math.abs(left),Math.abs(right))<1e-10&&

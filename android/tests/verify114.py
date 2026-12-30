@@ -36,6 +36,21 @@ for stem,ans in [
 test('解方程 x+1=2','x=1','unsupported','chinese')
 test('解方程 x+1=2','x=1','unsupported',qt='choice')
 test('解方程 x+1=2','x=1','unsupported',qt='proof')
+for expression,answer,status in [
+    ('0.1+0.2','0.3','passed'), ('0.3-0.2-0.1','0','passed'),
+    ('0.1+0.2','0.30000000000000004','unsupported'),
+    ('10^9+1','1000000001.000001','conflict'),
+    ('(1000000000+0.00000001)-1000000000','0','conflict'),
+    ('(1000000000+0.00000001)-1000000000','0.00000001','passed'),
+    ('1/3','0.3333','unsupported'),('2/3+1/3','1','passed'),
+    ('10^-10','0','conflict'), ('10^-10','0.0000000001','passed'),
+    ('-2^2','-4','passed'),('(-2)^2','4','passed'),
+    ('1/2(3)','1.5','unsupported'), ('1/(0.1+0.2-0.3)','10','unsupported'),
+    ('0^0','1','unsupported'),('(((10^10)^10)^10)^10','0','unsupported'),
+    ('2(1+3)','8','passed'), ('0.05*0.2','0.01','passed'),
+    (r'\frac{1}{4}+0.25','0.5','passed'),
+]:
+    test('计算 '+expression,answer,status)
 script=source+"""
 const data=JSON.parse(require('fs').readFileSync(0,'utf8'));
 console.log(JSON.stringify(data.map(([m,a])=>localCheck(m,a).status)))

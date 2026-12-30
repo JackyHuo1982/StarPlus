@@ -1,16 +1,35 @@
-# Windows 源码核对
+# StarPlus-Installer Windows 1.1.0
 
-正式安装版位于 C:\Program Files\StarPlus。bundle 内 146 个文件与正式安装目录逐项 SHA-256 相同，包括 app、assets、launcher、install_prefs.json、README_INSTALL.txt。排除缓存、旧启动器备份、卸载程序、运行时和数据库种子。runtime-inventory.txt 来自内置 Python 的 81 项安装元数据，仅用于核对依赖，无法替代完整运行时。
+本目录保存 Windows 正式版和家庭版共用源码。历史基线为正式安装目录和家庭版 1.0.12 构建归档。当前源码已修改，不能再按旧版 146 文件的校验值判断发布是否成功。业务配置、密钥、管理员口令、学习记录、原图、种子、运行时均不得提交到本仓库。正式数据的加密备份见 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data)。
 
-## 正式版与家庭版
+## 运行时与版本
 
-以 20261229-1542 归档内 StarPlusFamilyBuild-20261224 的 bundle 为家庭版 1.0.12 基准。146 个对应文件中 144 个一致。两个 install_prefs.json 均设置 allow_lan 为 true，空白不同。正式版启动器包含复用已运行数据库端口的修复，与工作目录 tmp/launcher-port-1226 的版本一致。家庭版启动器保留家庭导入逻辑，另有 family_keys.py，三个差异文件原样保存在 family-overlay。tmp/family/mobile13/stage 仅有 pair.py 和 index.html，两者与正式版相同。legacy-mvp 为另一套较早的扁平工程，不能覆盖正式版。
+- 版本源为 `bundle/VERSION`，启动器、API 和两个 Inno 脚本读取它。学生页、家长页的预置标题在构建和测试时比对。Windows 单实例互斥名称沿用旧版，以防不同版本同时运行。
+- Windows x64 使用 CPython 3.13.2、PostgreSQL 16.9 和 pgvector 1.0.0。优先从同批可信离线备份还原完整 runtime。需要重建时，在隔离目录放置 Windows x64 Python 发行版和 PostgreSQL 便携运行时，安装匹配 PostgreSQL 16 的 pgvector 扩展至 pgsql/lib 和 pgsql/share/extension，再使用独立 Python 从可信离线 wheel 目录按 runtime-inventory.txt 精确安装。该文件锁定 81 个分发包版本，不包含二进制文件或包哈希，仍需核对离线材料的签名或校验清单。
+- 源码目录外的示例检查命令如下。用自有目录替换路径。
 
-## 恢复与构建边界
+```powershell
+python -m pip install --no-index --find-links D:\wheelhouse --only-binary=:all: --no-deps --target D:\stage\bundle\runtime\python\Lib\site-packages -r windows\runtime-inventory.txt
+python -B windows\prepare.py --bundle windows\bundle --runtime D:\stage\bundle\runtime
+python -B tests\windows_test.py
+python -B tests\windows_pg.py --runtime D:\stage\bundle\runtime
+```
 
-正式版的加密备份和恢复说明见 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data)。
+最后一项创建临时数据库并只监听本机地址，通过模拟模型测试。它不需要正式数据库和真实凭据。干净构建不携带家庭导入脚本或种子，首次运行创建空库和本机配置。
 
-- 恢复本机正式版时使用 bundle 与匹配的正式版 runtime、seed、用户数据和配置。保持用户数据目录独立，禁止向现有数据目录直接覆盖数据库。Windows DPAPI 绑定的凭据跨账户时需要另外迁移。
-- 如需重建家庭版，请在独立、未纳入版本控制的临时目录中复制 bundle、mobile.iss、update13.iss。将 family-overlay 结构合并入该副本的 bundle，保留 launcher 下的两个家庭版脚本。不要直接用正式启动器替换家庭版启动器。
-- 恢复匹配的家庭版 bundle/runtime、bundle/seed 以及与 bundle 同级的 profile13。家庭版种子和凭据导入标记必须配套。完整构建用 Inno Setup 编译 mobile.iss，构建密码通过临时环境变量 SP_BUILD_PASSWORD 提供，至少 24 个字符。旧家庭版增量构建使用 update13.iss，仅适用于脚本校验通过的 1.0.10 或 1.0.11。
-- 这些脚本来自原有构建归档。此备份未重新生成安装包，不代表家庭版已合入后续正式版端口修复。运行时、种子、profile13、配置和密钥不得提交源码仓库。
+## 家庭版完整安装
+
+1. 在不受 Git 管理的空白目录 D:\stage 复制 bundle、mobile.iss，再将 family-overlay 合并到该副本的 bundle。启动器仅有一份，家庭版增加 family_keys.py 用于首次导入。恢复匹配的 bundle\runtime 与 bundle\seed\starplus_seed.dump、可选 seed\media，以及同批的 profile13。profile13 只允许 .env、admin_code.local.txt、family-key-import.pending 和 media。必须使用为迁移导出的可移植密文和对应配置。无法直接把绑定原账户的 DPAPI 数据库与其他批次的资料混装。
+2. 仅在首次准备可信、完整的家庭导出时使用 --record-seed。该步骤会在本机临时端口执行隔离恢复，核对核心表、向量、媒体和四个模型角色，并在临时库测试账户凭据绑定，生成不含密钥的私有 seed\manifest.json。缺少材料、签名校验不符或数据库未能恢复时停止。已有清单时只运行第二条命令，不要重新生成清单来掩盖校验失败。
+
+```powershell
+python -B windows\prepare.py --bundle D:\stage\bundle --profile D:\stage\profile13 --record-seed
+python -B windows\prepare.py --bundle D:\stage\bundle --profile D:\stage\profile13
+```
+
+3. 验证通过后，仅向本次构建进程提供至少 24 字符的临时 SP_BUILD_PASSWORD，使用 Inno Setup 6 编译 D:\stage\mobile.iss。密码单独保管。只在尚无星奕安装或数据的 Windows 账户使用完整包。归档中空的 seed 目录不能作为有效输入。
+4. 启动器恢复时使用单事务并检查退出码。初始化中断时保留 pg-bootstrap.pending 和资料，重试时核对来源。非空 pgdata 缺少 PG_VERSION、现有数据库缺少原配置、迁移失败、健康检查未就绪时停止并保留数据。请先查看当前账户 %LOCALAPPDATA%\StarPlus\logs，并使用同批备份恢复，避免删除 pgdata。凭据导入成功后才会移除家庭凭据待导入标记。
+
+## 保留数据的家庭增量升级
+
+使用 Inno Setup 6 编译 windows\update13.iss。该脚本只写程序文件，保留既有用户目录、runtime、seed 与家庭导入组件。请提前备份并完整退出托盘。只有默认当前用户安装目录、已经完成首次启动且通过旧版文件指纹检查的 1.0.10、1.0.11、1.0.12 家庭版可升级。此脚本不适用于 Program Files 正式版。验证时请使用隔离 Windows 账户，检查旧配置、语音、四个模型、题库和媒体在升级前后保持一致。编译通过不等同于对真实家庭数据完成升级验收。

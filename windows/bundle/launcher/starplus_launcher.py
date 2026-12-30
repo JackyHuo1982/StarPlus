@@ -1,4 +1,4 @@
-"""StarPlus 1.0 Windows 桌面一键启动器与系统托盘管理程序。
+"""StarPlus Windows 桌面一键启动器与系统托盘管理程序。
 
 职责（零 Docker / 零 WSL2 / 零终端黑框）：
 1. 单实例互斥：已在运行时再次双击桌面图标，通知托盘唤醒学生端。
@@ -20,6 +20,7 @@ import ctypes.wintypes as wt
 import json
 import os
 import secrets
+import filecmp
 import shutil
 import socket
 import subprocess
@@ -34,7 +35,8 @@ from pathlib import Path
 # 路径与常量定义
 # ---------------------------------------------------------------------------
 
-APP_NAME = "星奕辅导 (StarPlus 1.0)"
+VERSION = (Path(__file__).resolve().parents[1] / "VERSION").read_text(encoding="ascii").strip()
+APP_NAME = f"星奕辅导 (StarPlus {VERSION})"
 DEFAULT_API_PORT = 18765
 DEFAULT_PG_PORT = 55436
 CREATE_NO_WINDOW = 0x08000000
@@ -201,7 +203,7 @@ def _browser_windows():
     user.EnumWindows(visit,0)
     return found
 
-_STUDENT_TITLE = "星奕辅导 · StarPlus V1.0"
+_STUDENT_TITLE = f"星奕辅导 · StarPlus V{VERSION}"
 _TRAY_CLASS = "StarPlusTrayHiddenWindow"
 _WINDOW_MARK = "StarPlus.Student." + str(os.getpid())
 _user = ctypes.windll.user32
@@ -210,7 +212,7 @@ _user.FindWindowW.restype = wt.HWND
 _user.GetForegroundWindow.restype = wt.HWND
 
 def _is_student_app(handle, title):
-    if title != _STUDENT_TITLE:
+    if title not in (_STUDENT_TITLE, "星奕辅导 · StarPlus V1.0"):
         return False
     model = _app_properties(handle).get(5, "")
     # Regular tabs share the generic browser app ID, even if their title matches.
@@ -407,9 +409,9 @@ def ensure_env_and_admin_code(pg_port: int, api_port: int) -> tuple[dict[str, st
         admin_token = f"SP-{secrets.token_hex(2).upper()}-{secrets.token_hex(2).upper()}-{secrets.token_hex(2).upper()}"
         host = "0.0.0.0" if allow_lan else "127.0.0.1"
         env_text = (
-            "# StarPlus 1.0 本地桌面运行配置（自动生成，请勿泄露给他人）\n"
+            "# StarPlus 本地桌面运行配置（自动生成，请勿泄露给他人）\n"
             "STARPLUS_ENV=development\n"
-            "STARPLUS_APP_NAME=StarPlus 1.0\n"
+            f"STARPLUS_APP_NAME=StarPlus {VERSION}\n"
             f"STARPLUS_HOST={host}\n"
             f"STARPLUS_PORT={api_port}\n"
             "STARPLUS_LOG_LEVEL=INFO\n"
@@ -426,7 +428,7 @@ def ensure_env_and_admin_code(pg_port: int, api_port: int) -> tuple[dict[str, st
         )
         ENV_FILE.write_text(env_text, encoding="utf-8")
         ADMIN_CODE_FILE.write_text(
-            f"星奕辅导 (StarPlus 1.0) 管理后台登录口令\n"
+            f"{APP_NAME} 管理后台登录口令\n"
             f"管理后台地址：http://127.0.0.1:{api_port}/admin\n"
             f"管理员口令：{admin_token}\n\n"
             f"提示：首次使用请打开管理后台 ->「1. 模型与密钥管理」，填入您的大模型 API Key 并保存。\n",
@@ -467,102 +469,71 @@ class StarPlusService:
         return res.returncode == 0
 
     def _init_and_seed_postgres(self) -> None:
-        initdb = PG_BIN_DIR / "initdb.exe"
-        pg_ctl = PG_BIN_DIR / "pg_ctl.exe"
-        psql = PG_BIN_DIR / "psql.exe"
-        pg_restore = PG_BIN_DIR / "pg_restore.exe"
+        pending = DATA_ROOT / "pg-bootstrap.pending"
+        family = DATA_ROOT / "family-key-import.pending"
+        if (PG_DATA_DIR / "PG_VERSION").is_file() and not pending.exists():
+            # An existing cluster is never a target for automatic seed replay.
+            return
+        if not (PG_DATA_DIR / "PG_VERSION").is_file() and PG_DATA_DIR.exists() and any(PG_DATA_DIR.iterdir()):
+            raise RuntimeError("pgdata 非空但缺少 PG_VERSION，已保留原目录。请检查备份后恢复。")
+        seed_id = "empty"
+        if SEED_DUMP.is_file() or family.exists() or (INSTALL_ROOT / "seed/manifest.json").exists():
+            from seed_check import verify_seed
+            seed_id = verify_seed(INSTALL_ROOT, DATA_ROOT, family.is_file())
+        if pending.exists():
+            if pending.read_text(encoding="ascii") != seed_id:
+                raise RuntimeError("初始化中断，种子与上次不一致。已停止恢复。")
+        else:
+            pending.write_text(seed_id, encoding="ascii")
 
-        # 拷贝初始错题原图
-        if SEED_MEDIA_DIR.exists():
-            log("正在拷贝初始错题原图到用户数据目录...")
+        if not (PG_DATA_DIR / "PG_VERSION").is_file():
+            res = run_hidden(
+                [str(PG_BIN_DIR / "initdb.exe"), "-D", str(PG_DATA_DIR), "-U", "starplus",
+                 "--encoding=UTF8", "--locale=C", "--auth=trust"],
+                env=self._pg_env(), timeout=120,
+            )
+            if res.returncode:
+                raise RuntimeError("初始化 PostgreSQL 失败，请检查启动日志。")
+
+        self._start_postgres_process()
+        connection = ["-h", "127.0.0.1", "-p", str(self.pg_port), "-U", "starplus"]
+
+        def sql(query: str, database: str = "starplus") -> str:
+            result = run_hidden(
+                [str(PG_BIN_DIR / "psql.exe"), *connection, "-d", database,
+                 "-XAt", "-v", "ON_ERROR_STOP=1", "-c", query],
+                env=self._pg_env(), timeout=120,
+            )
+            if result.returncode:
+                raise RuntimeError("数据库初始化检查失败，请检查启动日志。")
+            return result.stdout.strip()
+
+        if sql("SELECT 1 FROM pg_database WHERE datname='starplus'", "postgres") != "1":
+            sql("CREATE DATABASE starplus ENCODING 'UTF8'", "postgres")
+        if seed_id != "empty":
+            # A successful transaction followed by a crash needs validation, never re-import.
+            if sql("SELECT count(*) FROM pg_tables WHERE schemaname='public'") == "0":
+                result = run_hidden(
+                    [str(PG_BIN_DIR / "pg_restore.exe"), *connection, "-d", "starplus",
+                     "--single-transaction", "--exit-on-error", "--no-owner", "--no-privileges",
+                     str(SEED_DUMP)],
+                    env=self._pg_env(), timeout=900,
+                )
+                if result.returncode:
+                    raise RuntimeError("恢复种子数据库失败，已停止启动。")
+            from seed_check import verify_tables
+            verify_tables(INSTALL_ROOT, sql)
             for src in SEED_MEDIA_DIR.rglob("*"):
                 if src.is_file():
-                    rel = src.relative_to(SEED_MEDIA_DIR)
-                    dst = MEDIA_DIR / rel
+                    dst = MEDIA_DIR / src.relative_to(SEED_MEDIA_DIR)
+                    dst.parent.mkdir(parents=True, exist_ok=True)
                     if not dst.exists():
-                        dst.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copy2(src, dst)
-
-        if (PG_DATA_DIR / "PG_VERSION").exists():
-            return
-
-        log("首次运行：正在初始化便携 PostgreSQL 16 数据目录...")
-        if PG_DATA_DIR.exists():
-            shutil.rmtree(PG_DATA_DIR, ignore_errors=True)
-        PG_DATA_DIR.mkdir(parents=True, exist_ok=True)
-
-        res = run_hidden(
-            [
-                str(initdb),
-                "-D", str(PG_DATA_DIR),
-                "-U", "starplus",
-                "--encoding=UTF8",
-                "--locale=C",
-                "--auth=trust",
-            ],
-            env=self._pg_env(),
-            timeout=120,
-        )
-        if res.returncode != 0:
-            raise RuntimeError(f"初始化 PostgreSQL 失败：\n{res.stderr or res.stdout}")
-
-        # 临时启动以创建数据库、启用 pgvector 并恢复种子库
-        self._start_postgres_process()
-        try:
-            res = run_hidden(
-                [
-                    str(psql), "-h", "127.0.0.1", "-p", str(self.pg_port),
-                    "-U", "starplus", "-d", "postgres", "-v", "ON_ERROR_STOP=1",
-                    "-c", "CREATE DATABASE starplus ENCODING 'UTF8';",
-                ],
-                env=self._pg_env(),
-                timeout=30,
-            )
-            if res.returncode != 0:
-                raise RuntimeError(f"创建 starplus 数据库失败：\n{res.stderr}")
-
-            res = run_hidden(
-                [
-                    str(psql), "-h", "127.0.0.1", "-p", str(self.pg_port),
-                    "-U", "starplus", "-d", "starplus", "-v", "ON_ERROR_STOP=1",
-                    "-c", "CREATE EXTENSION IF NOT EXISTS vector;",
-                ],
-                env=self._pg_env(),
-                timeout=30,
-            )
-            if res.returncode != 0:
-                raise RuntimeError(f"启用 pgvector 扩展失败：\n{res.stderr}")
-
-            if SEED_DUMP.exists():
-                log(f"正在导入种子数据库 ({SEED_DUMP.name})...")
-                res = run_hidden(
-                    [
-                        str(pg_restore),
-                        "-h", "127.0.0.1", "-p", str(self.pg_port),
-                        "-U", "starplus", "-d", "starplus",
-                        "--no-owner", "--no-privileges",
-                        str(SEED_DUMP),
-                    ],
-                    env=self._pg_env(),
-                    timeout=300,
-                )
-                # pg_restore 可能对已存在的 vector extension 发出非致命 warning，校验核心表行数确认导入成功
-                chk = run_hidden(
-                    [
-                        str(psql), "-h", "127.0.0.1", "-p", str(self.pg_port),
-                        "-U", "starplus", "-d", "starplus", "-t", "-A",
-                        "-c", "SELECT count(*) FROM questions;",
-                    ],
-                    env=self._pg_env(),
-                    timeout=30,
-                )
-                q_cnt = (chk.stdout or "").strip()
-                log(f"种子库导入后题目总数 = {q_cnt}")
-                if chk.returncode != 0 or not q_cnt.isdigit():
-                    raise RuntimeError(f"种子数据库恢复失败：\n{res.stderr}")
-        except Exception:
-            self._stop_postgres_process()
-            raise
+                        staged = dst.with_name(dst.name + ".starplus-new")
+                        shutil.copy2(src, staged)
+                        staged.rename(dst)
+                    if not filecmp.cmp(src, dst, shallow=False):
+                        raise RuntimeError("媒体文件与种子不一致，已保留原文件并停止初始化。")
+        sql("CREATE EXTENSION IF NOT EXISTS vector")
 
     def _start_postgres_process(self) -> None:
         if self._pg_is_running():
@@ -571,6 +542,7 @@ class StarPlusService:
             if len(pid_lines) < 4 or not pid_lines[3].isdigit() or not 1 <= int(pid_lines[3]) <= 65535:
                 raise RuntimeError("无法确认星奕辅导数据库的实际监听端口。")
             self.pg_port = int(pid_lines[3])
+            self._pg_acquired = True
             log(f"复用已运行的 PostgreSQL (127.0.0.1:{self.pg_port})")
             return
         pg_ctl = PG_BIN_DIR / "pg_ctl.exe"
@@ -603,6 +575,7 @@ class StarPlusService:
             except Exception:
                 pass
             raise RuntimeError(f"启动 PostgreSQL 失败（端口 {self.pg_port}，exit={res.returncode}）：\n{pg_tail}")
+        self._pg_acquired = True
         log(f"PostgreSQL 已启动 (127.0.0.1:{self.pg_port})")
 
     def _stop_postgres_process(self) -> None:
@@ -620,6 +593,8 @@ class StarPlusService:
     def _build_api_env(self, cfg: dict[str, str]) -> dict[str, str]:
         env = os.environ.copy()
         env["STARPLUS_DESKTOP_SINGLE_STUDENT"] = "1"
+        env["STARPLUS_APP_VERSION"] = VERSION
+        env["STARPLUS_APP_NAME"] = f"StarPlus {VERSION}"
         env["STARPLUS_ENV_FILE"] = str(ENV_FILE)
         env["STARPLUS_HOST"] = self.host
         env["STARPLUS_PORT"] = str(self.api_port)
@@ -642,32 +617,50 @@ class StarPlusService:
             timeout=120,
         )
         if res.returncode != 0:
-            log(f"Alembic 迁移警告（不阻断启动）：{res.stderr[-300:]}")
+            raise RuntimeError("Alembic 迁移失败，已停止启动。请检查日志和数据库备份。")
 
     def start(self) -> None:
         with self._lock:
-            self.pg_port = pick_port(DEFAULT_PG_PORT)
-            self.api_port = pick_port(DEFAULT_API_PORT)
-            cfg, self.is_first_run = ensure_env_and_admin_code(self.pg_port, self.api_port)
-            self.host = cfg.get("STARPLUS_HOST", "127.0.0.1") or "127.0.0.1"
+            try:
+                self._start_locked()
+            except Exception:
+                self.stop()
+                raise
 
-            self._init_and_seed_postgres()
-            self._start_postgres_process()
+    def _start_locked(self) -> None:
+        self.pg_port = pick_port(DEFAULT_PG_PORT)
+        self.api_port = pick_port(DEFAULT_API_PORT)
+        if PG_DATA_DIR.is_dir() and any(PG_DATA_DIR.iterdir()) and not ENV_FILE.is_file():
+            if not (DATA_ROOT / "pg-bootstrap.pending").exists():
+                raise RuntimeError("发现已有数据库但缺少原 .env ，请恢复匹配的配置后再启动。")
+        LOGS_DIR.mkdir(parents=True, exist_ok=True)
+        self._init_and_seed_postgres()
+        cfg, self.is_first_run = ensure_env_and_admin_code(self.pg_port, self.api_port)
+        self.host = cfg.get("STARPLUS_HOST", "127.0.0.1") or "127.0.0.1"
+        self._start_postgres_process()
 
-            api_env = self._build_api_env(cfg)
-            self._run_migrations(api_env)
+        api_env = self._build_api_env(cfg)
+        self._run_migrations(api_env)
+        (DATA_ROOT / "pg-bootstrap.pending").unlink(missing_ok=True)
+        marker = DATA_ROOT / "family-key-import.pending"
+        if marker.is_file():
+            helper = INSTALL_ROOT / "launcher" / "family_keys.py"
+            result = run_hidden([str(PY_EXE), str(helper), str(self.pg_port)],
+                                cwd=APP_API_DIR, env=api_env, timeout=45)
+            if result.returncode != 0:
+                raise RuntimeError("家庭模型密钥恢复失败，请检查当前 Windows 账户。")
+            marker.unlink()
 
-            # 启动 FastAPI
-            LOGS_DIR.mkdir(parents=True, exist_ok=True)
-            stdout_f = API_STDOUT_LOG.open("ab")
-            stderr_f = API_STDERR_LOG.open("ab")
-            cmd = [
-                str(PY_EXE), "-m", "uvicorn",
-                "app.main:app",
-                "--no-proxy-headers", "--ws-max-size", "2048", "--ws-max-queue", "4", "--host", self.host,
-                "--port", str(self.api_port),
-            ]
-            log(f"启动 FastAPI: {' '.join(cmd)}")
+        # 启动 FastAPI
+        LOGS_DIR.mkdir(parents=True, exist_ok=True)
+        cmd = [
+            str(PY_EXE), "-m", "uvicorn",
+            "app.main:app",
+            "--no-proxy-headers", "--ws-max-size", "2048", "--ws-max-queue", "4", "--host", self.host,
+            "--port", str(self.api_port),
+        ]
+        log(f"启动 FastAPI: {' '.join(cmd)}")
+        with API_STDOUT_LOG.open("ab") as stdout_f, API_STDERR_LOG.open("ab") as stderr_f:
             self.api_proc = subprocess.Popen(
                 cmd,
                 cwd=str(APP_API_DIR),
@@ -677,38 +670,38 @@ class StarPlusService:
                 creationflags=CREATE_NO_WINDOW,
             )
 
-            # 等待 /healthz 就绪
-            health_url = f"http://127.0.0.1:{self.api_port}/healthz"
-            ready = False
-            for _ in range(90):
-                if self.api_proc.poll() is not None:
-                    break
-                try:
-                    with urllib.request.urlopen(health_url, timeout=1.5) as resp:
-                        if resp.status == 200 and json.load(resp).get("db_ok") is True:
-                            ready = True
-                            break
-                except Exception:
-                    time.sleep(0.5)
+        # 等待 /healthz 就绪
+        health_url = f"http://127.0.0.1:{self.api_port}/healthz"
+        ready = False
+        for _ in range(90):
+            if self.api_proc.poll() is not None:
+                break
+            try:
+                with urllib.request.urlopen(health_url, timeout=1.5) as resp:
+                    if resp.status == 200 and json.load(resp).get("db_ok") is True:
+                        ready = True
+                        break
+            except Exception:
+                pass
+            time.sleep(0.5)
 
-            if not ready:
-                err_tail = ""
-                try:
-                    err_tail = API_STDERR_LOG.read_text(encoding="utf-8", errors="replace")[-600:]
-                except Exception:
-                    pass
-                self.stop()
-                raise RuntimeError(f"星奕辅导后端启动超时或异常退出。\n\n最近错误日志：\n{err_tail}")
+        if not ready:
+            err_tail = ""
+            try:
+                err_tail = API_STDERR_LOG.read_text(encoding="utf-8", errors="replace")[-600:]
+            except Exception:
+                pass
+            raise RuntimeError(f"星奕辅导后端启动超时或异常退出。\n\n最近错误日志：\n{err_tail}")
 
-            RUNTIME_STATE_FILE.write_text(
-                json.dumps(
-                    {"api_port": self.api_port, "pg_port": self.pg_port, "host": self.host},
-                    ensure_ascii=False,
-                    indent=2,
-                ),
-                encoding="utf-8",
-            )
-            log(f"StarPlus 1.0 启动成功：http://127.0.0.1:{self.api_port}/ (host={self.host})")
+        RUNTIME_STATE_FILE.write_text(
+            json.dumps(
+                {"api_port": self.api_port, "pg_port": self.pg_port, "host": self.host},
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        log(f"{APP_NAME} 启动成功：http://127.0.0.1:{self.api_port}/ (host={self.host})")
 
     def stop(self) -> None:
         with self._lock:
@@ -724,12 +717,14 @@ class StarPlusService:
                     except subprocess.TimeoutExpired:
                         self.api_proc.kill()
                 self.api_proc = None
-                self._stop_postgres_process()
+                if getattr(self, "_pg_acquired", False):
+                    self._stop_postgres_process()
+                    self._pg_acquired = False
                 try:
                     RUNTIME_STATE_FILE.unlink(missing_ok=True)
                 except Exception:
                     pass
-                log("StarPlus 1.0 已安全退出。")
+                log(f"{APP_NAME} 已安全退出。")
             finally:
                 self._stopping = False
 

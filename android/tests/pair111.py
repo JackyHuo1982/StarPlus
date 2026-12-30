@@ -1,13 +1,16 @@
 """Local release integration. Explicit command only. Pair using the issued QR, then revoke our own session."""
 from playwright.sync_api import sync_playwright
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from build_paths import active_port, data_root
 from urllib.parse import urlsplit
 import ipaddress, re, socket
 with sync_playwright() as p:
  b=p.chromium.launch(channel="msedge",headless=True,args=['--no-proxy-server'])
  d=b.new_page(); d.set_default_timeout(12000)
  d.on("dialog",lambda a:a.accept())
- d.goto('http://127.0.0.1:18765/')
+ d.goto(f"http://127.0.0.1:{active_port(data_root(),'api')}/")
  d.locator('#btnPairPhone').click()
  try:
   d.wait_for_selector('#phoneQr')

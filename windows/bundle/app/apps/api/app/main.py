@@ -1,4 +1,4 @@
-"""StarPlus 1.0 FastAPI 主入口。
+"""StarPlus FastAPI 主入口。
 
 职责：
 1. lifespan：初始化结构化脱敏日志、幂等建表与空库洁净种子（0 样题 / 0 示例考点）、优雅关闭连接池。
@@ -56,7 +56,7 @@ async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
     configure_logging(settings.log_level)
     validate_startup_security(settings)
     logger.info(
-        "StarPlus 1.0 API 正在启动",
+        "StarPlus API 正在启动",
         extra={
             "extra_fields": {
                 "stage": "startup",
@@ -126,7 +126,7 @@ async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
 
         await close_cached_openai_clients()
         await close_db_and_redis()
-        logger.info("StarPlus 1.0 API 已优雅关闭", extra={"extra_fields": {"stage": "shutdown"}})
+        logger.info("StarPlus API 已优雅关闭", extra={"extra_fields": {"stage": "shutdown"}})
 
 
 def create_app() -> FastAPI:
@@ -174,7 +174,7 @@ def create_app() -> FastAPI:
     ) -> dict[str, Any]:
         """系统探针：核对数据库方言、pgvector 状态、Redis 状态与空库洁净状态。"""
         cfg = get_settings()
-        db_ok = False
+        db_ok = connection_ok = schema_ok = business_ok = False
         db_dialect = "unknown"
         pgvector_enabled = False
         outbox_pending_count = 0
@@ -185,13 +185,25 @@ def create_app() -> FastAPI:
             bind = session.get_bind()
             db_dialect = bind.dialect.name if bind is not None else "unknown"
             await session.execute(text("SELECT 1"))
-            db_ok = True
+            connection_ok = True
 
             if db_dialect == "postgresql":
                 ext_res = await session.execute(
                     text("SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'vector')")
                 )
                 pgvector_enabled = bool(ext_res.scalar())
+                schema_ok = bool((await session.execute(text("""
+                    SELECT EXISTS (SELECT 1 FROM alembic_version WHERE version_num = '20261224_0007')
+                       AND to_regclass('public.model_configs') IS NOT NULL
+                       AND to_regclass('public.speech_config') IS NOT NULL
+                       AND to_regclass('public.knowledge_nodes') IS NOT NULL
+                       AND to_regclass('public.haystack_questions_vec') IS NOT NULL
+                       AND to_regclass('public.learning_notes') IS NOT NULL
+                       AND to_regclass('public.practice_papers') IS NOT NULL
+                       AND to_regclass('public.solve_limits') IS NOT NULL
+                """))).scalar())
+            else:
+                schema_ok = not cfg.require_postgres
 
             outbox_pending_count = int(
                 (
@@ -209,6 +221,12 @@ def create_app() -> FastAPI:
             exam_point_count = int(
                 (await session.execute(select(func.count()).select_from(ExamPoint))).scalar() or 0
             )
+            business_ok = db_dialect != "postgresql" or bool((await session.execute(text("""
+                SELECT (SELECT count(*) FROM model_configs
+                         WHERE role_key IN ('vision','coach','diagram','embedding')) = 4
+                   AND EXISTS (SELECT 1 FROM speech_config WHERE id=1)
+            """))).scalar())
+            db_ok = business_ok and schema_ok and (pgvector_enabled or db_dialect != "postgresql")
         except Exception as exc:
             logger.warning(
                 "健康检查数据库探测失败",
@@ -244,6 +262,9 @@ def create_app() -> FastAPI:
             "db_dialect": db_dialect,
             "db_backend": db_dialect,
             "db_ok": db_ok,
+            "connection_ok": connection_ok,
+            "schema_ok": schema_ok,
+            "business_ok": business_ok,
             "pgvector_enabled": pgvector_enabled,
             "pgvector": pgvector_enabled,
             "redis_ok": redis_ok,
@@ -251,7 +272,7 @@ def create_app() -> FastAPI:
             "redis_mode": redis_mode,
             "mock_mode": cfg.mock_mode,
             "outbox_pending_count": outbox_pending_count,
-            "clean_empty_db": question_count == 0 and exam_point_count == 0,
+            "clean_empty_db": db_ok and question_count == 0 and exam_point_count == 0,
             "question_count": question_count,
             "exam_point_count": exam_point_count,
         }

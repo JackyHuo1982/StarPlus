@@ -23,9 +23,9 @@
 |方法|路径|处理函数及行号|
 |---|---|---|
 |GET|`/healthz`|`healthz:172`|
-|GET|`/favicon.ico`|`serve_favicon:271`|
-|GET|`/`|`serve_student_index:278`|
-|GET|`/admin`|`serve_admin_index:285`|
+|GET|`/favicon.ico`|`serve_favicon:292`|
+|GET|`/`|`serve_student_index:299`|
+|GET|`/admin`|`serve_admin_index:306`|
 
 ## 家长会话
 

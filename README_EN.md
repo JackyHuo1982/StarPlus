@@ -2,7 +2,7 @@
 
 # StarPlus-Installer
 
-**[Windows Family v1.0.12 · Android v1.1.4](CHANGELOG.md)**
+**[Windows Family v1.1.0 · Android v1.1.0](CHANGELOG.md)**
 
 [中文首页](README.md) · [User guide](site/guide/index.md) · [Architecture](site/architecture/index.md) · [Development](site/development/index.md) · [Release checklist](site/release/index.md)
 

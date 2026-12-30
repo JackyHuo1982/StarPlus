@@ -205,14 +205,36 @@ public class Main extends Activity {
  synchronized(setupLock){try(InputStream in=getContentResolver().openInputStream(u)){unpack(in,pass);}}
  }
  static final Object setupLock=new Object();
+ void initializeEmpty()throws Exception{
+  if(data.exists())throw new IOException("已有数据目录，禁止覆盖");
+  File tmp=new File(getFilesDir(),"empty-profile");
+  clear(tmp);if(!tmp.mkdir())throw new IOException();
+  for(String name:new String[]{"bank","points","history","nodes","edges","links","mistakes","map"})
+   write(new File(tmp,name),"[]".getBytes(UTF_8));
+  write(new File(tmp,"extra"),"{\"nodes\":{},\"points\":{},\"difficulty\":{},\"mistakes\":{},\"papers\":[],\"indexes\":[]}".getBytes(UTF_8));
+  for(String name:new String[]{"pv","qv"})write(new File(tmp,name),new byte[0]);
+  JSONObject initial=new JSONObject().put("limits",new JSONArray("[180,180,60]")).put("emptyProfile",true);
+  for(String name:new String[]{"vision","coach","diagram","embedding"})
+   initial.put(name,new JSONObject().put("model","").put("key","").put("temperature",name.equals("vision")?0:0.1));
+  initial.put("speech",new JSONObject().put("voice","").put("key","").put("enabled",false).put("rate",1));
+  Cipher box=Cipher.getInstance("AES/GCM/NoPadding");box.init(1,master());
+  byte[] payload=box.doFinal(initial.toString().getBytes(UTF_8)),iv=box.getIV();
+  write(new File(tmp,"config"),ByteBuffer.allocate(iv.length+payload.length).put(iv).put(payload).array());
+  if(unlockAt(tmp)==null||!tmp.renameTo(data))throw new IOException();
+  cfg=unlock();
+ }
  void setup(){
  synchronized(setupLock){
  try {
  File fallback=new File(getFilesDir(),"previous");
  if(!data.exists()&&fallback.exists()&&!fallback.renameTo(data))throw new IOException();
  if(!upgrading&&new File(data,"config").exists())cfg=unlock();
- else try(java.util.zip.ZipFile apk=new java.util.zip.ZipFile(getPackageCodePath());
- InputStream in=apk.getInputStream(apk.getEntry("family.bin"))){unpack(in,null);}
+ else try(java.util.zip.ZipFile apk=new java.util.zip.ZipFile(getPackageCodePath())){
+  ZipEntry entry=apk.getEntry("family.bin");
+  if(entry!=null){try(InputStream in=apk.getInputStream(entry)){unpack(in,null);}}
+  else if(upgrading){cfg=unlock();upgrading=false;}
+  else initializeEmpty();
+ }
  if(cfg==null)throw new IOException();
  emit("sys","installed","");
  } catch(Exception ex){emit("sys","setupError","请检查手机剩余空间后重试。已有学习数据将保留。");}
@@ -295,7 +317,13 @@ public class Main extends Activity {
  android.content.res.AssetFileDescriptor f=getAssets().openFd("intro.mp3");cue=new MediaPlayer();cue.setDataSource(f.getFileDescriptor(),f.getStartOffset(),f.getLength());f.close();cue.setOnPreparedListener(p->{if(p==cue&&!isFinishing())p.start();});cue.setOnCompletionListener(p->{if(p==cue){cue=null;p.release();}});cue.prepareAsync();}catch(Exception e){}});}
  @JavascriptInterface public String info(){JSONObject config=cfg;if(config==null||upgrading)return "{}";
  try{JSONObject o=new JSONObject();for(String role:new String[]{"vision","diagram","coach","embedding"})o.put(role,config.getJSONObject(role).getString("model"));
- JSONObject sp=config.getJSONObject("speech");return o.put("cache",sp.optBoolean("cache",true)).put("voice",sp.getString("voice")).put("autoplay",sp.optBoolean("autoplay")).put("speech",sp.optBoolean("enabled")).put("rate",sp.optDouble("rate",1)).toString();}catch(Exception e){return "{}";}}
+ JSONObject sp=config.getJSONObject("speech");
+ o.put("initialized",true).put("emptyProfile",config.optBoolean("emptyProfile"));
+ if(config.optBoolean("emptyProfile"))for(String role:new String[]{"vision","coach","diagram"}){
+  JSONObject model=config.getJSONObject(role);
+  if(!model.optBoolean("mock")&&(model.optString("key").isEmpty()||model.optString("model").isEmpty()))o.put("vision","");
+ }
+ return o.put("cache",sp.optBoolean("cache",true)).put("voice",sp.getString("voice")).put("autoplay",sp.optBoolean("autoplay")).put("speech",sp.optBoolean("enabled")).put("rate",sp.optDouble("rate",1)).toString();}catch(Exception e){return "{}";}}
 
  @JavascriptInterface public synchronized String stateRead(String k){
   if(!k.matches("lr_[A-Za-z0-9_]{1,48}"))return null;
@@ -361,6 +389,7 @@ public class Main extends Activity {
  JSONObject config=cfg;if(config==null)throw new IOException("提示：请先导入家庭数据包");
  JSONObject model=config.getJSONObject(role);
  if(model.optBoolean("mock",false)){Admin.mock(this,id,role,body);return;}
+ if(model.optString("key").isEmpty())throw new IOException("提示：请家长先配置对应的模型密钥");
  String subject=body.optString("localSubject",""),grade=body.optString("localGrade","");
  body.remove("localSubject");body.remove("localGrade");
  boolean tts=role.equals("speech"),emb=role.equals("embedding"),vision=role.equals("vision");

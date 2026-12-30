@@ -1,13 +1,16 @@
 """Isolated learning regressions. No Android device, key or network access from WebView."""
 import io, json, subprocess, zipfile
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from build_paths import install_root
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 from solver_contract import assets,bridge,intercept
 
 def bundle():
     # Read test resources from the encrypted household snapshot into RAM only.
-    py=Path("C:/Program Files/StarPlus/runtime/python/python.exe")
+    py=install_root()/'runtime/python/python.exe'
     return zipfile.ZipFile(io.BytesIO(subprocess.check_output([py,'-B','-c',r"""
 from pathlib import Path
 import sys,os,hashlib,struct,io,zipfile

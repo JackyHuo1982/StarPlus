@@ -53,9 +53,9 @@ function summary(r,i){
 function home(){
  items=all().slice(0,4);
  frame('home','', '<section class="hero">'+art+'<div class="label">✦　STARPLUS</div><h1>拍照辅导</h1><p>一步一步，把问题想明白'+B('mt:direct','文字辅导 ›','link compact sp-direct')+'</p>'+row(B('camera',icon('camera')+'拍一道题')+B('gallery',icon('image')+'从相册选'))+'</section><div class="shorts">'+[['paper','paper','整卷识题','#e2edff','#235ee7'],['mistakes','mistake','错题本','#ffeddc','#c66516'],['points','star','考点星空','#eee8ff','#744add'],['nodes','nodes','知识星河','#d9f4f3','#008782']].map(([k,i,t,b,c])=>B(k,'<i style="--bg:'+b+';--fg:'+c+'">'+icon(i,25)+'</i>'+t)).join('')+'</div>'+
- (cfg.vision?(window.Learn?.home?.()||'')+title('最近学习',B('history','全部 '+icon('right',15),'link compact'))+card(items.length?items.map(summary).join(''):'<p class="empty sub">拍一道题，解题步骤会保存在这里。</p>','list'):card('<h2>启用独立辅导</h2><p class="hint">首次使用，请导入家庭数据包。以后无需连接电脑，联网即可解题。</p>'+B('import','导入家庭数据包','primary wide'))))}
+ (cfg.vision?(window.Learn?.home?.()||'')+title('最近学习',B('history','全部 '+icon('right',15),'link compact'))+card(items.length?items.map(summary).join(''):'<p class="empty sub">拍一道题，解题步骤会保存在这里。</p>','list'):card('<h2>启用独立辅导</h2><p class="hint">请家长先设置管理码，再配置视觉感知、文字求解、图文求解三个模型，或导入家庭数据包。</p>'+B('mt:parent','家长后台','primary wide'))))}
 function settings(){
- frame('settings','我的辅导',card('<div class="brand"><img src="logo.svg" alt="">星奕辅导</div><p class="hint">Android 家庭独立版 · 1.1.4</p>'+['vision','coach','diagram','embedding','voice'].map((k,i)=>'<div class="divider"></div><small>'+['视觉感知','文字求解','图文求解','考点向量','教师语音'][i]+'</small><p>'+esc(cfg[k]||'未导入')+'</p>').join(''))+card('<h3>家庭数据</h3><p class="hint">已内置家庭数据，无需导入。如需更新模型、公共题库及电脑记录快照，可另选 .spx 文件。手机新增记录独立保存。题图与题干会发送给已配置的模型，可能消耗账户额度。</p>'+B('mt:parent','家长后台','primary wide')+row(B('mt:theme','切换纸感 / 深空','soft')+B('mt:tools','辅导工具','soft'))+B('mt:recent','最近任务','link wide')+'<p class="hint">仅供家庭非商业学习使用。题库与知识资料含 cn-math-taxonomy、K12-KGraph、China-Textbook-New 和 k12-question-bank。原资料版权归相应作者和出版社。</p><details><summary>开源组件许可</summary><div id="licenses"></div></details>'))}
+ frame('settings','我的辅导',card('<div class="brand"><img src="logo.svg" alt="">星奕辅导</div><p class="hint">Android 安装版 · 1.1.0（8）</p>'+['vision','coach','diagram','embedding','voice'].map((k,i)=>'<div class="divider"></div><small>'+['视觉感知','文字求解','图文求解','考点向量','教师语音'][i]+'</small><p>'+esc(cfg[k]||'未配置')+'</p>').join(''))+card('<h3>家庭数据</h3><p class="hint">'+(cfg.emptyProfile?'当前使用独立配置。':'已加载家庭数据。')+'如需更新模型、公共题库及电脑记录快照，可另选 .spx 文件。手机新增记录独立保存。题图与题干会发送给已配置的模型，可能消耗账户额度。</p>'+B('mt:parent','家长后台','primary wide')+row(B('mt:theme','切换纸感 / 深空','soft')+B('mt:tools','辅导工具','soft'))+B('mt:recent','最近任务','link wide')+'<p class="hint">仅供家庭非商业学习使用。题库与知识资料含 cn-math-taxonomy、K12-KGraph、China-Textbook-New 和 k12-question-bank。原资料版权归相应作者和出版社。</p><details><summary>开源组件许可</summary><div id="licenses"></div></details>'))}
 async function collection(page){
  if(!cfg.vision)return settings();
  if(page==='knowledge'){frame(page,'探索',row(B('points',icon('star',26)+'<b>考点星空</b><small>标准考点与易错点</small>','card tile')+B('nodes',icon('nodes',26)+'<b>知识星河</b><small>知识关系与先修路径</small>','card tile'))+title('按学科查看')+card(Object.entries(subjects).map(([k,s])=>B('subject:'+k,'<span class="badge">'+s[0]+'</span><b class="grow">'+s+'</b>'+icon('right',16),'item')).join(''),'list'));return}
@@ -111,7 +111,7 @@ window.receive=(id,type,payload)=>{
  if(type==='setupError'){document.querySelector('main').innerHTML=card('<h2>初始化未完成</h2><p>'+esc(payload)+'</p>'+B('prepare','重试','primary wide'));return}
  if(type==='progress'){const init=$('#firstSetup');if(init)init.textContent=payload.replace('导入家庭数据','准备学习资料');const wait=dlg.querySelector('.waiting');if(wait)wait.textContent=payload;return}
  if(type==='busy'){modal('家庭数据', '<div class="waiting">'+esc(payload)+'</div>');return}
- if(type==='installed'){dlg.close();cfg=JSON.parse(Phone.info());refs={};ref('history').then(async list=>{historyData=list;restoreLinks([...historyData,...own],await load('legacy-points.json').catch(()=>({})));await MobileUI.ready();goHome();toast('已导入家庭数据，可开始辅导')}).catch(()=>{home();toast('请检查家庭数据')});return}
+ if(type==='installed'){dlg.close();cfg=JSON.parse(Phone.info());refs={};ref('history').then(async list=>{historyData=list;restoreLinks([...historyData,...own],await load('legacy-points.json').catch(()=>({})));await MobileUI.ready();goHome();toast(cfg.vision?'已准备好学习资料':'请在家长后台配置模型')}).catch(()=>{home();toast('请检查家庭数据')});return}
  if(type==='pasted'){MobileUI.direct(payload);return}
  if(type==='photoOriginal'){
   const split=payload.indexOf('|');nativePhotoKey=payload.slice(0,split);nativePhotoSrc='data:image/jpeg;base64,'+payload.slice(split+1);
@@ -131,7 +131,7 @@ function stop(){
  }
  ticket++;for(const k of cancelGroup)if(pending[k]){Phone.cancel(k);pending[k].reject(Error('已结束'));delete pending[k]}cancelGroup=[]}
 function pick(k){
- if(!cfg.vision){settings();toast('请先导入家庭数据包');return}
+ if(!cfg.vision){settings();toast('请家长先配置模型或导入家庭数据包');return}
  paper=k==='paper';if(paper)modal('整卷识题','<p class="hint">拍下整页，尽量保持纸面平整、题号清楚。识别后可逐题选择。</p>'+row(B('sheetCam','拍摄试卷','primary')+B('sheetGal','选择图片','soft')));
  else Phone.pick(k)
 }
@@ -710,7 +710,7 @@ function prepare(){
  document.querySelector('main').innerHTML=card('<h2>星奕辅导</h2><div class="waiting" id="firstSetup">正在准备学习资料…</div><p class="hint">首次使用需要一点时间，请稍候。</p>');
  Phone.prepareFamily();
 }
-(async()=>{prompts=await load('prompts.json');if(!cfg.vision)return prepare();historyData=await ref('history');
+(async()=>{prompts=await load('prompts.json');if(!cfg.vision&&!cfg.initialized)return prepare();historyData=await ref('history');
  const legacy=await load('legacy-points.json').catch(()=>({}));
  restoreLinks([...historyData,...own],legacy);await MobileUI.ready();if(screenName==='home')home()})().catch(()=>{home();toast('请重新导入家庭数据')});
 

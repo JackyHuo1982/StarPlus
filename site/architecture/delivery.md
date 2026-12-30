@@ -49,14 +49,14 @@ flowchart TD
   Full --> Private["仅限私有家庭交付"]
   Patch --> Private
   Sign --> Private
-  Repo -.-> Future["公开发行前另备无私密数据的构建路径"]
+  Repo -.-> Future["独立空库构建与分发审查"]
 ```
 
 上图整理的是构建依赖及发布限制。它不代表仓库每次提交会自动生成或发布安装包。
 
-**Windows**：见 `windows/README.md`、`windows/mobile.iss` 和 `windows/update13.iss`。安装版启动器与家庭包的差异文件要分开保留。不要直接在当前安装目录覆盖或把家庭导入逻辑当成当前启动流程。完整包需要运行时与私有材料，源码目录中的依赖清单不能代替实际二进制环境。升级包仅覆盖脚本列出的六个文件，面向已有家庭版，不能在新电脑上替代完整安装。
+**Windows**：见 `windows/README.md`、`windows/mobile.iss` 和 `windows/update13.iss`。共用启动器，家庭密钥导入模块单独保留。不要直接在当前安装目录覆盖或把家庭导入逻辑当成当前启动流程。完整包需要运行时与私有材料，源码目录中的依赖清单不能代替实际二进制环境。升级包仅覆盖脚本明确列出的程序文件，面向已有家庭版，不能在新电脑上替代完整安装。
 
-**Android**：`android/build.ps1:17–37` 用 `javac`、`d8`、`aapt2` 构建。`android/bundle_family.py` 依赖本地 `build/mobile112.spx`，会将家庭数据写入 `family.bin`。源码仓缺少快照和原签名材料时，不能承诺单靠克隆即可重建可覆盖升级的家庭包。`apksigner verify` 验证包签名，不验证家庭材料适合公开，也不替代设备上的升级测试。
+**Android**：`android/build.ps1` 用 `javac`、`d8`、`aapt2` 构建。`android/bundle_family.py` 依赖本地 `build/mobile112.spx`，会将家庭数据写入 `family.bin`。源码仓缺少快照和原签名材料时，不能承诺单靠克隆即可重建可覆盖升级的家庭包。`apksigner verify` 验证包签名，不验证家庭材料适合公开，也不替代设备上的升级测试。
 
 **发布前检查**：公开构建路径必须去除家庭配置、学习记录、测试图片、签名材料和可还原个人信息的日志，另行确认依赖、题库及媒体授权。旧安装包和已解密快照均不得用作公开样例。此页仅说明边界，不触发构建、部署或可见性修改。
 

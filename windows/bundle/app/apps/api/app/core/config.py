@@ -24,6 +24,9 @@ def _default_env_files() -> tuple[str, ...]:
     return tuple(files)
 
 
+APP_VERSION = (Path(__file__).resolve().parents[5] / "VERSION").read_text(encoding="ascii").strip()
+
+
 class Settings(BaseSettings):
     """StarPlus 1.0 统一运行时配置。"""
 
@@ -37,8 +40,8 @@ class Settings(BaseSettings):
 
     # 基础服务配置
     env: Literal["development", "staging", "production", "test"] = "development"
-    app_name: str = "StarPlus 1.0"
-    app_version: str = "1.0.0"
+    app_name: str = f"StarPlus {APP_VERSION}"
+    app_version: str = APP_VERSION
     protocol_version: str = "v2"
     host: str = "127.0.0.1"
     port: int = 8765

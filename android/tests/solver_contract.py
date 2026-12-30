@@ -151,7 +151,7 @@ def test(p):
     print('followup history, multiple methods, revision rollback protection, reference isolation, no JS errors')
 if __name__=='__main__':
     with sync_playwright() as pw:
-        chrome=pw.chromium.launch(executable_path='C:/Program Files/Google/Chrome/Application/chrome.exe',headless=True)
+        chrome=pw.chromium.launch(channel='chrome',headless=True)
         try:test(chrome.new_page(viewport={'width':360,'height':800}))
         finally:chrome.close()
 

@@ -2,7 +2,7 @@
 
 # StarPlus-Installer
 
-**[Windows 家庭版 v1.0.12 · Android v1.1.4](CHANGELOG.md)**
+**[Windows 家庭版 v1.1.0 · Android v1.1.0](CHANGELOG.md)**
 
 [English](README_EN.md) · [使用手册](site/guide/index.md) · [16 张架构图](site/architecture/index.md) · [开发目录](site/development/index.md) · [接口](site/development/api.md) · [数据字典](site/development/database.md) · [版本记录](CHANGELOG.md)
 
@@ -61,7 +61,7 @@ windows/
   bundle/launcher/         正式版启动器与托盘
   bundle/app/apps/api/     FastAPI、模型服务、检索和迁移
   bundle/app/apps/web/     学生端、家长端与手机传图
-  family-overlay/          家庭包与本机启动逻辑的差异
+  family-overlay/          家庭版专用的导入模块
 android/
   app/                     Java 原生桥、界面资源、验算
   tests/                   安卓本地与设备测试

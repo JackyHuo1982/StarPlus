@@ -7,7 +7,7 @@
 | 检查对象 | 实际发现 | 公开前的条件 |
 |---|---|---|
 | Windows 桌面 | `windows/mobile.iss` 的 Files 节递归复制 bundle 和 profile13。安装密码只控制安装，不清除数据 | 独立发行配方只允许核准的运行时、代码和全新初始化数据。不得使用当前家庭包或增量包 |
-| Android | `android/build.ps1` 调用 `bundle_family.py`，它将家庭快照及配套解密材料写入 APK 的 family.bin | 使用独立签名、无家庭载荷的初始化路径，验证无家庭数据也能首次启动。仅删除文件不能证明程序可用 |
+| Android | `android/build.ps1` 仅在 Family 模式调用 `bundle_family.py`，它将家庭快照及配套解密材料写入 APK 的 family.bin | 使用独立签名、无家庭载荷的初始化路径，验证无家庭数据也能首次启动。仅删除文件不能证明程序可用 |
 | 本地配置 | Windows 的 `app/core/config.py` 包含指向回环地址的开发默认值，实际启动器设置数据库连接 | 拒绝复用开发默认值，确保新安装不含家长码、模型或语音密钥、已授权设备 |
 | 教学材料 | 静态考点映射、历史例题、截图和音效不因出现在仓库中自动获得分发授权 | 确认作者与使用范围或换成独立合成素材 |
 | 源码历史及站点 | 私有仓库的旧版本、制品、文档搜索索引和缓存均可能留有敏感信息 | 独立复核历史、依赖、附件、展示页面及构建物。对外发布需单独授权 |
@@ -60,3 +60,5 @@ python scripts/release-audit.py --public
 5. 由所有者另行决定发行对象、授权及托管方式。StarPlus-Installer-Data 及其恢复材料始终排除在发布范围外。
 
 使用入口见 [用户指南](../guide/index.md)，实现证据见 [架构](../architecture/index.md) 与 [开发指南](../development/index.md)。仓库根目录的 `SECURITY.md`、`CONTRIBUTING.md` 和 `THIRD_PARTY_NOTICES.md` 分别提供私密报告、贡献流程和随附声明核对表。
+
+[查看 1.1.0 六阶段整改与验证清单](./verification.md)

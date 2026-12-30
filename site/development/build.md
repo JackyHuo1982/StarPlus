@@ -14,7 +14,7 @@
 |复建 Windows 家庭安装包|不能直接生成|Inno Setup、运行时、种子、家庭配置和安装密码|
 |复建 Android 家庭 APK|不能直接生成|JDK、Android 工具链、内置 Python、家庭快照与签名材料|
 
-**不要把家庭构建当成公开发行流程。** 这套源码没有提供可公开派发的家庭数据、模型密钥或预先签名的通用安装包。公开版若要从零搭建，需另行准备无私密材料的初始化、配置与构建流程。
+**不要把家庭构建当成公开发行流程。** 这套源码没有提供可公开派发的家庭数据、模型密钥或预先签名的通用安装包。空库构建路径见下文。对外分发仍需另行审核。
 
 ## 只读开发环境
 
@@ -44,15 +44,25 @@ Get-Content android/app/AndroidManifest.xml
 
 - `mobile.iss` 指定 Windows 10 起、x64 兼容环境。用独立私有副本准备 `bundle`，按 `windows/README.md` 叠加 `family-overlay`，配齐 `bundle/runtime`、`bundle/seed` 和同级 `profile13`。
 - 编译完整包前通过受控构建环境提供 `SP_BUILD_PASSWORD`，脚本要求至少 24 个字符。这是安装包密码，与模型密钥分开。用 Inno Setup 编译 `mobile.iss`，安装时检查目标账户路径。该脚本默认位置是 `%LOCALAPPDATA%\Programs\StarPlus`，与本机正式版的 Program Files 路径有别。
-- `update13.iss` 只覆盖清单中的选定文件，适用目标为通过校验的家庭版 1.0.10 或 1.0.11。不可用它初始化一台新电脑。
+- 家庭完整包需要使用 windows/prepare.py 核对种子和媒体。update13.iss 适用家庭版 1.0.10、1.0.11 和 1.0.12，仅更新明确列出的程序文件。不要用于新装。
 
-## Android 家庭版构建边界
+## 空库构建与隔离测试
 
-在专用的私有构建副本工作。`android/build.ps1` 调用 Android 命令行工具，不依赖仓库中不存在的 Gradle 包装器。
+在源码库根目录使用 Python 3.11+、受信任的匹配运行时和 Inno Setup。目标目录必须尚不存在，且位于源码库外。检查通过后才会生成编译脚本。不要在生成目录添加额外文件。
 
-1. 在 `android/tools` 配置唯一的 `jdk-17*`、`android-15` 构建工具目录及 `android-35/android.jar`。确认 `core-lambda-stubs.jar`、`d8.bat`、`aapt2`、`zipalign`、`apksigner.bat` 可用。最低 API 为 29。
-2. `bundle_family.py` 从 `build/mobile112.spx` 读取快照，并依赖用户私有目录中的家庭导入材料。构建脚本调用固定路径的 Windows 内置 Python。缺少这些输入时停止，不要提交替代密钥。
-3. 若要覆盖升级，先恢复原有签名材料并核对证书。缺少签名文件时脚本会生成新签名。家庭包内含可直接使用的配置，务必限制成品访问。
-4. 在具备上述条件的私有环境运行 `android/build.ps1`。脚本依次编译 Java、生成 DEX、链接资源、嵌入家庭快照、对齐和签名并校验。预期产物 `android/release/StarPlus-Family-1.1.4.apk`。测试签名一致性、升级保留和新装路径后再交付。
+~~~powershell
+python -B packaging/clean.py 'C:\Program Files\StarPlus\runtime' '..\clean-stage'
+ISCC.exe '..\clean-stage\clean.iss'
+~~~
 
-对现有家庭包的材料核对不能替代新构建、真机安装或真实模型验证。
+运行时按相对路径与内容计算摘要，排除 Python 字节码缓存，再核对已锁定的包版本。空库版默认只在本机监听，不带家庭种子、媒体目录和模型配置。安装时拒绝覆盖已有用户目录。
+
+## Android 构建
+
+Android API 29 起，目标 API 35。使用 JDK 17、Android 35 平台、构建工具、PowerShell 7 和可配置的 Python。详情见仓库 android/README.md。
+
+~~~powershell
+pwsh -File android/build.ps1 -Mode Clean -ToolsRoot '..\tools' -Vault '..\test-signing' -InitializeSigning
+~~~
+
+仅首次创建独立测试签名时使用初始化开关。后续复用相同的签名目录。家庭版选择 Family，提供原始私有快照、原签名材料和受信任的证书 SHA-256。禁止用测试证书覆盖家庭应用。Android 1.1.0 的内部版本码为 8。

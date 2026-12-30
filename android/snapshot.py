@@ -1,18 +1,13 @@
 from pathlib import Path
-import sys,os,shutil,secrets,hashlib,json,subprocess,psycopg
+import sys,os,shutil,secrets,hashlib,json
 from psycopg import sql
-root=Path('C:/Program Files/StarPlus')
+from build_paths import ANDROID, install_root, data_root, connect_readonly
+root=install_root()
 local=Path(os.environ['LOCALAPPDATA'])
-orig=local/'StarPlus'
-work=local/'StarPlusFamilyBuild-20261224'
-bundle=work/'bundle'
-data=work/'profile'
-output=Path('D:/StarPlus 1.0/output/星奕辅导家庭安装包')
-pwd=Path('D:/StarPlus 1.0/output/星奕辅导安装密码.txt')
-def digest(path):
- return hashlib.sha256(path.read_bytes()).hexdigest()
-def tables(c):
- return {n:c.execute(sql.SQL('select count(*) from {}').format(sql.Identifier(n))).fetchone()[0] for n, in c.execute("select tablename from pg_tables where schemaname='public'")}
+orig=data_root()
+os.chdir(ANDROID)
+Path("build").mkdir(exist_ok=True)
+Path("release").mkdir(exist_ok=True)
 
 import io,zipfile,struct,re
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -26,7 +21,7 @@ j=lambda v:json.dumps(v,ensure_ascii=False,default=str,separators=(',',':'))
 prompts={}
 for f in (root/'app/apps/api/app/prompts').rglob('*.md'):
  prompts[f.stem]=re.sub(r'^---.*?---\s*','',f.read_text('utf-8-sig'),count=1,flags=re.S)
-with psycopg.connect('dbname=starplus user=starplus host=127.0.0.1 port=55436',options='-c default_transaction_read_only=on') as c:
+with connect_readonly(orig) as c:
  c.execute('set transaction isolation level repeatable read read only')
  buf=io.BytesIO()
  with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:

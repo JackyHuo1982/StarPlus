@@ -20,6 +20,6 @@ for(const f of fs.readdirSync(dir).filter(n=>n.endsWith('.md'))){
  }catch(e){console.error(f,content.slice(0,120));throw e}
  }}
 console.log('Rendered diagrams:',count)
-if(count!==16)throw Error('Expected 16 diagrams')
+if(!count || used.size!==count)throw Error('Missing or duplicate diagrams')
 for (const f of fs.readdirSync(out)) if(/^fig[a-f0-9]{12}\.svg$/.test(f)&&!used.has(f)) fs.unlinkSync(out+f)
 }finally{await browser.close()}

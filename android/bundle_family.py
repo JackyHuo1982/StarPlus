@@ -1,12 +1,12 @@
 """Bundle the family snapshot with a fresh transport key. This APK is private."""
-import os, hashlib, struct, zipfile
+import sys, os, hashlib, struct, zipfile
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-vault = Path(os.environ['LOCALAPPDATA'])/'StarPlusAndroidPrivate'
-with open('build/mobile112.spx','rb') as source, zipfile.ZipFile('build/base.apk','a') as apk:
+vault, snapshot, base = map(Path, sys.argv[1:])
+with open(snapshot,'rb') as source, zipfile.ZipFile(base,'a') as apk:
     hdr = source.read(24)
-    if hdr[:4] != b'SPX2':
+    if len(hdr)!=24 or hdr[:4] != b'SPX2' or not 100 <= int.from_bytes(hdr[20:],'big') <= 200000000:
         raise ValueError("Invalid snapshot")
     old = AESGCM(hashlib.pbkdf2_hmac('sha256',(vault/'家庭导入密码.txt').read_bytes(),hdr[4:20],210000,32))
     key = os.urandom(32)

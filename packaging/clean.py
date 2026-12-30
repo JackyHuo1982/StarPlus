@@ -1,0 +1,57 @@
+"""Stage only tracked app files and a pinned, separately supplied Windows runtime."""
+import argparse
+import hashlib
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[1]
+lock = Path(__file__).with_name("runtime.sha256")
+
+
+def fingerprint(tree):
+    digest = hashlib.sha256()
+    for f in sorted(tree.rglob("*"), key=lambda p: p.as_posix()):
+        if f.is_symlink() or getattr(f, "is_junction", lambda: False)():
+            raise ValueError("Linked runtime path")
+        if f.is_dir():
+            continue
+        name = f.relative_to(tree)
+        if name.parts[0] not in ("pgsql", "python") or f.name in (".env","admin_code.local.txt","family.bin") or f.suffix in (".dump",".spx",".key"):
+            raise ValueError(f"Unexpected runtime input {name}")
+        digest.update(name.as_posix().encode() + b"\0")
+        with f.open("rb") as fh:
+            digest.update(hashlib.file_digest(fh, "sha256").digest())
+    return digest.hexdigest()
+
+
+def stage(runtime, target):
+    if target.is_relative_to(root) or target.is_relative_to(runtime):
+        raise ValueError("Use a new directory outside the repository and runtime")
+    target.mkdir()
+    bundle = target / "bundle"
+    files = subprocess.check_output(["git","ls-files","-z","windows/bundle"], cwd=root)
+    for name in files.decode().strip("\0").split("\0"):
+        rel = Path(name).relative_to("windows/bundle")
+        if rel.parts[0] not in ("app","assets","launcher","VERSION","install_prefs.json","README_INSTALL.txt"):
+            raise ValueError(name)
+        dest = bundle / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes((root / name).read_bytes())
+    (bundle/"install_prefs.json").write_bytes(b'{"allow_lan":false}\n')
+    (bundle/"README_INSTALL.txt").write_bytes("全新空库安装。管理码位于 %LOCALAPPDATA%\\StarPlus\\admin_code.local.txt。请由家长在后台配置服务。\n".encode())
+    shutil.copytree(runtime, bundle/"runtime", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    if fingerprint(bundle/"runtime") != lock.read_text().strip():
+        raise ValueError("Runtime fingerprint differs from reviewed version")
+    subprocess.run([sys.executable,"-B",root/"windows/prepare.py","--bundle",bundle],check=True)
+    shutil.copyfile(root/"packaging/clean.iss",target/"clean.iss")
+    print("PASS staged clean Windows bundle")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("runtime",type=Path)
+    parser.add_argument("target",type=Path)
+    args = parser.parse_args()
+    stage(args.runtime.resolve(),args.target.resolve())

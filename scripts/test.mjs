@@ -35,7 +35,9 @@ for(const f of files){
 }
 for(const u of links)if(!(await fetch(u)).ok)errors.push('link '+u)
 console.log({pages:files.length,links:links.size,figures:figs.size,errors:[...new Set(errors)].slice(0,12)})
-assert.equal(figs.size,16)
+const expected=new Set(fs.readdirSync('site/public/figures').filter(x=>/^fig[a-f0-9]{12}\.svg$/.test(x)))
+assert(expected.size>0)
+assert.deepEqual(new Set([...figs].map(u=>u.split('/').pop())),expected)
 assert(!figs.has('broken'))
 await page.goto(base)
 await page.getByRole('button',{name:'上传与框选'}).click()

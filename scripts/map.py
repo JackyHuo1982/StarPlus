@@ -26,7 +26,7 @@ for f in sorted(root.rglob('*.py')):
                     tables[d.name]=key
                     node(key,key,f,a.lineno,'数据表')
         if isinstance(d,(ast.FunctionDef,ast.AsyncFunctionDef)):
-            k=f'{f.stem}:{d.lineno}'
+            k=f'{f.as_posix()}:{d.lineno}'
             names[d.name].append(k)
             node(k,d.name,f,d.lineno,'函数')
             for dec in d.decorator_list:
@@ -36,11 +36,21 @@ for f in sorted(root.rglob('*.py')):
                         label=dec.func.attr.upper()+' '+path
                         node(label,label,f,dec.lineno,'接口')
                         edge(label,k,'路由注册')
+sql_tables=set(re.findall(r'^\| \x60(\w+)\x60 \|',Path('site/development/database.md').read_text('utf8').split('## DDL')[1].split('\n## ')[0],re.M))
+sql_re=re.compile(r'\b(?:FROM|JOIN|UPDATE|INTO|TABLE(?: IF NOT EXISTS)?)\s+('+'|'.join(sorted(sql_tables))+r')\b',re.I)
+for f,t in trees.items():
+    for x in ast.walk(t):
+        if isinstance(x,ast.Constant) and isinstance(x.value,str):
+            for match in sql_re.finditer(x.value):
+                key=match[1].lower()
+                if key not in nodes or 'table' in match[0].lower():
+                    node(key,key,f,x.lineno+x.value.count('\n',0,match.start()),'数据表')
+assert not sql_tables-nodes.keys(),sql_tables-nodes.keys()
 class Visitor(ast.NodeVisitor):
     current=None
     def visit_FunctionDef(self,x):
         old=self.current
-        self.current=f'{f.stem}:{x.lineno}'
+        self.current=f'{f.as_posix()}:{x.lineno}'
         for b in x.body:self.visit(b)
         self.current=old
     visit_AsyncFunctionDef=visit_FunctionDef
@@ -50,23 +60,29 @@ class Visitor(ast.NodeVisitor):
         if self.current and len(names[n])==1:
             edge(self.current,names[n][0],'方法名匹配' if isinstance(fn,ast.Attribute) else '调用名匹配')
         self.generic_visit(x)
+    def visit_Constant(self,x):
+        if self.current and isinstance(x.value,str):
+            for m in sql_re.finditer(x.value):edge(self.current,m[1].lower(),'SQL 引用')
     def visit_Name(self,x):
         if self.current and x.id in tables:edge(self.current,tables[x.id],'ORM 引用')
 for f,t in trees.items():Visitor().visit(t)
 for f in sorted(web.glob('*.js')):
     if f.name in ('qrcode.js','exam_qr.js'):continue
     src=f.read_text(encoding='utf-8-sig')
-    for k,(label,_,_,kind) in list(nodes.items()):
-        if kind!='接口':continue
-        path=label.split(' ')[1]
-        if path=='/':continue
-        reg=re.escape(path.split('{')[0])
-        if '{' not in path:reg+=r"(?=[?'"+'"'+r"\x60])"
-        m=re.search(r"['"+'"'+r"\x60]"+reg,src)
-        if m:
+    for m in re.finditer(r"""\b(fetch|consumeSolveStream)\s*\(\s*(['"\x60])(/[^'"\x60]+)\2\s*([,)])""",src):
+        path=re.sub(r'\$\{[^}]+\}','{}',m[3]).split('?')[0]
+        method='POST' if m[1]=='consumeSolveStream' else 'GET'
+        if m[1]=='fetch' and m[4]==',':
+            opt=re.match(r'\s*\{([^{}]*)',src[m.end():])
+            if not opt or '...' in opt[1]:continue
+            verb=re.search(r"""method\s*:\s*['"]([a-zA-Z]+)['"]""",opt[1])
+            if verb:method=verb[1].upper()
+            elif 'method' in opt[1] or src[m.end()+opt.end():][:1]!='}':continue
+        matches=[k for k in nodes if k.startswith(method+' ') and re.sub(r'\{[^}]+\}','{}',k)==method+' '+path]
+        if len(matches)==1:
             key=f.name+':'+str(m.start())
             node(key,f.name,f,src.count('\n',0,m.start())+1,'前端')
-            edge(key,k,'路径候选' if '{' in path else '路径匹配')
+            edge(key,matches[0],'方法与路径模板')
 trace=[
 ('上传原图',web/'student.js',"fetch('/api/v2/assets'"),('接收资源',root/'api/v2_assets.py','async def upload_asset('),
 ('启动解题',web/'student.js',"consumeSolveStream('/api/v2/solve/stream'"),

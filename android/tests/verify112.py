@@ -1,20 +1,22 @@
 import io,os,zipfile,hashlib,struct,json
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from build_paths import ANDROID, connect_readonly
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 def readzip(n):
- src=io.BytesIO(Path('build/mobile'+n+'.spx').read_bytes())
+ src=io.BytesIO((ANDROID/'build'/('mobile'+n+'.spx')).read_bytes())
  h=src.read(24);sz=int.from_bytes(h[-4:],'big')
  box=AESGCM(hashlib.pbkdf2_hmac('sha256',(Path(os.environ['LOCALAPPDATA'])/'StarPlusAndroidPrivate/家庭导入密码.txt').read_bytes(),h[4:20],210000,32))
  return zipfile.ZipFile(io.BytesIO(b''.join(box.decrypt(struct.pack('>QI',0,i),src.read(min(sz-i,262144)+16),h) for i in range(0,sz,262144))))
 old=readzip('111')
-import psycopg
-c=psycopg.connect('dbname=starplus user=starplus host=127.0.0.1 port=55436',options='-c default_transaction_read_only=on')
+c=connect_readonly()
 def q(s):return c.execute(s).fetchall()
 import math
-apk=zipfile.ZipFile('release/StarPlus-Family-1.1.2.apk')
+apk=zipfile.ZipFile(ANDROID/'release/StarPlus-Family-1.1.2.apk')
 assert not apk.testzip()
-assert Path('build/dex/classes.dex').read_bytes()==apk.read('classes.dex')
-assert all(Path('app',k).read_bytes()==apk.read(k) for k in apk.namelist() if k.startswith('assets/') and not k.endswith('/'))
+assert (ANDROID/'build/dex/classes.dex').read_bytes()==apk.read('classes.dex')
+assert all((ANDROID/'app'/k).read_bytes()==apk.read(k) for k in apk.namelist() if k.startswith('assets/') and not k.endswith('/'))
 with apk.open('family.bin') as stream:
  key=stream.read(32);h=stream.read(24);sz=int.from_bytes(h[-4:],'big')
  box=AESGCM(key)

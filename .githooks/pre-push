@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+while read -r local_ref src remote_ref dst
+do
+  dst=$(printf '%s' "$dst" | tr -d '\r')
+  case "$remote_ref" in
+    refs/heads/main)
+      case "$src" in *[!0]*) ;; *) echo "Blocked main deletion" >&2; exit 1;; esac
+      case "$dst" in *[!0]*) git merge-base --is-ancestor "$dst" "$src" || { echo "Blocked main rewrite" >&2; exit 1; };; esac
+      ;;
+    refs/tags/*)
+      case "$dst" in *[!0]*) echo "Blocked tag change" >&2; exit 1;; esac
+      ;;
+  esac
+done
+exit 0

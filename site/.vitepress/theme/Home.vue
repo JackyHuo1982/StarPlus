@@ -22,6 +22,6 @@ const cards=[['01','用户指南','从安装开始，学会拍题、追问和分
 <a :href="url('/public-demo.html')">播放框选演示 →</a></div>
 <a :href="url('/'+shots[slide][1]+'.png')" target="_blank" rel="noopener"><img :src="url('/'+shots[slide][1]+'.png')" :alt="shots[slide][0]"></a>
 </section>
-<footer>Windows 家庭版 v1.0.12　 ·　 Android v1.1.4　 ·　 私有评审版 <a :href="url('/release/')">查看发布条件 ↗</a></footer>
+<footer>Windows 家庭版 v1.1.0　 ·　 Android v1.1.0　 ·　 私有评审版 <a :href="url('/release/')">查看发布条件 ↗</a></footer>
 </div>
 </template>

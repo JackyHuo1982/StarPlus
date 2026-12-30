@@ -1,11 +1,17 @@
-﻿#define P GetEnv("SP_BUILD_PASSWORD")
+﻿#define VersionFile FileOpen("bundle\VERSION")
+#define ReleaseVersion FileRead(VersionFile)
+#expr FileClose(VersionFile)
+#define P GetEnv("SP_BUILD_PASSWORD")
 #if Len(P) < 24
 #error Missing installation password
+#endif
+#if !FileExists("bundle\seed\manifest.json") || !FileExists("bundle\seed\starplus_seed.dump") || !FileExists("profile13\.env") || !FileExists("profile13\admin_code.local.txt") || !FileExists("profile13\family-key-import.pending") || !FileExists("bundle\launcher\family_keys.py")
+#error Incomplete family package. Run windows/prepare.py before compiling.
 #endif
 [Setup]
 AppId=StarPlusFamily202612
 AppName=星奕辅导
-AppVersion=1.0.12
+AppVersion={#ReleaseVersion}
 AppPublisher=StarPlus
 DefaultDirName={localappdata}\Programs\StarPlus
 DisableDirPage=yes
@@ -15,7 +21,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
-OutputBaseFilename=StarPlus-Family-1.0.12-x64
+OutputBaseFilename=StarPlus-Family-{#ReleaseVersion}-x64
 SetupIconFile=bundle\assets\starplus.ico
 UninstallDisplayIcon={app}\assets\starplus.ico
 Compression=lzma2/fast
@@ -44,7 +50,7 @@ WizardFinished=安装完成
 FinishedHeadingLabel=星奕辅导已安装
 FinishedLabel=首次启动会恢复题库、模型配置及个人记录。请勿重复启动。
 [Files]
-Source: "bundle\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "bundle\*"; Excludes: "__pycache__,*.pyc,*.bak,*.log"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "profile13\*"; DestDir: "{localappdata}\StarPlus"; Flags: onlyifdoesntexist recursesubdirs createallsubdirs uninsneveruninstall
 [Icons]
 Name: "{userdesktop}\星奕辅导"; Filename: "{app}\runtime\python\pythonw.exe"; Parameters: """{app}\launcher\starplus_launcher.py"""; WorkingDir: "{app}"; IconFilename: "{app}\assets\starplus-grid-57ddc504.ico"
@@ -55,7 +61,8 @@ Filename: "{app}\runtime\python\pythonw.exe"; Parameters: """{app}\launcher\star
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   Result := '';
-  if DirExists(ExpandConstant('{localappdata}\StarPlus')) or DirExists(ExpandConstant('{app}')) or
+  if (CompareText(ExpandConstant('{app}'), ExpandConstant('{localappdata}\Programs\StarPlus'))<>0) or
+     DirExists(ExpandConstant('{localappdata}\StarPlus')) or DirExists(ExpandConstant('{app}')) or
      FileExists(ExpandConstant('{userdesktop}\星奕辅导.lnk')) or FileExists(ExpandConstant('{commondesktop}\星奕辅导.lnk')) then
     Result := '检测到已有星奕安装或数据。为避免覆盖，请在没有安装过星奕的 Windows 用户环境中使用本迁移包。';
 end;

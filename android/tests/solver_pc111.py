@@ -1,9 +1,10 @@
 """Read-only parity test. Runs using the installed desktop Python interpreter."""
 from pathlib import Path
-import subprocess, json, sys, shutil
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from build_paths import install_root
+import subprocess, json, shutil
 src=Path(__file__).resolve().parents[1]/"app/assets/verify.js"
-sys.path.insert(0,"C:/Program Files/StarPlus/app/apps/api")
-from app.haystack_pipes.sandbox_verify import verify_math_solution
 pairs=[
  ('math','计算：$3*(4+2)$','18','9'),
  ('math','解方程 $2*x+3=7$','x=2','x=1'),
@@ -55,7 +56,7 @@ guards=[
  ('math','解方程 x^2=2',r'x_{1}=\sqrt{2},x_{2}=-\sqrt{2}','passed'),
  ('math','解方程 x^2=2',r'x=\frac{\pm\sqrt{8}}{2}','passed'),
  ('math','计算：3＋4·2＝','11','passed'),
- ('math','计算：1000000000+1','1000000001.1','unsupported'),
+ ('math','计算：1000000000+1','1000000001.1','conflict'),
  ('physics','求距离',r'-\frac{1}{2}','conflict'),
  ('physics','求距离变化量','-3','unsupported'),
  ('chinese','求概率','-3','unsupported'),
@@ -94,6 +95,8 @@ print('Android scoped checks',len(guards),'passed')
 if '--android-only' in sys.argv:
     print('Android comparison results', json.dumps(mob))
     sys.exit(0)
+sys.path.insert(0,str(install_root()/'app/apps/api'))
+from app.haystack_pipes.sandbox_verify import verify_math_solution
 correct=0
 for (s,q,a),got in zip(cases,mob):
     answer=verify_math_solution(q,a,subject=s,timeout_sec=8)

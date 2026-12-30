@@ -12,7 +12,29 @@ node --check windows/bundle/app/apps/web/js/student.js
 python -B -X utf8 android/tests/verify114.py
 ```
 
-快照中的 `verify114.py` 输出 `Android deterministic assertions passed 370`。这些断言包括应通过、应冲突和不支持的表达式。它们不能证明真实试题正确率、完整证明可验算或与桌面 SymPy 能力相同。
+验算脚本输出实际断言数。这些断言包括应通过、应冲突和不支持的表达式。它们不能证明真实试题正确率、完整证明可验算或与桌面 SymPy 能力相同。
+
+## Windows 隔离回归
+
+在 Windows 上使用经过校验的运行时，执行以下命令。测试会在临时目录中初始化独立的 PostgreSQL 和 pgvector，使用模拟模型验证图片上传、流式求解、文本重解、删除、后台权限与重启。不会连接家庭数据库。
+
+~~~powershell
+python -B -m unittest discover -s tests -p windows_test.py
+python -B tests/windows_pg.py --runtime 'C:\Program Files\StarPlus\runtime'
+python -B -X utf8 android/tests/solver_pc111.py --android-only
+python -B -X utf8 android/tests/build_contract.py
+~~~
+
+### 家庭版安装与升级回归
+
+仅在无真实家庭资料的隔离工作目录执行。下列命令会编译加密测试包，并对重定向到临时路径的升级脚本进行静默测试。需具备完整的 Git 历史，供旧版文件指纹对照。
+
+~~~powershell
+python -B tests/windows_family.py --runtime 'C:\Program Files\StarPlus\runtime' --iscc 'D:\tools\ISCC.exe'
+python -B tests/windows_update.py --iscc 'D:\tools\ISCC.exe'
+~~~
+
+升级测试保留合成配置、管理码、媒体及运行时标志文件，检查导入中断时拒绝升级、历史 1.0.12 程序更新及重复安装拦截。
 
 ## 先了解依赖，再选择测试
 
