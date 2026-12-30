@@ -22,8 +22,8 @@
 
 | 对象 | 已核对内容 | 证据 |
 |---|---|---|
-| 本机 Windows 正式安装版 | 146 份文件作为运行基准，包含复用运行中 PostgreSQL 端口的启动器 | [Windows 核对记录](windows/README.md) |
-| Windows 家庭安装脚本 | 1.0.12，使用独立的家庭导入覆盖文件 | [mobile.iss](windows/mobile.iss) |
+| Windows 家庭版（本机安装） | 146 份文件作为运行基准，包含复用运行中 PostgreSQL 端口的启动器 | [Windows 核对记录](windows/README.md) |
+| Windows 家庭版安装脚本 | 1.0.12，使用独立的家庭数据导入模块 | [mobile.iss](windows/mobile.iss) |
 | Android 家庭应用 | 1.1.4，versionCode 7。62 份静态资源和 DEX 与当时安装包一致 | [安卓核对记录](android/README.md) |
 | 历史开发目录 | 旧版 MVP 单独归档 | [旧工程说明](legacy-mvp/README.md) |
 

@@ -60,7 +60,7 @@ flowchart LR
 
 ```text
 windows/
-  bundle/launcher/         正式版启动器与托盘
+  bundle/launcher/         Windows 家庭版启动器与托盘
   bundle/app/apps/api/     FastAPI、模型服务、检索和迁移
   bundle/app/apps/web/     学生端、家长端与手机传图
   family-overlay/          家庭版专用的导入模块

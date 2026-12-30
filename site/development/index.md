@@ -10,11 +10,11 @@
 
 |位置|职责|阅读建议|
 |---|---|---|
-|`windows/bundle/`|Windows 本机正式版源码和静态资源|从 `launcher/starplus_launcher.py` 开始|
-|`windows/family-overlay/`|家庭包特有的启动和导入逻辑、安装偏好差异|与正式版对照，只在独立构建目录叠加|
+|`windows/bundle/`|Windows 家庭版源码和静态资源|从 `launcher/starplus_launcher.py` 开始|
+|`windows/family-overlay/`|Windows 家庭版数据导入模块|仅在构建家庭数据迁移包时合入独立构建目录|
 |`windows/mobile.iss`、`windows/update13.iss`|家庭完整包与特定旧版本升级脚本|先核对适用版本与私有输入|
 |`android/`|独立 APK 代码、资源、测试和家庭打包脚本|先读 `app/Main.java`、`app/assets/app.js`|
-|`legacy-mvp/`|旧版扁平后端、前端、实验和测试|仅历史参考，测试结果不能代表正式版|
+|`legacy-mvp/`|旧版扁平后端、前端、实验和测试|仅历史参考，测试结果不能代表 Windows 家庭版|
 |`site/`|当前用户与开发文档|文档生成物与私有恢复材料分开保存|
 
 ## 跟踪 Windows 拍照辅导

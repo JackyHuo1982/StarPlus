@@ -10,8 +10,8 @@
 |---|---|---|
 |阅读代码、检查 Python 与 JavaScript 语法|可以|本机 Python、Node.js|
 |Android 局部验算回归|可以|Python 3.10 或更高版本、Node.js|
-|运行本机正式版完整服务|不能直接运行|匹配的 Python、PostgreSQL 16、pgvector、独立用户数据目录及初始化材料|
-|复建 Windows 家庭安装包|不能直接生成|Inno Setup、运行时、种子、家庭配置和安装密码|
+|运行 Windows 家庭版完整服务|不能直接运行|匹配的 Python、PostgreSQL 16、pgvector、独立用户数据目录及初始化材料|
+|复建 Windows 家庭版安装包|不能直接生成|Inno Setup、运行时、种子、家庭配置和安装密码|
 |复建 Android 家庭 APK|不能直接生成|JDK、Android 工具链、内置 Python、家庭快照与签名材料|
 
 **不要把家庭构建当成公开发行流程。** 这套源码没有提供可公开派发的家庭数据、模型密钥或预先签名的通用安装包。空库构建路径见下文。对外分发仍需另行审核。
@@ -28,9 +28,9 @@ Get-Content windows/runtime-inventory.txt
 Get-Content android/app/AndroidManifest.xml
 ```
 
-`windows/runtime-inventory.txt` 是安装环境的依赖清单，包含 FastAPI、Alembic、Haystack、pgvector、SymPy 等。它不包含 Python 解释器、PostgreSQL 二进制、数据库扩展文件或各平台系统依赖。`legacy-mvp` 的依赖、迁移和启动脚本不能代替正式版。
+`windows/runtime-inventory.txt` 是安装环境的依赖清单，包含 FastAPI、Alembic、Haystack、pgvector、SymPy 等。它不包含 Python 解释器、PostgreSQL 二进制、数据库扩展文件或各平台系统依赖。`legacy-mvp` 的依赖、迁移和启动脚本不能代替 Windows 家庭版。
 
-## Windows 正式版运行路径
+## Windows 家庭版运行路径
 
 1. 在独立 Windows 测试账户或虚拟机准备 `windows/bundle` 副本。不要直接在已有正式账户启动第二份启动器，系统托盘单实例、默认数据目录和端口会互相影响。
 2. 配齐 `runtime/python/python.exe`、`runtime/pgsql/bin/pg_ctl.exe`、pgvector 及配套初始化材料。启动器在 `seed/starplus_seed.dump` 存在时恢复种子，并处理 `seed/media`。无种子不能假定题库及两个向量表齐全。
@@ -38,12 +38,12 @@ Get-Content android/app/AndroidManifest.xml
 4. 入口 `launcher/starplus_launcher.py` 启动或复用 PostgreSQL，组装数据库连接，在 `app/apps/api` 内运行 Alembic 迁移检查，然后启动 `uvicorn app.main:app`。应用生命周期还会初始化学习、组卷和时限表，不能以迁移文件数量判断全库结构。
 5. 查看运行时状态文件的实际端口。在本地访问 `/healthz`，确认 `db_ok` 和 `pgvector_enabled`，对照预期题库行数。使用内存回退时整体状态可能显示 `degraded`，要分项判断。最后检查学生端 `/` 和家长入口 `/admin`。
 
-正式版默认 API 端口 18765，数据库端口 55436。启动器可重新选择可用端口，已运行的本应用数据库按其实际端口复用。若迁移日志有警告，应进一步核对实际表结构。
+Windows 家庭版默认 API 端口 18765，数据库端口 55436。启动器可重新选择可用端口，已运行的本应用数据库按其实际端口复用。若迁移日志有警告，应进一步核对实际表结构。
 
 ## Windows 家庭版构建边界
 
 - `mobile.iss` 指定 Windows 10 起、x64 兼容环境。用独立私有副本准备 `bundle`，按 `windows/README.md` 叠加 `family-overlay`，配齐 `bundle/runtime`、`bundle/seed` 和同级 `profile13`。
-- 编译完整包前通过受控构建环境提供 `SP_BUILD_PASSWORD`，脚本要求至少 24 个字符。这是安装包密码，与模型密钥分开。用 Inno Setup 编译 `mobile.iss`，安装时检查目标账户路径。该脚本默认位置是 `%LOCALAPPDATA%\Programs\StarPlus`，与本机正式版的 Program Files 路径有别。
+- 编译完整包前通过受控构建环境提供 `SP_BUILD_PASSWORD`，脚本要求至少 24 个字符。这是安装包密码，与模型密钥分开。用 Inno Setup 编译 `mobile.iss`，安装时检查目标账户路径。该脚本默认位置是 `%LOCALAPPDATA%\Programs\StarPlus`，与本机 Windows 家庭版的 `C:\Program Files\StarPlus` 安装路径不同。
 - 家庭完整包需要使用 windows/prepare.py 核对种子和媒体。update13.iss 适用家庭版 1.0.10、1.0.11 和 1.0.12，仅更新明确列出的程序文件。不要用于新装。
 
 ## 空库构建与隔离测试

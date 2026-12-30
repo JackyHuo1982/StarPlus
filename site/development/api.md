@@ -14,7 +14,7 @@
 {"request_id":"demo-text-001","stem_md":"求 12 和 18 的最大公因数。","action":"text_re_solve"}
 ```
 
-学生、管理和配对通道分开核验。先读 `api/pair.py` 的 `DesktopBoundary`，再看 `core/security.py` 的 `get_current_user`、`require_admin` 及各路由依赖。开发环境允许的行为不能直接套用到正式版。不要将令牌、管理码、原题或真实请求日志贴到问题单。管理、备份恢复、删除、模型试调端点可能改写数据或产生费用，勿在正式库探测。
+学生、管理和配对通道分开核验。先读 `api/pair.py` 的 `DesktopBoundary`，再看 `core/security.py` 的 `get_current_user`、`require_admin` 及各路由依赖。开发环境允许的行为不能直接套用到 Windows 家庭版。不要将令牌、管理码、原题或真实请求日志贴到问题单。管理、备份恢复、删除、模型试调端点可能改写数据或产生费用，勿在正式库探测。
 
 ## 启动与页面
 

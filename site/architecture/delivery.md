@@ -35,7 +35,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  Repo["核对源码版本"] --> Win["windows/bundle 正式版基线"]
+  Repo["核对源码版本"] --> Win["Windows 家庭版基线 · windows/bundle"]
   Win --> Family["独立构建目录合入 family-overlay"]
   Family --> Runtime["匹配运行时、种子与私有材料"]
   Runtime --> Full["mobile.iss 家庭完整包"]

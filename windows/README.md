@@ -1,6 +1,6 @@
-# StarPlus-Installer Windows 1.1.0
+# StarPlus-Installer Windows 家庭版 1.1.0
 
-本目录保存 Windows 正式版和家庭版共用源码。历史基线为正式安装目录和家庭版 1.0.12 构建归档。当前源码已修改，不能再按旧版 146 文件的校验值判断发布是否成功。业务配置、密钥、管理员口令、学习记录、原图、种子、运行时均不得提交到本仓库。正式数据的加密备份见 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data)。
+本目录保存 Windows 家庭版源码。历史基线来自本机安装目录和 1.0.12 构建归档。当前源码已修改，不能再按旧版 146 文件的校验值判断发布是否成功。业务配置、密钥、管理员口令、学习记录、原图、种子、运行时均不得提交到本仓库。正式数据的加密备份见 [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data)。
 
 ## 运行时与版本
 
@@ -32,4 +32,4 @@ python -B windows\prepare.py --bundle D:\stage\bundle --profile D:\stage\profile
 
 ## 保留数据的家庭增量升级
 
-使用 Inno Setup 6 编译 windows\update13.iss。该脚本只写程序文件，保留既有用户目录、runtime、seed 与家庭导入组件。请提前备份并完整退出托盘。只有默认当前用户安装目录、已经完成首次启动且通过旧版文件指纹检查的 1.0.10、1.0.11、1.0.12 家庭版可升级。此脚本不适用于 Program Files 正式版。验证时请使用隔离 Windows 账户，检查旧配置、语音、四个模型、题库和媒体在升级前后保持一致。编译通过不等同于对真实家庭数据完成升级验收。
+使用 Inno Setup 6 编译 windows\update13.iss。该脚本只写程序文件，保留既有用户目录、runtime、seed 与家庭导入组件。请提前备份并完整退出托盘。只有默认当前用户安装目录、已经完成首次启动且通过旧版文件指纹检查的 1.0.10、1.0.11、1.0.12 家庭版可升级。此脚本不适用于安装在 `C:\Program Files\StarPlus` 的 Windows 家庭版。验证时请使用隔离 Windows 账户，检查旧配置、语音、四个模型、题库和媒体在升级前后保持一致。编译通过不等同于对真实家庭数据完成升级验收。

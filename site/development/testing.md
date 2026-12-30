@@ -4,7 +4,7 @@
 
 ## 不启动应用的自检
 
-从仓库根目录执行。第一个命令检查正式版 Python 源码语法，第二个检查学生脚本语法，第三个将合成样例输入 Android 的本地验算函数。
+从仓库根目录执行。第一个命令检查 Windows 家庭版 Python 源码语法，第二个检查学生脚本语法，第三个将合成样例输入 Android 的本地验算函数。
 
 ```powershell
 python -B -X utf8 -c "import ast,pathlib; files=list(pathlib.Path('windows/bundle').rglob('*.py')); assert files; [ast.parse(p.read_text(encoding='utf-8-sig'),str(p)) for p in files]; print(len(files))"
@@ -43,7 +43,7 @@ python -B tests/windows_update.py --iscc 'D:\tools\ISCC.exe'
 |`android/tests/admin114.py`|抽取 Java 管理逻辑进行本地断言|依赖 `android/tools/jdk-17*/bin`，使用临时目录|
 |`android/tests/flows114.py`|移动端模拟视口与交互流程|Python Playwright 和 Edge，替换原生桥接、音频，无法验证真实录放效果|
 |`android/tests/package114.py`|快照向量、配置、APK 资源和 DEX 校对|读取家庭私有材料、构建产物和本机数据库，不适用于通用 CI|
-|`legacy-mvp/test_*.py`|旧工程回归|逐个检查测试是否依赖模型、图片或数据库，不能代替正式版回归|
+|`legacy-mvp/test_*.py`|旧工程回归|逐个检查测试是否依赖模型、图片或数据库，不能代替 Windows 家庭版回归|
 
 不要在正式账户批量运行所有测试。涉及模型、语音、数据库写入或恢复的场景只在隔离环境执行，先明确测试范围与费用。
 

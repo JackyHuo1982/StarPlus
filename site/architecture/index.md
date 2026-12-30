@@ -21,7 +21,7 @@
 | Launcher | `windows/bundle/launcher/starplus_launcher.py` |
 | Android | `android/app/` |
 
-正式版的求解过程看 `API/api/v2_solve.py`。不要用 `legacy-mvp` 的扁平入口来解释当前安装版，也不要把家庭包的 `windows/family-overlay` 当成正式安装程序已经加载的代码。
+Windows 家庭版的求解过程见 `API/api/v2_solve.py`。不要用 `legacy-mvp` 的扁平入口来解释当前安装版，`windows/family-overlay` 仅提供家庭数据导入模块，实际加载情况取决于安装包内容。
 
 ## 最短阅读路线
 
