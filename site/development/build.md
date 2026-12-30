@@ -66,3 +66,16 @@ pwsh -File android/build.ps1 -Mode Clean -ToolsRoot '..\tools' -Vault '..\test-s
 ~~~
 
 仅首次创建独立测试签名时使用初始化开关。后续复用相同的签名目录。家庭版选择 Family，提供原始私有快照、原签名材料和受信任的证书 SHA-256。禁止用测试证书覆盖家庭应用。Android 1.1.0 的内部版本码为 8。
+
+## HomeEdition 公开示例构建
+
+HomeEdition 使用独立试用签名，随包提供 18 道原创例题、18 个考点、18 个知识节点和 9 条关系。示例取自源码 packaging/examples.txt，不读取家庭备份或正式库。原始内容、标识生成与字段映射见 packaging/examples.py。只在新建用户资料时初始化，已有用户的题库不被覆盖。离线可浏览，在线模型需自行配置。没有随包分发模型向量。
+
+~~~powershell
+python -B packaging/clean.py 'C:\Program Files\StarPlus\runtime' '..\home-stage' --home
+ISCC.exe '..\home-stage\clean.iss'
+pwsh -File android/build.ps1 -Mode Clean -HomeEdition -ToolsRoot '..\tools' -Vault '..\test-signing'
+python -B tests/public_examples.py android/release/StarPlus-V1.1-HomeEdition-Android.apk ../home-stage/bundle/launcher/examples.json
+~~~
+
+Windows 安装程序以 HomeEdition 命名，家庭数据迁移包仍通过 mobile.iss 单独构建。Windows 首次迁移完成后用单个事务写入示例和索引任务。Android 示例版内部版本码为 9，家庭版与普通空库版仍为 8。Android 示例版和普通空库版使用同一试用签名，历史家庭签名与试用签名不同。请勿卸载已有家庭版来试用。

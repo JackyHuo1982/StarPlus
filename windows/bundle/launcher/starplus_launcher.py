@@ -641,6 +641,12 @@ class StarPlusService:
 
         api_env = self._build_api_env(cfg)
         self._run_migrations(api_env)
+        samples = INSTALL_ROOT / "launcher" / "import_examples.py"
+        if samples.is_file() and (DATA_ROOT / "pg-bootstrap.pending").exists():
+            result = run_hidden([str(PY_EXE), "-B", str(samples)], cwd=APP_API_DIR,
+                                env=api_env, timeout=120)
+            if result.returncode:
+                raise RuntimeError("示例库初始化失败，保留进度以便重试。")
         (DATA_ROOT / "pg-bootstrap.pending").unlink(missing_ok=True)
         marker = DATA_ROOT / "family-key-import.pending"
         if marker.is_file():

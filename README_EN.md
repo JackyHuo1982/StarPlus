@@ -8,7 +8,7 @@
 
 **Private review.** This source snapshot covers the Windows desktop app, the browser client and the independent Android app. Original project code is licensed under [AGPL-3.0-only](LICENSE). See the [scope and notices](LICENSING.md). Family installers, personal records and production credentials are backed up separately in the encrypted private repository [StarPlus-Installer-Data](https://github.com/JackyHuo1982/StarPlus-Installer-Data).
 
-**[Download the Windows and Android trial installers](https://github.com/JackyHuo1982/StarPlus-Installer/releases/tag/v1.1.0)** with an authorized GitHub account. Both start with an empty library and require your own model credentials for online tutoring. Do not use them to upgrade a family installation.
+**[Download the Windows and Android trial installers](https://github.com/JackyHuo1982/StarPlus-Installer/releases/tag/v1.1.0)** with an authorized GitHub account. HomeEdition includes 18 original examples across nine subjects on first installation. Clean starts empty. Online tutoring requires your own model credentials. Do not use them to upgrade a family installation.
 
 ## What students can do
 

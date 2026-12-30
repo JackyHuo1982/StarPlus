@@ -212,8 +212,15 @@ public class Main extends Activity {
   for(String name:new String[]{"bank","points","history","nodes","edges","links","mistakes","map"})
    write(new File(tmp,name),"[]".getBytes(UTF_8));
   write(new File(tmp,"extra"),"{\"nodes\":{},\"points\":{},\"difficulty\":{},\"mistakes\":{},\"papers\":[],\"indexes\":[]}".getBytes(UTF_8));
+  boolean samples=Arrays.asList(getAssets().list("")).contains("examples.json");
+  if(samples){
+   JSONObject examples=new JSONObject(new String(read(getAssets().open("examples.json"),1024*1024),UTF_8));
+   for(String name:new String[]{"bank","points","nodes","edges","links","map"})
+    write(new File(tmp,name),examples.getJSONArray(name).toString().getBytes(UTF_8));
+   write(new File(tmp,"extra"),examples.getJSONObject("extra").toString().getBytes(UTF_8));
+  }
   for(String name:new String[]{"pv","qv"})write(new File(tmp,name),new byte[0]);
-  JSONObject initial=new JSONObject().put("limits",new JSONArray("[180,180,60]")).put("emptyProfile",true);
+  JSONObject initial=new JSONObject().put("limits",new JSONArray("[180,180,60]")).put("emptyProfile",true).put("samples",samples);
   for(String name:new String[]{"vision","coach","diagram","embedding"})
    initial.put(name,new JSONObject().put("model","").put("key","").put("temperature",name.equals("vision")?0:0.1));
   initial.put("speech",new JSONObject().put("voice","").put("key","").put("enabled",false).put("rate",1));
@@ -318,7 +325,7 @@ public class Main extends Activity {
  @JavascriptInterface public String info(){JSONObject config=cfg;if(config==null||upgrading)return "{}";
  try{JSONObject o=new JSONObject();for(String role:new String[]{"vision","diagram","coach","embedding"})o.put(role,config.getJSONObject(role).getString("model"));
  JSONObject sp=config.getJSONObject("speech");
- o.put("initialized",true).put("emptyProfile",config.optBoolean("emptyProfile"));
+ o.put("initialized",true).put("samples",config.optBoolean("samples")).put("emptyProfile",config.optBoolean("emptyProfile"));
  if(config.optBoolean("emptyProfile"))for(String role:new String[]{"vision","coach","diagram"}){
   JSONObject model=config.getJSONObject(role);
   if(!model.optBoolean("mock")&&(model.optString("key").isEmpty()||model.optString("model").isEmpty()))o.put("vision","");

@@ -4,12 +4,14 @@ param(
  [string]$ToolsRoot="$PSScriptRoot/tools",
  [string]$Vault,
  [switch]$InitializeSigning,
+ [switch]$HomeEdition,
  [string]$Python='python',
  [string]$Snapshot="$PSScriptRoot/build/mobile112.spx",
  [string]$ExpectedCertSHA256
 )
 $ErrorActionPreference='Stop'
 function Check-ExitCode {if($LASTEXITCODE -ne 0){throw "Build failed ($LASTEXITCODE)"}}
+if($HomeEdition -and $Mode -ne 'Clean'){throw 'Home Edition requires clean mode'}
 if(!$Vault){$Vault=Join-Path $env:LOCALAPPDATA $(if($Mode -eq 'Clean'){'StarPlusAndroidCleanPrivate'}else{'StarPlusAndroidPrivate'})}
 $Vault=[IO.Path]::GetFullPath($Vault,$pwd.Path)
 $key="$Vault/sign.p12"
@@ -57,6 +59,18 @@ try {
   $dest="$work/assets/$name"
   New-Item -ItemType Directory -Force (Split-Path -Parent $dest)|Out-Null
   Copy-Item -LiteralPath "$PSScriptRoot/app/assets/$name" -Destination $dest
+ }
+ if($HomeEdition){
+  & $Python -B "$PSScriptRoot/../packaging/examples.py" "$work/assets/examples.json"
+  Check-ExitCode
+  $apk="$PSScriptRoot/release/StarPlus-V1.1-HomeEdition-Android.apk"
+  $manifest="$work/AndroidManifest.xml"
+  [void]$meta.SetAttribute('versionCode','http://schemas.android.com/apk/res/android','9')
+  [IO.File]::WriteAllText("$work/assets/legacy-points.json",'{}')
+  $meta.OwnerDocument.Save($manifest)
+  $js="$work/assets/app.js"
+  $content=[IO.File]::ReadAllText($js).Replace('1.1.0（8）','1.1.0（9）')
+  [IO.File]::WriteAllText($js,$content)
  }
  javac -sourcepath "$work/classes" -encoding UTF-8 -source 8 -target 8 -bootclasspath "$sdk/core-lambda-stubs.jar;$android" -d "$work/classes" @(Get-ChildItem "$PSScriptRoot/app/*.java" | ForEach-Object {$_.FullName})
  Check-ExitCode
