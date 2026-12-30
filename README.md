@@ -32,8 +32,6 @@
 | **[安全政策 (SECURITY.md)](SECURITY.md)** | 所有用户 | 密钥加密保护机制、漏洞私下报告流程与 Issue 脱敏规范 |
 | **[更新日志 (CHANGELOG.md)](CHANGELOG.md)** | 所有用户 | `v1.0.0` 完整功能与安全加固里程碑 |
 
-> 注：仓库内 `Documents/` 目录保留了项目早期立项与架构演进的历史草稿，最新代码实现请以 **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** 为准。
-
 ---
 
 ## 界面预览
