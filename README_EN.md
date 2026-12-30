@@ -6,7 +6,7 @@
 
 [中文首页](README.md) · [User guide](site/guide/index.md) · [Architecture](site/architecture/index.md) · [Development](site/development/index.md) · [Release checklist](site/release/index.md)
 
-**Private review.** This source snapshot covers the Windows desktop app, the browser client and the independent Android app. Original project code is licensed under [AGPL-3.0-only](LICENSE). See the [scope and notices](LICENSING.md). The repository does not include family installers, personal records or production credentials.
+**Private review.** This source snapshot covers the Windows desktop app, the browser client and the independent Android app. Original project code is licensed under [AGPL-3.0-only](LICENSE). See the [scope and notices](LICENSING.md). Family installers, personal records and production credentials are backed up separately in the encrypted private repository [StarPlus 独立安装版Data](https://github.com/JackyHuo1982/StarPlus-Data).
 
 ## What students can do
 

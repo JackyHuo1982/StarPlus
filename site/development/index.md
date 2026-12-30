@@ -6,6 +6,8 @@
 
 ## 先看顶层
 
+配套的加密备份保存在独立私有仓库 [StarPlus 独立安装版Data](https://github.com/JackyHuo1982/StarPlus-Data)。仅浏览文档或源码无需访问该仓库。
+
 |位置|职责|阅读建议|
 |---|---|---|
 |`windows/bundle/`|Windows 本机正式版源码和静态资源|从 `launcher/starplus_launcher.py` 开始|

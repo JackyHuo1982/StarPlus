@@ -8,6 +8,8 @@
 
 ## 恢复与构建边界
 
+正式版的加密备份和恢复说明见 [StarPlus 独立安装版Data](https://github.com/JackyHuo1982/StarPlus-Data)。
+
 - 恢复本机正式版时使用 bundle 与匹配的正式版 runtime、seed、用户数据和配置。保持用户数据目录独立，禁止向现有数据目录直接覆盖数据库。Windows DPAPI 绑定的凭据跨账户时需要另外迁移。
 - 如需重建家庭版，请在独立、未纳入版本控制的临时目录中复制 bundle、mobile.iss、update13.iss。将 family-overlay 结构合并入该副本的 bundle，保留 launcher 下的两个家庭版脚本。不要直接用正式启动器替换家庭版启动器。
 - 恢复匹配的家庭版 bundle/runtime、bundle/seed 以及与 bundle 同级的 profile13。家庭版种子和凭据导入标记必须配套。完整构建用 Inno Setup 编译 mobile.iss，构建密码通过临时环境变量 SP_BUILD_PASSWORD 提供，至少 24 个字符。旧家庭版增量构建使用 update13.iss，仅适用于脚本校验通过的 1.0.10 或 1.0.11。

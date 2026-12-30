@@ -4,6 +4,8 @@
 
 ## 选择可执行的目标
 
+需要恢复家庭构建材料时，按 [StarPlus 独立安装版Data](https://github.com/JackyHuo1982/StarPlus-Data) 的说明操作。解密目录必须与源码工作区分开。
+
 |目标|只用源代码能完成吗|还需准备|
 |---|---|---|
 |阅读代码、检查 Python 与 JavaScript 语法|可以|本机 Python、Node.js|

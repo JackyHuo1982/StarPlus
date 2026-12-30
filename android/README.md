@@ -10,5 +10,5 @@
 
 1. 仅恢复已有应用时，从私密备份还原上述原始 APK 并核对摘要。它内含家庭数据和访问凭据，须按敏感文件保管。手机安装后新增的学习记录须从该手机另行备份。
 2. 重新生成家庭 APK 时，先在可信 Windows 环境恢复 StarPlus 电脑版及其 Python 运行环境。按 build.ps1 准备 tools/jdk-17*、tools/android-15 构建工具及 tools/android-35/android.jar。工具二进制文件和模拟器不在源码中。
-3. 从加密备份取回 build/mobile112.spx 和原用户 LocalAppData 下的 StarPlusAndroidPrivate 目录（含 sign.p12、sign.password、家庭导入密码.txt）。务必在执行 build.ps1 前恢复原签名材料，缺失时脚本会生成新的签名，无法覆盖升级原签名安装的应用。原始 spx 快照对应当时的家庭包；需要刷新快照时再核对 snapshot.py 的本机路径和数据库连接。
+3. 从 [StarPlus 独立安装版Data](https://github.com/JackyHuo1982/StarPlus-Data) 的加密备份取回 build/mobile112.spx 和原用户 LocalAppData 下的 StarPlusAndroidPrivate 目录（含 sign.p12、sign.password、家庭导入密码.txt）。务必在执行 build.ps1 前恢复原签名材料，缺失时脚本会生成新的签名，无法覆盖升级原签名安装的应用。原始 spx 快照对应当时的家庭包；需要刷新快照时再核对 snapshot.py 的本机路径和数据库连接。
 4. 仅在私有构建目录运行 build.ps1。打包会生成随机加密材料，新 APK 不保证与留存 APK 逐字节相同。请确认包名、版本、签名和功能后再分发给家庭成员。

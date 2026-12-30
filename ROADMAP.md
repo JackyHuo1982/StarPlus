@@ -16,6 +16,6 @@
 - 是否向外发布，哪些品牌、题库及示例可单独使用。
 - 是否另建纯净发行工程，提供无家庭数据、无默认私人凭据的 Windows 和 Android 安装路径。
 - 何时在全新环境验证首次配置、匿名演示、安装升级、卸载及外部模型授权。
-- 是否启用对外站点、Release 和公开反馈渠道。数据仓不随源仓转为公开。
+- 是否启用对外站点、Release 和公开反馈渠道。即使源码仓库公开，[StarPlus 独立安装版Data](https://github.com/JackyHuo1982/StarPlus-Data) 仍保持私有。
 
 这些事项不设虚构发布日期。进展以 [核对历史](CHANGELOG.md) 和 [发布检查](site/release/index.md) 为准。

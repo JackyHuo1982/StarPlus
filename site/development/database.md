@@ -8,7 +8,7 @@
 
 - 题库围绕 `questions`、`question_versions`、`question_exam_points` 展开。考点经 `exam_point_knowledge_map` 关联知识节点，`knowledge_edges` 描述边。
 - 解题任务由 `solve_runs` 串起快照、模型调用与反馈。错题、笔记与练习结果按归属隔离。
-- 模型配置、语音配置和任务快照均属敏感数据。公开演示请使用合成内容。
+- 模型配置、语音配置和任务快照均属敏感数据。正式库备份由 [StarPlus 独立安装版Data](https://github.com/JackyHuo1982/StarPlus-Data) 单独保管。公开演示请使用合成内容。
 - 字段表使用 ORM 类型或推断类型，`JSONType` 在 PostgreSQL 下为 JSONB。“必填”指数据库非空，可由默认值提供。“—”表示此处未标注。复合约束、默认值、级联规则和索引以各类及迁移为准。
 
 ## DDL、向量与版本表
