@@ -5,6 +5,7 @@ import os
 import socket
 import sys
 import tempfile
+import subprocess
 from urllib.request import urlopen
 
 
@@ -18,6 +19,11 @@ bundle=Path(sys.executable).resolve().parents[2]
 if not (bundle/"launcher/catalog/NOTICE.txt").is_file():
     raise SystemExit("HomeEdition installer required")
 with tempfile.TemporaryDirectory(prefix="starplus-test-", dir=os.environ["LOCALAPPDATA"]) as folder:
+    # An elevated CI runner may own the temporary directory via Administrators.
+    # PostgreSQL drops the admin group. Grant only this test account access.
+    if os.environ.get("GITHUB_ACTIONS")=="true":
+        account=subprocess.check_output(["whoami"],text=True).strip()
+        subprocess.run(["icacls",folder,"/grant",account+":(OI)(CI)F"],check=True)
     profile=Path(folder)/"isolated"
     os.environ["STARPLUS_DATA_ROOT"]=str(profile)
     sys.path.insert(0,str(bundle/"launcher"))
