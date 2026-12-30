@@ -1,6 +1,6 @@
-![StarPlus](site/public/banner.svg)
+![StarPlus 独立安装版 · StarPlus Standalone Edition](site/public/banner.svg)
 
-# StarPlus · Guided learning from a photo
+# StarPlus Standalone Edition · StarPlus 独立安装版
 
 **[Windows Family v1.0.12 · Android v1.1.4](CHANGELOG.md)**
 

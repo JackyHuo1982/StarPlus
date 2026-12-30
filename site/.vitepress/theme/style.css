@@ -5,7 +5,8 @@
 .planet{min-height:475px;padding:18px 0 8px}
 .planet img{width:100%;max-height:415px}
 .eyebrow,.portals span{font:600 13px/1.6 'Segoe UI',sans-serif;letter-spacing:.16em;color:var(--vp-c-brand-1)}
-.planet h1{font-size:clamp(52px,5.2vw,82px);line-height:1.15;font-weight:750;margin:16px 0 20px;letter-spacing:.02em}
+.planet>div{container-type:inline-size}
+.planet h1{font-size:clamp(24px,9.4cqi,60px);line-height:1.15;font-weight:750;margin:16px 0 20px;letter-spacing:.02em}
 .planet h2,.tour h2{font-size:clamp(23px,2vw,31px);font-weight:620;line-height:1.5;margin-bottom:14px}
 .planet h2+p,.portals p,.tour small, .landing footer{color:var(--vp-c-text-2);line-height:1.85}
 .planet h2+p{max-width:465px;font-size:16px}
