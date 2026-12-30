@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -20,6 +21,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/release-audit.py --self-test && python scripts/release-audit.py
+      - name: Confirm the public release gate stays closed
+        shell: bash
+        run: |
+          result=0
+          python scripts/release-audit.py --public || result=$?
+          test "$result" = 2
       - run: node --check windows/bundle/app/apps/web/js/student.js
       - run: python -X utf8 android/tests/verify114.py
       - run: npm ci --ignore-scripts

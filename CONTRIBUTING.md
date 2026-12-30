@@ -1,6 +1,6 @@
 # 参与星奕辅导 · Contributing
 
-此仓库处于私有评审阶段。仅向受邀成员开放。公开授权和贡献条款待权利人确认。参与评审不表示已有对外分发授权。
+此仓库处于私有评审阶段。仅向受邀成员开放。项目自有代码按 [AGPL-3.0-only](LICENSING.md) 授权。提交贡献时请确认有权按该许可提供相应代码，列明所有第三方内容和原有许可。
 
 ## 选择正确的目录
 
@@ -48,4 +48,4 @@ Invited reviewers only. Start from a clean branch, reproduce using synthetic inp
 
 ## 自动检查配置
 
-[GitHub Actions 模板](scripts/docs.yml.example) 只授予仓库读取权限，不执行发布或安装包构建。当前未启用。获得工作流管理授权后，由维护者将模板移至 `.github/workflows/docs.yml` 并在私有分支验证。日常本地检查使用 `npm run docs:build` 和 `npm run docs:test`，另执行上方列出的安全检查。
+[GitHub Actions 工作流](.github/workflows/docs.yml) 在 main 推送和拉取请求时执行，只授予仓库读取权限，不执行发布或安装包构建。日常本地检查使用 `npm run docs:build` 和 `npm run docs:test`，另执行上方列出的安全检查。
