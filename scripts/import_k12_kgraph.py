@@ -53,7 +53,7 @@ from app.db.models import KnowledgeEdge, KnowledgeNode  # noqa: E402
 SOURCE_FILES = ("math.json", "physics.json", "chemistry.json", "biology.json")
 ALLOWED_SUBJECTS = {"math", "physics", "chemistry", "biology"}
 
-DEFAULT_SOURCE_DIR = Path(r"d:\Gemini\StarPlus-data\k12-kgraph\K12-KGraph\subject_specific_KG")
+DEFAULT_SOURCE_DIR = Path("./data/k12-kgraph/subject_specific_KG")
 
 CORE_LABEL_MAP: dict[str, tuple[str, int]] = {
     "Concept": ("concept", 3),

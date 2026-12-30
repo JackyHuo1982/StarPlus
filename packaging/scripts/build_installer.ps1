@@ -1,7 +1,7 @@
 ﻿<#
 .SYNOPSIS
-    一键构建 StarPlus 1.0 Windows 离线安装包（零 Docker / 零 WSL2）。
-    产出：dist\StarPlus-1.0-Setup-x64.exe
+    一键构建 StarPlus V1.0-Dev Build (星奕辅导) Windows 离线安装包（零 Docker / 零 WSL2）。
+    产出：dist\StarPlus-V1.0-Dev-Build-Installer-x64.exe
 #>
 [CmdletBinding()]
 param(
@@ -166,6 +166,6 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
-$outExe = Join-Path $DistDir "StarPlus-1.0-Setup-x64.exe"
+$outExe = Join-Path $DistDir "StarPlus-V1.0-Dev-Build-Installer-x64.exe"
 $exeMb = [math]::Round((Get-Item $outExe).Length / 1MB, 1)
 Write-Host "[DONE] 安装包构建成功：$outExe ($exeMb MB)" -ForegroundColor Green

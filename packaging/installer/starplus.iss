@@ -1,8 +1,8 @@
-; StarPlus 1.0 (星奕辅导) Windows 一键安装包脚本（Inno Setup 6）
+; StarPlus V1.0-Dev Build (星奕辅导) Windows 一键安装包脚本（Inno Setup 6）
 ; 零 Docker / 零 WSL2 / 内置便携 PG16+pgvector + 独立 Python 3.13 + 种子题库
 
 #define MyAppName "星奕辅导"
-#define MyAppEnName "StarPlus 1.0"
+#define MyAppEnName "StarPlus V1.0-Dev Build"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "StarPlus Local"
 #define MyAppExeRel "runtime\python\pythonw.exe"
@@ -21,7 +21,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=admin
 OutputDir=..\..\dist
-OutputBaseFilename=StarPlus-1.0-Setup-x64
+OutputBaseFilename=StarPlus-V1.0-Dev-Build-Installer-x64
 SetupIconFile=..\assets\starplus.ico
 UninstallDisplayIcon={app}\assets\starplus.ico
 Compression=lzma2/fast

@@ -145,3 +145,31 @@ docker exec starplus-postgres rm -f /tmp/seed.dump
 | `STARPLUS_ADMIN_TOKEN` | `""` | 管理后台登录口令（生产环境必填 ≥16 位） |
 | `STARPLUS_ALLOW_PRIVATE_MODEL_BASE_URL` | `None` | 是否允许模型 `base_url` 指向私网/本机（如 Ollama）；生产默认禁止以防 SSRF |
 | `STARPLUS_CORS_ORIGINS` | `http://127.0.0.1:18765,...` | 逗号分隔的允许跨域来源列表 |
+
+---
+
+## 四、Windows 零 Docker 离线安装包自行编译指南
+
+如需从源码自行编译适用于无 Docker / 无 Python 环境家庭电脑的 Windows 离线安装包：
+
+### 1. 前置准备
+- 安装 **Inno Setup 6**（如 `winget install --id JRSoftware.InnoSetup`）；
+- 准备 `packaging/cache/` 中的离线运行包（便携 Python 3.13 Embeddable、便携 PostgreSQL 16 + pgvector、`vc_redist.x64.exe`）。
+
+### 2. 导出脱敏种子库
+
+```powershell
+# 默认导出【纯净公开种子】（不含个人错题、原图、做题记录与 API Key，适合对外分发）
+powershell -ExecutionPolicy Bypass -File .\packaging\scripts\export_seed.ps1
+
+# 如仅用于自家电脑备份（保留本机错题与原图，仅清空 API Key 密文），显式追加 -IncludePrivate
+powershell -ExecutionPolicy Bypass -File .\packaging\scripts\export_seed.ps1 -IncludePrivate
+```
+
+### 3. 一键组装与编译安装包
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\packaging\scripts\build_installer.ps1
+```
+
+编译成功后将在 `dist\StarPlus-V1.0-Dev-Build-Installer-x64.exe` 生成单文件离线安装包。若已提前导出好种子库，可追加 `-SkipSeedExport` 跳过导出步骤直接编译。

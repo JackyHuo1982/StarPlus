@@ -174,17 +174,17 @@ export async function exportSolutionPoster(payload) {
     : '';
 
   stageEl.setAttribute('data-ai-generated', 'true');
-  stageEl.setAttribute('data-ai-provider', 'StarPlus-1.0');
+  stageEl.setAttribute('data-ai-provider', 'StarPlus-V1.0-Dev-Build');
   stageEl.setAttribute('data-generated-at', timestamp);
 
   // 注意：外层 #posterStage 带有 position:fixed; left:-99999px;
   // 若直接对 stageEl 截图，modern-screenshot 会克隆该偏移导致画布内容全部落在视口外变成纯白图。
   // 因此在内部嵌套 position:static 的 .poster-canvas 作为实际截图目标。
   stageEl.innerHTML = `
-    <div class="poster-canvas" data-ai-generated="true" data-ai-provider="StarPlus-1.0" data-generated-at="${escapeHtml(timestamp)}" style="position:static;left:auto;top:auto;width:720px;background:#ffffff;color:#172033;padding:32px 36px;box-sizing:border-box;font-family:var(--font-sans,system-ui,-apple-system,sans-serif);line-height:1.7;">
+    <div class="poster-canvas" data-ai-generated="true" data-ai-provider="StarPlus-V1.0-Dev-Build" data-generated-at="${escapeHtml(timestamp)}" style="position:static;left:auto;top:auto;width:720px;background:#ffffff;color:#172033;padding:32px 36px;box-sizing:border-box;font-family:var(--font-sans,system-ui,-apple-system,sans-serif);line-height:1.7;">
     <div class="poster-header">
       <div>
-        <div class="poster-brand">StarPlus 1.0 · 智能解题笔记</div>
+        <div class="poster-brand">星奕辅导 · StarPlus 智能解题笔记</div>
         <div style="font-size:12px;color:#64748b;margin-top:2px;">${metaTags.map(escapeHtml).join(' · ') || 'K12 智能辅导'}</div>
       </div>
       <div style="font-size:12px;font-weight:600;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0;">

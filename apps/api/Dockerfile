@@ -14,14 +14,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY pyproject.toml ./
-RUN pip install --upgrade pip && pip install .
-
 COPY alembic.ini ./
 COPY migrations ./migrations
 COPY app ./app
+
+RUN pip install --upgrade pip && pip install .
 
 RUN mkdir -p /var/lib/starplus/media
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+# 启动前先串行执行 Alembic 迁移，单 worker 运行避免多进程并发建表与后台发件箱协程重复消费
+CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1"]

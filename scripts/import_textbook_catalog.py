@@ -46,7 +46,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker, create_async
 
 from app.db.models import KnowledgeTextbookRef, TextbookCatalog  # noqa: E402
 
-DEFAULT_DATA_DIR = Path(r"d:\Gemini\StarPlus-data\china-textbook-new")
+DEFAULT_DATA_DIR = Path("./data/china-textbook-new")
 DEFAULT_CATALOG_PATH = DEFAULT_DATA_DIR / "catalog.json"
 DEFAULT_TOC_CACHE_PATH = DEFAULT_DATA_DIR / "toc_cache.json"
 

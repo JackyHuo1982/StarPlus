@@ -618,8 +618,8 @@ def main() -> None:
     parser.add_argument(
         "--source-dir",
         type=Path,
-        default=Path(r"D:\Gemini\IKM-1.0\zstp\cn-math-taxonomy"),
-        help="cn-math-taxonomy 根目录（只读）",
+        default=Path("./data/cn-math-taxonomy"),
+        help="cn-math-taxonomy 根目录（只读，请通过参数指定本地数据目录）",
     )
     parser.add_argument(
         "--database-url",

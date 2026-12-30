@@ -27,7 +27,8 @@
 | **[用户使用指南 (docs/USER_GUIDE.md)](docs/USER_GUIDE.md)** | 家长 / 学生 / 首次部署者 | 模型 API Key 配置、拍照与四级精讲、3D 星云/星河/刷题舱玩法、手机局域网配置、后台管理与 FAQ |
 | **[技术架构与开发地图 (docs/ARCHITECTURE.md)](docs/ARCHITECTURE.md)** | 开发者 / 架构审阅者 | 功能→代码精准映射表、数据库 ER 图、SSE 流式与 L1–L5 Prompt 引擎、SymPy 沙箱、安全架构与 Windows 打包原理 |
 | **[API 与 SSE 接口参考 (docs/API_REFERENCE.md)](docs/API_REFERENCE.md)** | 前端 / 小程序 / 集成开发者 | 全量 REST 与 SSE 流式接口清单、鉴权请求头、SSE 事件契约与 Swagger 交互文档入口 |
-| **[生产部署与环境变量指南 (docs/DEPLOYMENT.md)](docs/DEPLOYMENT.md)** | 运维 / 服务器部署者 | Linux Docker 生产部署、高熵密钥生成、Nginx HTTPS SSE 零缓冲反代、备份恢复与全量 `STARPLUS_*` 变量表 |
+| **[生产部署与环境变量指南 (docs/DEPLOYMENT.md)](docs/DEPLOYMENT.md)** | 运维 / 服务器部署者 | Linux Docker 生产部署、高熵密钥生成、Nginx HTTPS SSE 零缓冲反代、备份恢复、Windows 打包与全量 `STARPLUS_*` 变量表 |
+| **[常见问题与排障手册 (docs/FAQ.md)](docs/FAQ.md)** | 所有用户 | 局域网手机访问与相机权限、`/healthz` 与 `index_outbox` 指标解读、API Key 换机重填、端口冲突排障 |
 | **[贡献指南 (CONTRIBUTING.md)](CONTRIBUTING.md)** | 开源贡献者 | 开发环境搭建、37 项 `pytest` 与 JS 自检命令、迁移/提交规范与协议合规 |
 | **[安全政策 (SECURITY.md)](SECURITY.md)** | 所有用户 | 密钥加密保护机制、漏洞私下报告流程与 Issue 脱敏规范 |
 | **[更新日志 (CHANGELOG.md)](CHANGELOG.md)** | 所有用户 | `v1.0.0` 完整功能与安全加固里程碑 |
@@ -157,7 +158,6 @@ StarPlus-V1.0-Dev-Build/
 │   │   ├── assets/starplus-logo.svg        # 方案 D「星奕矩阵」纯矢量品牌 LOGO
 │   │   ├── css/                            # student.css（含 ≤768px 手机端全套适配）、admin.css
 │   │   └── js/                             # student.js / atlas.js / starfield3d.js / galaxy3d.js / render.js / step_explain.js / fs_cropper.js / poster.js / sse.js / admin.js
-│   └── miniprogram/                        # 微信小程序壳工程预留
 ├── packaging/                              # Windows 零 Docker 离线一键安装包工程
 │   ├── launcher/starplus_launcher.py       # Win32 托盘启动器（拉起便携 PG16 + FastAPI + 局域网检测）
 │   ├── installer/starplus.iss              # Inno Setup 6 安装脚本（含防火墙 TCP 18765 放行）
@@ -222,7 +222,7 @@ docker compose up -d --build
 powershell -ExecutionPolicy Bypass -File .\packaging\scripts\build_installer.ps1
 ```
 
-产物输出至 `dist\StarPlus-1.0-Setup-x64.exe`。
+产物输出至 `dist\StarPlus-V1.0-Dev-Build-Installer-x64.exe`。
 
 ---
 

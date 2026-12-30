@@ -36,7 +36,7 @@
 
 ## 三、核心数据模型（ER 关系概览）
 
-所有表定义集中在 `apps/api/app/db/models.py`，增量变更由 `apps/api/migrations/versions/20261220_0001` ～ `20261222_0006` 管理（已同时兼容 PostgreSQL 16 与 SQLite 单元测试）：
+所有表定义集中在 `apps/api/app/db/models.py`，增量变更由 `apps/api/migrations/versions/20261220_0001_init_schema.py` ～ `apps/api/migrations/versions/20261222_0006_solve_trace_metrics_and_qvec.py` 管理（已同时兼容 PostgreSQL 16 与 SQLite 单元测试）：
 
 ```mermaid
 erDiagram

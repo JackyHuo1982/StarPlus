@@ -47,5 +47,5 @@ if errorlevel 1 (
 .venv\Scripts\python.exe -c "import asyncio; from app.db.init_db import init_database; asyncio.run(init_database(create_tables=False))"
 popd
 
-echo [StarPlus 1.0] 初始化完成！运行 scripts\start.cmd 启动本机 18765 服务。
+echo [StarPlus V1.0-Dev Build] 初始化完成！运行 start_starplus.cmd 或 .\start_starplus.ps1 -OpenBrowser 启动本机 18765 服务。
 endlocal
