@@ -6,9 +6,9 @@
 
 [中文首页](README.md) · [User guide](site/guide/index.md) · [Architecture](site/architecture/index.md) · [Development](site/development/index.md) · [Release checklist](site/release/index.md)
 
-**Private review.** This source snapshot covers the Windows desktop app, the browser client and the independent Android app. Original project code is licensed under [AGPL-3.0-only](LICENSE). See the [scope and notices](LICENSING.md). Family installers, personal records and production credentials are backed up separately in an encrypted offline archive.
+**Private review.** This source snapshot covers the Windows desktop app, the browser client and the independent Android app. Original project code is licensed under [Apache-2.0](LICENSE). See the [scope and notices](LICENSING.md). Family installers, personal records and production credentials are backed up separately in an encrypted offline archive.
 
-**[Download the Windows and Android trial installers](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/releases/latest)** with an authorized GitHub account. HomeEdition includes the [noncommercial teaching catalog](data/README.md) with 14,272 questions, 3,767 exam points and 12,100 knowledge nodes on first installation. Windows requires a new profile and defaults to loopback. Android trial code 11 migrates recognized trial catalogs only. See [installation](site/guide/install.md) and [backup](site/guide/backup.md). Clean starts empty. Online tutoring requires your own model credentials. Do not use them to upgrade a family installation.
+**[Download the Windows and Android trial installers](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/releases/latest)** with an authorized GitHub account. HomeEdition includes the [noncommercial teaching catalog](data/README.md) with 14,272 questions, 3,767 exam points and 12,100 knowledge nodes on first installation. Windows requires a new profile and defaults to loopback. Android trial code 12 migrates recognized trial catalogs only. See [installation](site/guide/install.md) and [backup](site/guide/backup.md). Clean starts empty. Online tutoring requires your own model credentials. Do not use them to upgrade a family installation.
 
 ## What students can do
 

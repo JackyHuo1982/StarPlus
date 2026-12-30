@@ -18,6 +18,7 @@ def port():
 bundle=Path(sys.executable).resolve().parents[2]
 if not (bundle/"launcher/catalog/NOTICE.txt").is_file():
     raise SystemExit("HomeEdition installer required")
+assert (bundle/"LICENSE.txt").read_text()==(Path(__file__).resolve().parents[1]/"LICENSE").read_text()
 with tempfile.TemporaryDirectory(prefix="starplus-test-", dir=os.environ["LOCALAPPDATA"]) as folder:
     # An elevated CI runner may own the temporary directory via Administrators.
     # PostgreSQL drops the admin group. Grant only this test account access.

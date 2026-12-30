@@ -2,7 +2,7 @@
 
 > **主仓库保持私有。** [私有 Releases](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/releases/latest) 提供含公共教学库的 HomeEdition。仅限授权账号访问。家庭备份、原始照片、管理码和家庭模型配置仅保留在受保护的本地环境中。
 >
-> 本次 `v1.1.0-catalog.2` 的安装版本选择见[安装表](../guide/install.md)，制品验收按[交付测试](../development/testing.md)执行。下表用于额外检查公开分发条件。
+> 本次 `v1.1.0-catalog.3` 的安装版本选择见[安装表](../guide/install.md)，制品验收按[交付测试](../development/testing.md)执行。下表用于额外检查公开分发条件。
 
 [教学库更新验收](./catalog-2.md)
 
@@ -47,12 +47,11 @@ python scripts/release-audit.py --public
 
 仓库中的 `site/release/demo.json` 保存展示树。只用于文档、导航与截图验证，不能当作线上接口请求体或正式题库初始化文件。展示截图前清空测试浏览器中的私人历史并检查二维码、URL 和窗口标题。
 
-## AGPL-3.0-only 授权与交付
+## Apache-2.0 授权与交付
 
-本项目自有程序采用 [AGPL-3.0-only](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/blob/main/LICENSE)，仅第 3 版。详见[授权范围](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/blob/main/LICENSING.md)。程序许可证与教学资料许可分开适用。内置教学资料仅限非商业用途。工作流不发布网站、安装包或本地家庭备份。
+本项目自有程序采用 [Apache-2.0](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/blob/main/LICENSE)。详见[授权范围](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/blob/main/LICENSING.md)。程序许可证与教学资料许可分开适用。内置教学资料仅限非商业用途。工作流不发布网站、安装包或本地家庭备份。
 
-- 分发桌面程序或 APK 前，按第 6 条落实与该版本对应的完整源码、构建及安装材料。用可替代的初始化流程隔离私密凭据与学习数据。
-- 对允许网络交互的修改版，按第 13 条向远程交互用户显著提供免费取得对应源码的入口。验证这些用户确实能够下载。
+- 交付时附 Apache License 2.0 全文，保留适用声明。核对修改标识和第 4 条所要求的署名通知。
 - 按最终产物核对第三方声明、素材权属和许可兼容性。独立存放的家庭资料与服务凭据不随本项目授权。
 
 ## 发布前的独立复测

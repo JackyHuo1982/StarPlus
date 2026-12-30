@@ -41,6 +41,7 @@ def stage(runtime, target):
         dest.write_bytes((root / name).read_bytes())
     (bundle/"install_prefs.json").write_bytes(b'{"allow_lan":false}\n')
     (bundle/"README_INSTALL.txt").write_bytes("全新空库安装。管理码位于 %LOCALAPPDATA%\\StarPlus\\admin_code.local.txt。请由家长在后台配置服务。\n".encode())
+    shutil.copyfile(root/"LICENSE", bundle/"LICENSE.txt")
     shutil.copytree(runtime, bundle/"runtime", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     if fingerprint(bundle/"runtime") != lock.read_text().strip():
         raise ValueError("Runtime fingerprint differs from reviewed version")

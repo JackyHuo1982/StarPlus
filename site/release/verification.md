@@ -60,7 +60,7 @@
 |---|---|
 |29|主仓库提供本地防误推钩子、分支配置和核验脚本。当时的套餐未启用服务端保护。|
 |30|通过主仓库标签、离线归档和历史提交核对对应版本。|
-|31|VERSION、Android Manifest、Windows 安装器、用户界面和项目入口统一为 1.1.0。当时的 Android 内部版本码为 8。本次 HomeEdition 采用 11。|
+|31|VERSION、Android Manifest、Windows 安装器、用户界面和项目入口统一为 1.1.0。当时的 Android 内部版本码为 8。本次 HomeEdition 采用 12。|
 
 新克隆执行 `git config --local core.hooksPath .githooks` 启用本地保护。本地钩子可被绕开。管理员在套餐支持后用 PowerShell 运行 `.github/protect.ps1 -Apply`，不带参数只做检查。已有自定义规则时先合并策略，避免覆盖。
 

@@ -1,6 +1,8 @@
 # 教学库第二次更新验收
 
-版本 1.1.0，发行标签 v1.1.0-catalog.2。适用于 [Windows 家庭版及 Android 试用签名版](../guide/install.md)。旧 36 项记录仅描述历史基线。
+版本 1.1.0，发行标签 v1.1.0-catalog.3。适用于 [Windows 家庭版及 Android 试用签名版](../guide/install.md)。旧 36 项记录仅描述历史基线。
+
+本次更新随 Windows 安装目录的 `LICENSE.txt` 和 Android 包内的 `assets/StarPlus.LICENSE` 交付 Apache-2.0 原文。教学库沿用原数据许可。
 
 ## 改动与复测
 
@@ -23,7 +25,7 @@
 python -B packaging/catalog.py
 python -B -X utf8 android/tests/home_edition.py
 python -B -m unittest discover -s tests -p windows_test.py
-python -B scripts/verify_release.py --tag v1.1.0-catalog.2
+python -B scripts/verify_release.py --tag v1.1.0-catalog.3
 ~~~
 
 向量逐字节核验、初始化和启动测试使用独立资料目录。不要在正式库删除数据来复测保护逻辑。用户迁移前请参阅[备份与恢复](../guide/backup.md)。

@@ -28,7 +28,7 @@ jobs:
           "$tools/apksigner" verify --print-certs "$apk" > cert.txt
           grep -i 'certificate SHA-256 digest: ecb5ecf85caedd90fab74fa2209306be118286d45de6b26c87dad7b56b0cee23' cert.txt
           "$tools/aapt" dump badging "$apk" > package.txt
-          grep "package: name='cn.starplus.tutor' versionCode='11' versionName='1.1.0'" package.txt
+          grep "package: name='cn.starplus.tutor' versionCode='12' versionName='1.1.0'" package.txt
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name || '' }}
@@ -52,7 +52,7 @@ jobs:
       - name: Install on clean runner and test two isolated starts
         run: |
           $installer = (Resolve-Path 'StarPlus-V1.1.0-HomeEdition-Installer-x64.exe').Path
-          if ((Get-FileHash $installer).Hash -ne '362edf797a7aa5b729eba8c76f7e2904b548854af40a503d886f0640892b602c') { throw 'unreviewed installer' }
+          if ((Get-FileHash $installer).Hash -ne 'cdd04187c9597bdd822c677af51d212df4090212538f2093c71efd780dd88cbb') { throw 'unreviewed installer' }
           $p=Start-Process -FilePath $installer -WindowStyle Hidden -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-' -Wait -PassThru
           if ($p.ExitCode) { throw "installer exit $($p.ExitCode)" }
           & "$env:LOCALAPPDATA\Programs\StarPlus\runtime\python\python.exe" -B -X utf8 tests/installed_home.py

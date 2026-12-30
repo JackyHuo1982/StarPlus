@@ -1,6 +1,6 @@
 # StarPlus V1.1.0 HomeEdition Installer · Android
 
-包名为 `cn.starplus.tutor`，最低 API 29，目标 API 35。统一显示版本为 **1.1.0**，本次 **HomeEdition 的 versionCode 为 11**。Clean 和私人 Family 使用源码默认的 8。旧家庭版 1.1.4 使用序号 7。核对升级时请同时检查包名、序号与签名证书，不能只看版本名称。测试签名无法覆盖原签名应用，切勿为绕过签名问题卸载旧应用。
+包名为 `cn.starplus.tutor`，最低 API 29，目标 API 35。统一显示版本为 **1.1.0**，本次 **HomeEdition 的 versionCode 为 12**。Clean 和私人 Family 使用源码默认的 8。旧家庭版 1.1.4 使用序号 7。核对升级时请同时检查包名、序号与签名证书，不能只看版本名称。测试签名无法覆盖原签名应用，切勿为绕过签名问题卸载旧应用。
 
 ## 选择构建
 

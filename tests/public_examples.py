@@ -31,7 +31,8 @@ if len(sys.argv)>1:
         catalog.stage(dest,True)
         assert not apk.testzip() and not any(n.endswith(("family.bin","examples.json",".spx")) for n in apk.namelist())
         assert apk.read("assets/legacy-points.json")==b"{}"
-        assert "1.1.0（11）" in apk.read("assets/app.js").decode()
+        assert apk.read("assets/StarPlus.LICENSE").replace(b"\r\n",b"\n")==(root/"LICENSE").read_bytes().replace(b"\r\n",b"\n")
+        assert "1.1.0（12）" in apk.read("assets/app.js").decode()
         assert all("\\" not in item.orig_filename for item in apk.infolist())
         entries=[item.orig_filename for item in apk.infolist()]
         assert len(entries)==len(set(entries))

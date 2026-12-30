@@ -96,15 +96,15 @@ def main():
         files[raw.decode("utf-8")] = oid
     if not files:
         raise ValueError("empty index")
-    expected = "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    expected = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     if "LICENSE" not in files or hashlib.sha256(git("show", ":LICENSE").replace(b"\r\n", b"\n")).hexdigest() != expected:
-        print("BLOCK: missing or altered GNU AGPL v3 text")
+        print("BLOCK: missing or altered Apache License 2.0 text")
         return 1
     for doc in ["LICENSING.md", "README.md", "README_EN.md"]:
-        if doc not in files or b"AGPL-3.0-only" not in git("show", ":" + doc):
-            print("BLOCK: missing version-3-only notice", doc)
+        if doc not in files or b"Apache-2.0" not in git("show", ":" + doc):
+            print("BLOCK: missing Apache-2.0 notice", doc)
             return 1
-    print("PASS: GNU AGPL-3.0-only license text and notices")
+    print("PASS: Apache-2.0 license text and notices")
     counts = Counter()
     # One binary Git subprocess, no checkout, no content filters.
     with subprocess.Popen(["git","cat-file","--batch"],cwd=ROOT,stdin=subprocess.PIPE,

@@ -81,7 +81,7 @@ Android API 29 起，目标 API 35。使用 JDK 17、Android 35 平台、构建�
 pwsh -File android/build.ps1 -Mode Clean -ToolsRoot '..\tools' -Vault '..\test-signing' -InitializeSigning
 ~~~
 
-仅首次创建独立测试签名时使用初始化开关。后续复用相同的签名目录。家庭版选择 Family，提供原始私有快照、原签名材料和受信任的证书 SHA-256。禁止用测试证书覆盖家庭应用。Android 源 Manifest 默认版本码为 8，HomeEdition 在临时构建目录改为 11。
+仅首次创建独立测试签名时使用初始化开关。后续复用相同的签名目录。家庭版选择 Family，提供原始私有快照、原签名材料和受信任的证书 SHA-256。禁止用测试证书覆盖家庭应用。Android 源 Manifest 默认版本码为 8，HomeEdition 在临时构建目录改为 12。
 
 ## HomeEdition 内置公共教学库
 
@@ -94,4 +94,4 @@ pwsh -File android/build.ps1 -Mode Clean -HomeEdition -ToolsRoot '..\tools' -Vau
 python -B tests/public_examples.py android/release/StarPlus-V1.1.0-HomeEdition-Android.apk ../home-stage/bundle/launcher/catalog
 ~~~
 
-Windows 安装程序以 HomeEdition 命名，家庭数据迁移包仍通过 mobile.iss 单独构建。Windows 首次迁移完成后用单个事务写入公共教学库与现有向量。Android HomeEdition 内部版本码为 11，家庭版与普通空库版仍为 8。Android HomeEdition 和普通空库版使用同一试用签名，历史家庭签名与试用签名不同。请勿卸载已有家庭版来试用。
+Windows 安装程序以 HomeEdition 命名，家庭数据迁移包仍通过 mobile.iss 单独构建。Windows 首次迁移完成后用单个事务写入公共教学库与现有向量。Android HomeEdition 内部版本码为 12，家庭版与普通空库版仍为 8。Android HomeEdition 和普通空库版使用同一试用签名，历史家庭签名与试用签名不同。请勿卸载已有家庭版来试用。

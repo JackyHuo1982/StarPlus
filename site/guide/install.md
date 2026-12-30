@@ -4,13 +4,13 @@
 
 ## 先选对安装包
 
-[打开私有仓库下载页](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/releases/latest)。本次发行标签为 `v1.1.0-catalog.2`，界面版本为 1.1.0。下载同一条发布记录中的安装包和 `HomeEdition-SHA256SUMS.txt`。下表中的「私人迁移包」只供持有原家庭资料的用户使用，不随这里的教学库版下载。
+[打开私有仓库下载页](https://github.com/JackyHuo1982/StarPlus-V1.1.0-HomeEdition-Installer/releases/latest)。本次发行标签为 `v1.1.0-catalog.3`，界面版本为 1.1.0。下载同一条发布记录中的安装包和 `HomeEdition-SHA256SUMS.txt`。下表中的「私人迁移包」只供持有原家庭资料的用户使用，不随这里的教学库版下载。
 
 |使用场景|建议选择|已有数据怎么办|
 |---|---|---|
 |Windows 10/11 x64 新装|HomeEdition 的 EXE，用户目录安装|已有安装或数据会拦截。不要删除原目录来绕过拦截|
 |电脑已经安装星奕|先[备份](./backup.md)，核对当前安装路径及版本|HomeEdition EXE 无覆盖升级功能。旧家庭增量包只适用于通过文件校验的 1.0.10–1.0.12 当前用户版，不适用于 Program Files 目录|
-|Android 10 及以上新装|HomeEdition 的 APK，内部版本码 11|全新资料含 14,272 道公共题。首次进入家长后台时设置本机管理码|
+|Android 10 及以上新装|HomeEdition 的 APK，内部版本码 12|全新资料含 14,272 道公共题。首次进入家长后台时设置本机管理码|
 |Android 旧试用包|相同包名、同签名才能覆盖安装|支持识别旧试用空库、18 题示例库和上一版教学库。升级前先备份，启动时等待迁移完成|
 |新设备需要原有家庭资料|向原家庭管理者确认私人迁移包或可信备份|私人 APK 与试用 APK 签名不同。不要通过卸载来解决签名冲突|
 |开发者要从零测试|Clean 空库构建|没有教学资料，另见[开发指南](../development/build.md)|
