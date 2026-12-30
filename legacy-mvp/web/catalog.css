@@ -1,0 +1,63 @@
+.manage .bar{gap:14px}
+.manage nav{gap:3px}
+.manage nav button{white-space:nowrap;padding-inline:10px}
+.filters,.choices,.cluster{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#bank .filters{grid-template-columns:2fr repeat(3,minmax(0,1fr))}
+#questionDialog,#pointDialog{width:min(680px,95%)}
+#questionDialog .triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+#questionDialog .pair,#pointDialog .pair{margin:0}
+#questionDialog h3{margin:0}
+#questionDialog .row{margin-top:15px}
+#questionList strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#suggestions{overflow-wrap:anywhere}
+#qPreview{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+#qPreview figure{margin:0;width:145px;overflow-wrap:anywhere}
+#qPreview img{display:block;width:100%;height:118px;object-fit:contain;border:1px solid var(--border);border-radius:12px}
+.choices{margin:14px 0;background:var(--soft);border-radius:12px;padding:14px;max-height:220px;overflow:auto}
+.choices .check{margin:0;overflow-wrap:anywhere}
+#paging{justify-content:center}
+#graphSubject{width:145px}
+.level{margin:16px 0 6px}
+.concept{border-radius:14px;border:1px solid var(--border);padding:14px 18px;overflow-wrap:anywhere}
+.concept.active{background:var(--soft);margin-top:14px;border-color:#b6c5ff}
+.concept p{font-size:14px}
+.concept strong{font-size:18px}
+.concept button{padding-left:0;text-align:left}
+#users .card+.card{margin-top:20px}
+.manage .pair>*{min-width:0}
+.manage dialog{overscroll-behavior:contain}
+@media(max-width:1070px){
+ .manage .bar{height:auto;flex-wrap:wrap;padding-top:12px;justify-content:space-between}
+ .manage .bar nav{order:5;width:100%;height:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+ .manage nav button{padding:9px 0}
+}
+@media(max-width:630px){
+ .manage .bar nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #bank .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #bank .filters input,#bankStatus{grid-column:1/-1}
+ .manage .choices,.cluster,.filters{grid-template-columns:minmax(0,1fr)}
+ .manage select{padding-inline:6px}
+ .manage .heading{gap:8px}
+ .manage #questionDialog .row{gap:9px}
+ .manage #questionDialog .row .quiet{padding:10px}
+}
+#ruleTester{margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+#ruleTester summary{cursor:pointer;color:var(--accent);font-weight:650}
+#compiled{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+#compiled:not(:empty){margin-top:14px;background:var(--soft);border-radius:12px;padding:16px;max-height:500px;overflow:auto}
+#modelList .test-image{display:inline-flex;align-items:center;position:relative;cursor:pointer;margin:0;white-space:nowrap}
+.test-image input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.test-image:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+#reviewDialog{width:min(740px,95vw);max-height:90dvh;overflow:auto;overflow-wrap:anywhere}
+#reviewDialog fieldset{border:0;padding:0;margin:0;min-width:0}
+#reviewDialog article{margin:14px 0;background:var(--soft);border-radius:14px;padding:16px}
+#reviewDialog img{max-width:100%;max-height:300px;object-fit:contain}
+#reviewDialog textarea{min-height:78px;resize:vertical}
+#reviewDialog .choices{max-height:210px;overflow:auto;margin:10px 0 20px}
+#reviewDialog [hidden],#qIdeaLabel[hidden],#qPitfallsLabel[hidden]{display:none!important}
+#reviewDialog p{white-space:pre-wrap}
+#reviewDialog .error:empty{display:none}
+#qParts fieldset,#reviewDetail fieldset[data-part-id]{margin:16px 0;padding:14px;border:1px solid var(--line,#dbe2ec);border-radius:14px;min-width:0}
+#qParts legend,#reviewDetail legend{font-weight:600}
+#qParts summary,#reviewDetail summary{cursor:pointer}
+#questionDialog label[hidden]{display:none!important}

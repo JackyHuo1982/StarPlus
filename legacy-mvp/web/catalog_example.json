@@ -1,0 +1,45 @@
+[
+  {
+    "subject": "数学",
+    "grade": 7,
+    "question_type": "解答题",
+    "difficulty": 2,
+    "stem": "4(x+2)=28",
+    "answer": "x=5",
+    "solution": "等式两边同除以 4 得 x+2=7，再同时减去 2，得到 x=5。",
+    "media_urls": [],
+    "codes": [
+      "M701",
+      "M703"
+    ],
+    "source": "星奕解题 自编导入示例"
+  },
+  {
+    "subject": "物理",
+    "grade": 8,
+    "question_type": "计算题",
+    "difficulty": 2,
+    "stem": "一辆小车在 8 秒内行驶了 24 米，求它在这段时间内的平均速度。",
+    "answer": "3 米/秒",
+    "solution": "用总路程除以总时间，$v=\\frac{s}{t}=\\frac{24}{8}=3$ 米/秒。",
+    "media_urls": [],
+    "codes": [
+      "PHY801"
+    ],
+    "source": "星奕解题 自编导入示例"
+  },
+  {
+    "subject": "英语",
+    "grade": 7,
+    "question_type": "填空题",
+    "difficulty": 1,
+    "stem": "用括号内动词的适当形式填空。Tom ___ (walk) to school every day.",
+    "answer": "walks",
+    "solution": "主语 Tom 是第三人称单数。根据 every day 可知用一般现在时，walk 加 s。",
+    "media_urls": [],
+    "codes": [
+      "ENG701"
+    ],
+    "source": "星奕解题 自编导入示例"
+  }
+]

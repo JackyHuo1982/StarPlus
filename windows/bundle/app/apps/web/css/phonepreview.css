@@ -1,0 +1,62 @@
+/* Keep the local upload layout; group controls only for phone previews. */
+.crop-footer{display:contents}
+.crop-line{flex:none;vertical-align:middle;pointer-events:none}
+#homeHeroGrid:has(.phone-preview:not(.hidden)){display:block;width:min(100%,1120px);margin-inline:auto}
+#homeHeroGrid:has(.phone-preview:not(.hidden)) > :not(#uploadCard),
+#uploadCard:has(.phone-preview:not(.hidden)) > :is(.card-header,#uploadZone,.upload-meta-bar),
+#solveWorkspace:has(.phone-preview:not(.hidden)) :is(.home-engine-showcase,#homeAtlasStats),
+.phone-preview :is(#btnSubmitRaw,#btnOpenFsCrop){display:none!important}
+#uploadCard:has(.phone-preview:not(.hidden)){padding:clamp(12px,1.4vw,20px);overflow:visible}
+#cropperPanel.phone-preview{margin:0;padding:0;border:none;color:#e6f0ff;--rim:1px solid #96c5ff30;--ink:#b6c9e4}
+#phonePreviewHeading,#phonePreviewHeading h2,.phone-preview #phoneZoom,.phone-preview .crop-footer,.phone-preview .paper-mode label{display:flex;align-items:center;gap:10px}
+#phonePreviewHeading[hidden],#phoneZoom[hidden]{display:none!important}
+#phonePreviewHeading{flex-wrap:wrap;justify-content:space-between;margin-bottom:15px}
+#phonePreviewHeading h2{color:inherit;margin:0;font-size:19px;letter-spacing:.02em}
+#phonePreviewHeading svg{width:24px;height:24px;color:#62d8ff}
+#phoneCorrection{font-size:13px;color:#8fe0ff}
+#cropperPanel.phone-preview .cropper-toolbar{margin:0 0 12px;gap:8px}
+#cropperPanel.phone-preview .cropper-tools{width:100%;justify-content:flex-start;gap:6px}
+#cropperPanel.phone-preview #cropHint{color:#acc1dc!important;font-size:13px!important}
+@media(min-width:961px){
+ #cropperPanel.phone-preview .cropper-toolbar{position:relative}
+ #cropperPanel.phone-preview #cropHint{position:absolute;left:460px;right:166px;line-height:1.4;text-align:center;pointer-events:none}
+}
+#cropperPanel.phone-preview .btn,#cropperPanel.phone-preview :is(#paperMode,#useOriginal){
+ display:inline-flex;justify-content:center;align-items:center;gap:6px;color:var(--ink);font:inherit;font-size:14px;line-height:1.35;
+ padding:0 12px;min-height:38px;background:#101e37;border:var(--rim);border-radius:10px;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+#cropperPanel.phone-preview :is(#btnSubmitRaw,#btnOpenFsCrop){display:none!important}
+#cropperPanel.phone-preview :is(button,select):focus-visible{outline:2px solid #6ddfff;outline-offset:2px}
+#cropperPanel.phone-preview button.btn:hover:not(:disabled),#cropperPanel.phone-preview #useOriginal:hover{background:#1c3356;color:white;border-color:#5897dc}
+#cropperPanel.phone-preview .btn.active{color:#a7eaff;background:#113757;border-color:#208aca}
+#cropperPanel.phone-preview #phoneZoom{margin-left:auto;gap:0;border:var(--rim);border-radius:10px;background:#091730}
+#cropperPanel.phone-preview #phoneZoom button{border:0;background:transparent;min-height:36px;width:40px;padding:0}
+#cropperPanel.phone-preview #phoneZoom button:hover{background:#255185}
+#phoneZoomValue{min-width:56px;text-align:center;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;border-inline:1px solid #9cbde52e}
+#cropperPanel.phone-preview .cropper-canvas-wrap{
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:center;height:var(--pane-height,48dvh);max-height:none;overflow:auto;overscroll-behavior:contain;
+ padding:12px;border:var(--rim);border-radius:14px;background:radial-gradient(circle,#779ac623 .8px,transparent 1px) 0 0/18px 18px,#060e22}
+#cropperPanel.phone-preview #cropCanvas{margin:auto;width:var(--preview-width,auto)!important;max-width:none;max-height:none;height:auto;box-shadow:0 6px 24px #0005}
+#cropperPanel.phone-preview .crop-footer{position:sticky;bottom:0;z-index:2;justify-content:space-between;flex-wrap:wrap;margin-top:12px;gap:10px;background:#0d1a33;border-radius:12px}
+#cropperPanel.phone-preview :is(.paper-mode,.cropper-actions){gap:10px;margin:0;color:var(--ink)}
+#cropperPanel.phone-preview #paperMode{color-scheme:dark;color:#e3f1ff;padding-right:8px}
+#cropperPanel.phone-preview #useOriginal,#cropperPanel.phone-preview #btnCancelCrop{background:transparent;border-color:transparent;color:#afc6e6}
+#cropperPanel.phone-preview #btnSubmitCropped{min-width:136px;min-height:42px;color:white;font-weight:600;border-color:#52baf78c;background:linear-gradient(115deg,#1d5be5,#048bc9);box-shadow:0 4px 16px #007dff33}
+#cropperPanel.phone-preview #btnSubmitCropped:hover{filter:brightness(1.12)}
+.phone-preview [disabled]{opacity:.45}
+@media(max-width:800px){
+ #cropperPanel.phone-preview .cropper-tools{display:flex;flex-wrap:wrap}
+ #cropperPanel.phone-preview .cropper-tools .btn{flex:1;padding:0 7px;font-size:13px;white-space:nowrap}
+ #cropperPanel.phone-preview .cropper-tools [data-tool]{display:inline-flex!important}
+ #cropperPanel.phone-preview #phoneZoom button{flex:initial}
+ #cropperPanel.phone-preview :is(.cropper-actions,.paper-mode){flex:auto;justify-content:space-between}
+}
+@media(max-width:610px){
+ #cropperPanel.phone-preview .cropper-tools{display:grid;grid-template-columns:1fr 1fr}
+ #cropperPanel.phone-preview #phoneZoom{grid-column:1/-1;justify-self:center;margin:auto}
+ #cropperPanel.phone-preview .paper-mode label{font-size:0;gap:0}
+ #cropperPanel.phone-preview .paper-mode #paperMode{max-width:45vw}
+ #cropperPanel.phone-preview :is(.cropper-actions,.paper-mode){width:100%}
+ #cropperPanel.phone-preview :is(#btnSubmitCropped,#btnCancelCrop){min-width:0}
+ #phonePreviewHeading h2{font-size:16px}
+}
+@media(max-height:620px){#cropperPanel.phone-preview .crop-footer{padding-block:6px}}

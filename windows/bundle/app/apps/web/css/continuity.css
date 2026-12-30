@@ -1,0 +1,21 @@
+.recent-sp,.sp-archive{background:#fff;color:#15284d;border:1px solid #dde6fc;border-radius:18px;padding:22px;line-height:1.65}
+.recent-sp{width:min(620px,92vw);max-height:80dvh;box-sizing:border-box}
+.recent-sp::backdrop{background:rgba(19,33,66,.43)}
+.recent-sp header,.recent-sp article,.sp-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.recent-sp header{justify-content:space-between;font-size:19px}
+.recent-sp article{padding:12px 0;border-top:1px solid #e1e8fa;font-size:14px}
+.recent-sp article span{flex:1 1 210px;overflow-wrap:anywhere}
+.recent-sp p,.sp-archive p,.sp-visual small{font-size:14px;color:#506582}
+.sp-archive input,.sp-archive select,.sp-tools button{padding:8px;border:1px solid #d8e3fa;color:#234493;background:#f6f9ff;border-radius:9px;max-width:100%;margin:4px}
+.sp-archive hr{border:0;border-top:1px solid #e1e8fa;margin:24px 0}
+.sp-visual{margin:12px 0;padding:8px;background:#f5f8ff;border-radius:12px}
+.sp-canvas{position:relative;max-width:480px;margin:auto;background:white}
+.sp-canvas img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sp-canvas svg{position:relative;display:block;width:100%;cursor:crosshair}
+.sp-canvas line{animation:spDraw .55s ease-out}
+@keyframes spDraw{from{opacity:0;stroke-dashoffset:60}to{opacity:1;stroke-dashoffset:0}}
+.sp-visual iframe{border:0;width:100%;height:340px}
+.sp-tools button{cursor:pointer;margin:0;background:white}.sp-tools button:disabled{opacity:.45}
+.sp-caption{padding:10px;overflow:auto}
+#recentWork{white-space:nowrap;flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.sp-canvas line{animation:none}}

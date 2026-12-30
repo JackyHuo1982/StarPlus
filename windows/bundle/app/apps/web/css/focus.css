@@ -1,0 +1,182 @@
+/* 当前步骤必须能直接操作，桌面与触屏都不依赖悬停。 */
+#solutionRoot .step-card .step-feedback-buttons {
+  opacity: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+#solutionRoot .step-card .fb-btn,
+.step-focus .fb-btn {
+  min-height: 40px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 4px;
+  line-height: 1.4;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#solutionRoot .step-card .fb-btn[data-level="mastered"],
+.step-focus .fb-btn[data-level="mastered"] {
+  color: white;
+  background: var(--brand);
+  border-color: var(--brand);
+}
+#solutionRoot .step-card .fb-btn[data-level="mastered"]:hover,
+.step-focus .fb-btn[data-level="mastered"]:hover {
+  background: var(--brand-hover);
+}
+#solutionRoot .step-feedback { container-type: inline-size; }
+@container (max-width: 390px) {
+  #solutionRoot .step-card .step-feedback-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+#solutionRoot .step-feedback-buttons button:focus-visible,
+.step-focus button:focus-visible {
+  outline: 3px solid var(--star-cyan);
+  outline-offset: 2px;
+}
+html:has(dialog.step-focus[open]),
+body:has(dialog.step-focus[open]) { overflow: hidden; }
+
+dialog.step-focus {
+  --focus-pad: clamp(16px, 3vw, 30px);
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  padding: 0;
+  margin: auto;
+  width: min(760px, 94vw);
+  max-width: 98vw;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: hidden;
+  box-shadow: 0 26px 100px rgb(5 20 56 / 34%);
+}
+.step-focus::backdrop {
+  background: rgb(6 15 36 / 58%);
+  backdrop-filter: blur(5px);
+}
+dialog.step-focus[open] {
+  display: flex;
+  flex-direction: column;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.step-focus[open] { animation: focus-rise 160ms ease-out; }
+  @keyframes focus-rise {
+    from { opacity: .3; transform: translateY(10px) scale(.975); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+.step-focus .focus-header,
+.step-focus .focus-actions {
+  flex: 0 0 auto;
+  padding: 14px var(--focus-pad);
+}
+.step-focus .focus-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+.step-focus .focus-header h2 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--brand);
+  overflow-wrap: anywhere;
+}
+.step-focus .focus-close {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  padding: 0;
+  line-height: 1;
+  font-size: 26px;
+  color: var(--text-secondary);
+  background: var(--bg-muted);
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+}
+.step-focus .focus-close:hover { color: var(--brand); }
+.step-focus .focus-scroll {
+  padding: 22px var(--focus-pad);
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  overflow-wrap: anywhere;
+}
+.step-focus .focus-scroll:focus-visible { outline: 2px solid var(--brand-border); outline-offset: -2px; }
+.step-focus .step-body,
+.step-focus .step-explain-body {
+  color: inherit;
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.9;
+  overflow-x: auto;
+}
+.step-focus :where(.step-body, .step-explain-body) > :first-child { margin-top: 0; }
+.step-focus :where(.step-body, .step-explain-body) > :last-child { margin-bottom: 0; }
+.step-focus .step-explain {
+  padding: 16px 18px;
+  border-radius: 14px;
+  margin-top: 20px;
+}
+.step-focus .step-explain-head { font-size: 16px; margin-bottom: 8px; flex-wrap: wrap; }
+.step-focus .step-explain-status { font-size: 13px; font-weight: 500; }
+.step-focus .step-explain-error { flex-wrap: wrap; overflow-wrap: anywhere; }
+.step-focus .btn-retry-explain { color: var(--text-primary); background: var(--bg-muted); }
+.step-focus .focus-actions {
+  border-top: 1px solid var(--border-color);
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+.step-focus .step-feedback-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.step-focus .fb-btn { min-height: 44px; font-size: 15px; }
+body.read-theme-dark .step-focus {
+  --text-primary: #eff6ff;
+  --text-secondary: #cbd5e1;
+  --border-color: #334155;
+  --brand: #93c5fd;
+  --bg-card: #111c31;
+  --bg-muted: #263751;
+  --fb-lost-bg: #392926;
+  --fb-lost-text: #fdba74;
+  --fb-lost-border: #915431;
+  --fb-confused-bg: #2d264f;
+  --fb-confused-text: #ddd6fe;
+  --fb-confused-border: #7054aa;
+  --fb-understood-bg: #113833;
+  --fb-understood-text: #a7f3d0;
+  --fb-understood-border: #23695c;
+  --danger-text: #fda4af;
+}
+body.read-theme-dark .step-focus .fb-btn[data-level="mastered"] {
+  background: #2563eb;
+  border-color: #3b82f6;
+}
+@media (max-width: 580px) {
+  dialog.step-focus {
+    height: 95vh;
+    height: 95dvh;
+    max-height: 95dvh;
+    width: 96vw;
+    border-radius: 18px;
+  }
+  .step-focus .focus-header { padding-block: 10px; }
+  .step-focus .focus-header h2 { font-size: 16px; }
+  .step-focus .focus-scroll { flex: 1; padding-block: 16px; scrollbar-gutter: auto; }
+  .step-focus .step-explain { padding: 14px 12px; }
+  .step-focus .step-feedback-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #solutionRoot .step-card .step-feedback-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 440px) {
+  dialog.step-focus { max-height: 98dvh; }
+  .step-focus .focus-header, .step-focus .focus-actions { padding-block: 5px; }
+  .step-focus .fb-btn { min-height: 34px; font-size: 13px; }
+}

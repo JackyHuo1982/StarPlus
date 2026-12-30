@@ -1,0 +1,8 @@
+{
+  "pages": ["pages/study/index"],
+  "window": {
+    "navigationBarTitleText": "星奕解题",
+    "navigationBarBackgroundColor": "#105746",
+    "navigationBarTextStyle": "white"
+  }
+}

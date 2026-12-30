@@ -1,0 +1,46 @@
+/* 独立小问共用一个导航，未选中的已读卡片保留节点和讲解状态。 */
+#stepsList { scroll-margin-top: 88px; min-width: 0; }
+#stepsList .subq-group[hidden] { display: none !important; }
+#stepsList .subq-nav-btn { min-height: 40px; flex-wrap: wrap; text-align: left; }
+#solutionRoot #stepsList .subq-nav-btn[aria-pressed="true"] {
+  color: #fff;
+  background: #3153c9;
+  border-color: #3153c9;
+}
+#solutionRoot #stepsList .subq-nav-btn[aria-pressed="true"] .subq-nav-count {
+  color: #fff;
+  background: rgb(255 255 255 / 16%);
+}
+#stepsList .subq-group-title-wrap { flex-wrap: wrap; }
+#stepsList .subq-badge { overflow-wrap: anywhere; }
+#stepsList .step-continue { text-align: center; font-size: 14px; color: var(--text-secondary); }
+#stepsList .step-card { scroll-margin-block: 90px 112px; }
+#stepsList .step-mastered .step-status-pill { background: #e4f7ef; color: #07674d; }
+body.read-theme-dark #stepsList .step-mastered .step-status-pill { background: #15413e; color: #94f1cf; }
+@media (max-width: 640px) {
+  #stepsList .subq-group, #stepsList .subq-group.subq-child {
+    min-width: 0;
+    margin-left: 0;
+    padding: 8px;
+    border-left-width: 2px;
+  }
+  #stepsList .subq-nav { padding: 6px; gap: 6px; }
+  #stepsList .subq-nav-btn { min-height: 44px; padding-inline: 10px; }
+  #stepsList .subq-steps-list .step-card { padding-inline: 10px; min-width: 0; }
+}
+
+#stepsList .subq-group { --primary: #3153c9; }
+#stepsList .subq-group .subq-count { color: #526078; }
+body.read-theme-dark #stepsList .subq-group .subq-count { color: #cbd5e1; }
+#stepsList .step-card:not(.step-mastered) .step-status-pill.frozen {
+  color: #3153a4; background: #ecf2ff;
+}
+#stepsList .step-mastered .step-feedback-badge.mastered { display: none; }
+@media (max-width: 800px) {
+  #stepsList { scroll-margin-top: 108px; }
+  #stepsList .step-card { scroll-margin-block: 110px 145px; }
+  #stepsList .step-feedback { margin-right: 38px; }
+  #stepsList .step-continue { padding-right: 42px; }
+  #stepsList .subq-nav { padding-right: 40px; }
+  #stepsList .subq-nav-btn { white-space: normal; overflow-wrap: anywhere; }
+}

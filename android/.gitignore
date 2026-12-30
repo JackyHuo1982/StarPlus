@@ -1,0 +1,12 @@
+/build/
+/release/
+/tools/*
+!/tools/package.json
+!/tools/package-lock.json
+*.spx
+*.apk
+*.p12
+*.password
+*.jks
+*.keystore
+__pycache__/

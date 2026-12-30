@@ -1,0 +1,156 @@
+/* Keep the photo queue in the topbar's normal flex layout at all sizes. */
+#phonePairDialog [hidden], #phoneInbox[hidden], #btnPairPhone[hidden] { display:none !important }
+.topbar-actions #phoneInbox {
+  position:static;
+  flex:none;
+  white-space:nowrap;
+  gap:7px;
+  color:#dce9ff;
+  font-variant-numeric:tabular-nums;
+}
+#phoneInbox::before, #phoneStatus::before {
+  content:"";
+  display:inline-block;
+  width:7px;
+  height:7px;
+  flex:none;
+  border-radius:50%;
+  background:#ffcb79;
+  box-shadow:0 0 0 3px #ffcb7917;
+}
+#phoneInbox.pair-online::before, #phoneStatus.pair-online::before {
+  background:#4ee8be;
+  box-shadow:0 0 0 3px #4ee8be18;
+}
+.topbar-actions #phoneInbox.pair-pending {
+  color:#e6faff;
+  background:linear-gradient(120deg,#174bb18c,#036e9894);
+  border-color:#56ccff8c;
+}
+#phoneInbox.pair-pending::before {
+  background:#81e6ff;
+  box-shadow:0 0 8px #38bdf8;
+}
+@media(min-width:961px) and (max-width:1050px) {
+  .topbar-inner:has(#phoneInbox:not([hidden])) .nav-view-btn { padding-inline:7px }
+}
+@media(max-width:420px) {
+  .topbar-inner:has(#phoneInbox:not([hidden])) .topbar-actions { gap:4px }
+  .topbar-inner:has(#phoneInbox:not([hidden])) .topbar-actions .btn { padding-inline:6px }
+}
+@media(max-width:350px) {
+  .topbar-inner:has(#phoneInbox:not([hidden])) .topbar-actions { width:100%; justify-content:space-between }
+}
+
+#phonePairDialog {
+  box-sizing:border-box;
+  margin:auto;
+  width:min(406px,calc(100vw - 28px));
+  max-height:calc(100dvh - 28px);
+  padding:22px 24px 24px;
+  border:1px solid #74caff4d;
+  border-radius:20px;
+  background:radial-gradient(ellipse at 5% 0%,#0ea5e924,transparent 60%),linear-gradient(145deg,#111f38,#0c142b 74%,#141c38);
+  color:#f0f6ff;
+  box-shadow:0 28px 90px #020618a6,inset 0 1px 0 #ffffff0b;
+  text-align:center;
+  font:inherit;
+  color-scheme:dark;
+  overscroll-behavior:contain;
+}
+#phonePairDialog::backdrop {
+  background:#030a1baf;
+  backdrop-filter:blur(5px);
+}
+#phonePairDialog .pair-heading, #phonePairDialog .pair-actions {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+#phonePairDialog h2 {
+  margin:0;
+  font-size:19px;
+  font-weight:700;
+  text-align:left;
+}
+#phoneClose {
+  display:grid;
+  place-items:center;
+  background:#162442;
+  color:#cedaf0;
+  border:1px solid #91aece40;
+  border-radius:10px;
+  min-width:36px;
+  height:36px;
+  font:22px/1 system-ui,sans-serif;
+  cursor:pointer;
+}
+#phonePairDialog p {
+  margin:14px 0;
+  color:#c3d2eb;
+  font-size:14px;
+  line-height:1.75;
+}
+#phonePairDialog #phoneStatus {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#c9e6ff;
+  font-weight:600;
+  margin:18px auto 0;
+  font-size:15px;
+}
+#phonePairDialog #phoneStatus.pair-online { color:#7aefd2 }
+#phonePairDialog #phoneHint {
+  padding:12px 14px;
+  text-align:left;
+  border-radius:12px;
+  background:#6e9dff0d;
+  border:1px solid #8bbdff26;
+}
+#phonePairDialog #phoneHint.pair-preview-warning {
+  color:#ffe1ad;
+  border-color:#ffc16940;
+  background:#ffb04711;
+}
+#phonePairDialog #phoneError { color:#ffb8b8 }
+#phoneQr {
+  display:block;
+  margin:16px auto 12px;
+  width:min(246px,100%,42dvh);
+  height:auto;
+  border-radius:16px;
+  background:white;
+  image-rendering:pixelated;
+}
+#phoneExpiry { color:#8cdcff; font-size:14px; font-variant-numeric:tabular-nums }
+#phoneChoose { display:block; color:#c3d2eb; font-size:13px }
+#phoneAddress {
+  max-width:100%;
+  margin:4px;
+  padding:6px 8px;
+  background:#101c35;
+  color:#e0f2fe;
+  border:1px solid #87ccff55;
+  border-radius:8px;
+}
+#phonePairDialog .pair-actions { margin-top:20px; flex-wrap:wrap; justify-content:center }
+#phonePairDialog .btn { min-height:42px; flex:1 0 auto; border-radius:10px; font-size:14px }
+#phonePairDialog .btn-primary {
+  background:linear-gradient(120deg,#205be3,#028aca);
+  color:white;
+  border:1px solid #66cdff7d;
+  box-shadow:0 4px 16px #0b88ed33;
+  font-weight:600;
+}
+#phonePairDialog #phoneRevoke { color:#cbd9ee; background:#14223c; border:1px solid #92afcb4d }
+#phonePairDialog button:not(:disabled):hover { filter:brightness(1.14) }
+#phonePairDialog :focus-visible,#phoneInbox:focus-visible { outline:2px solid #7ddcff; outline-offset:2px }
+@media(max-height:640px),(max-width:380px) {
+  #phonePairDialog { padding:14px 16px 16px }
+  #phonePairDialog h2 { font-size:17px }
+  #phonePairDialog #phoneStatus { margin-top:8px }
+  #phoneQr { margin-block:10px; width:min(100%,clamp(174px,36dvh,224px)) }
+  #phonePairDialog .pair-actions { margin-top:12px }
+}

@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "katex": "^0.19.1",
+    "modern-screenshot": "^4.7.0",
+    "smiles-drawer": "^2.4.2"
+  }
+}

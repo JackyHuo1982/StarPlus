@@ -1,0 +1,12 @@
+*.key
+*.p12
+*.spx
+*.apk
+*.exe
+*.dump
+.env
+__pycache__/
+pgdata/
+media/
+*.password
+*.local.txt

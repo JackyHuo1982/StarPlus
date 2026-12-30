@@ -1,0 +1,4 @@
+cryptography==51.0.1
+psycopg[binary,pool]==3.3.10
+haystack-ai==3.6.0
+pgvector-haystack==9.0.0

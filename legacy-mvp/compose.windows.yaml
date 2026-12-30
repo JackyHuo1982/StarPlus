@@ -1,0 +1,33 @@
+name: starplus10-windows
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: starplus
+      POSTGRES_PASSWORD_FILE: /run/admin/password
+    ports:
+      - "127.0.0.1:55435:5432"
+    volumes:
+      - desktop_pg:/var/lib/postgresql/data
+      - ./data/windows-pg/admin.password:/run/admin/password:ro
+      - ./data/windows-pg/app.password:/run/app/password:ro
+      - ./infra/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d starplus"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server","/run/starplus/redis.conf"]
+    ports:
+      - "127.0.0.1:56385:6379"
+    volumes:
+      - desktop_cache:/data
+      - ./data/windows-pg/redis.conf:/run/starplus/redis.conf:ro
+volumes:
+  desktop_pg:
+  desktop_cache:
+

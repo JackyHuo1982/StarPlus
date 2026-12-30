@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星奕解题 · 拍照解题</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/vendor/katex.min.css">
+<link rel="stylesheet" href="/static/student.css">
+<link rel="stylesheet" href="/static/interface.css"></head>
+<body>
+<header><div class="bar"><a class="brand" href="/">星奕解题</a>
+<nav aria-label="主导航">
+<button data-tab="home" aria-current="page" class="active"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l2-3h4l2 3h3a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg>拍照解题</button>
+<button data-tab="bank"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>题库</button><button data-tab="stars"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3Q11 11 19 12Q11 13 10 21Q9 13 1 12Q9 11 10 3ZM19 2v6m-3-3h6"/></svg>考点星空</button><button data-tab="graph"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0m14 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0M10 8l-4 7m8-7 4 7M8 18h8"/></svg>知识星河</button>
+<button data-tab="book"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 17h16M10 3v9l3-2 3 2V3"/></svg>错题本</button>
+</nav><div id="account"></div></div></header>
+<main>
+<section id="home">
+<div class="lead"><div><h1>拍照解题<svg aria-hidden="true" viewBox="0 0 34 34"><path fill="#5b72f8" d="M13 7Q14 19 25 20Q14 21 13 33Q12 21 1 20Q12 19 13 7"/><path fill="#ffb02e" d="M26 0Q27 7 33 8Q27 9 26 16Q25 9 19 8Q25 7 26 0"/></svg></h1></div>
+<div class="filters"><select aria-label="年级" id="grade"></select><select aria-label="学科" id="subject"></select></div></div>
+<div class="layout"><section class="card work">
+<div class="heading"><h2>上传题目</h2><button id="clear" class="text"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>清空</button></div>
+<label class="drop" id="drop"><input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+<img hidden id="preview" alt="选中的题目"><span id="photoLabel">
+<img class="snap" src="/static/snap.svg" alt="">
+<strong>拍照或选择图片</strong><small id="dropHelp">也可以拖放或粘贴图片</small></span></label>
+<label class="quiet camera">使用后置摄像头拍题<input id="camera" type="file" capture="environment" accept="image/*"></label>
+<div id="pickTools"><small id="uploadInfo">每次上传一道题</small><button class="text" id="reviewFirst" aria-pressed="false">先裁剪或校对</button></div>
+<div id="photoTools" hidden>
+<button class="primary" id="usePhotoMatch" hidden>题库有这张原图 · 使用题干</button>
+<div class="heading"><button class="text" id="crop">裁剪图片</button><button class="text" id="manual" hidden>手动输入</button><button class="text" id="removePhoto">移除图片</button></div>
+<small id="photoNote"></small><div id="readNote" role="status"></div><div id="figures"></div>
+</div>
+<div id="entry" hidden>
+<label for="stem">校对题干</label>
+<textarea rows="3" id="stem" class="math" maxlength="4000" placeholder="输入题目，或校对识别结果"></textarea>
+<div id="typeset" hidden></div>
+<div id="bankMedia"></div>
+</div>
+<div class="entryActions">
+<button id="start" class="primary full">开始解题　→</button>
+<button class="quiet full" id="recognize" hidden>识别并校对题目</button>
+</div>
+</section>
+<aside id="samplePanel" hidden><section class="sample"><div class="heading"><span>例题解析</span><button class="text" id="change"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>换一题</button></div>
+<div class="paper"><div id="sampleLabel" class="scribble"></div><div id="example"></div><div id="sampleMedia"></div></div>
+<button id="use" class="lime full">查看解答　↗</button></section>
+<button id="explore" class="quiet full"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM8 4h4v16H8zM14 5l4-1 4 15-4 1z"/></svg>浏览题库　→</button>
+</aside></div></section>
+
+<section id="practice" hidden>
+<div class="lead"><button id="back" class="quiet">← 修改题目</button>
+<div class="bank-actions"><button id="save" class="quiet">＋ 加入错题本</button>
+<button id="savePersonal" class="primary" hidden>＋ 加入我的题库</button>
+<button id="submitPublic" class="text" hidden>投稿公共题库</button></div></div>
+<div class="layout"><section class="card work">
+<div id="original"></div>
+<ol id="stages" aria-label="解题进度" hidden><li>读取题目</li><li>匹配考点</li><li>生成解答</li></ol>
+<div class="kicker" id="topic"></div><h1 class="equation" id="problem"></h1>
+<button id="proofread" class="text" hidden>校对题目并重新解答 →</button>
+<div id="log" aria-live="polite"></div>
+<div class="heading" id="busy" hidden>
+<span class="starlight" aria-hidden="true"><i></i><i></i><i></i></span>
+<span id="busyLabel" role="status">正在解题…</span><button class="text" id="stop">停止</button></div>
+<div id="askArea" hidden>
+<label id="partTarget" hidden>选择小问<select id="partSelect"></select></label>
+<label for="questionInput">还有疑问？</label>
+<textarea rows="2" id="questionInput" maxlength="1000" placeholder="例如，第二步为什么可以这样变形？"></textarea>
+<div class="row actions">
+<button class="primary" id="followup">追问</button>
+<button class="quiet" id="alternative">换种解法</button>
+<button class="quiet" id="retake" type="button">再拍一张</button>
+</div>
+</div>
+<p class="sub" id="disclaimer"></p>
+<label id="posterOption" class="check" hidden><input id="posterImage" type="checkbox">长图包含题图</label>
+<label id="posterMethod" hidden>长图解法<select id="posterSolution"></select></label>
+<div class="row"><button id="poster" class="text" disabled>保存学习长图 ↓</button><button id="feedback" class="text" disabled>反馈问题</button></div>
+</section><aside>
+<div id="pointStatus" role="status" hidden><span class="starlight" aria-hidden="true"><i></i><i></i><i></i></span><span id="pointMessage"></span></div>
+<section class="card" id="knowledge" hidden><h2>相关考点</h2><div id="points"></div></section>
+<section class="card" id="related" hidden>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6c3-1 6-.5 9 1.5V21c-3-2-6-2.5-9-1.5zM12 21c3-2 6-2.5 9-1.5V11"/><path d="M18 1c.4 3.4 1.6 4.6 5 5-3.4.4-4.6 1.6-5 5-.4-3.4-1.6-4.6-5-5 3.4-.4 4.6-1.6 5-5Z" fill="currentColor" stroke="none"/></svg>举一反三</h2>
+<div id="variants"></div>
+</section>
+<section class="card" id="reflection"><label for="diagnosis">错因笔记</label><textarea id="diagnosis" maxlength="180" rows="2" placeholder="例如，忘记给括号里的每一项乘上系数"></textarea>
+<div id="diagnosisAdvice" hidden><p id="adviceText"></p><button id="useAdvice" class="quiet">记入错因笔记</button></div>
+<small>点击上方的错题本按钮保存笔记。</small></section>
+</aside></div></section>
+
+<section id="library" hidden><div class="lead"><div><h1>错题本</h1></div><button class="primary" id="add">去拍题</button></div>
+<input type="search" id="filter" placeholder="搜索学科、题干或错因笔记" aria-label="搜索错题"><div id="list" class="card"></div></section>
+
+<section id="bank" hidden><div class="lead"><h1>题库</h1>
+<div class="bank-tabs" role="group" aria-label="选择题库">
+<button id="publicTab" aria-pressed="true" aria-controls="publicShelf">公共题库</button>
+<button id="personalTab" aria-pressed="false" aria-controls="myShelf">我的题库</button>
+</div></div>
+<div id="publicShelf">
+<form class="filters" id="query"><select id="bankSubject" aria-label="筛选学科"></select><select id="bankGrade" aria-label="筛选年级"></select><input type="search" id="keyword" maxlength="80" placeholder="题干关键词" aria-label="题干关键词"><button class="primary">搜索</button></form>
+<button class="text" id="scope" hidden></button>
+<div id="results" class="card"></div><div class="lead"><button class="quiet" id="prev">上一页</button><small id="page"></small><button class="quiet" id="nextPage">下一页</button></div>
+</div>
+<div id="myShelf" hidden>
+<p id="guestBank" class="sub" hidden>本机访客共用此题库。登录后，题目按账号保存。</p>
+<div id="myList">
+<form id="mySearch" class="row"><input type="search" id="myKeyword" maxlength="80" placeholder="搜索已保存的题目" aria-label="搜索我的题库"><button class="primary">搜索</button></form>
+<div class="card" id="myResults" aria-live="polite"></div>
+<div class="lead"><button class="quiet" id="myPrev">上一页</button><small id="myPage"></small><button class="quiet" id="myNext">下一页</button></div>
+</div>
+<section id="myDetail" class="card" hidden>
+<div class="bank-actions"><button id="myBack" class="text">← 返回我的题库</button><button id="detailSubmit" class="quiet">投稿公共题库</button></div>
+<div id="myContent"></div>
+</section>
+</div>
+</section>
+<section id="stars" hidden>
+<div class="lead"><h1>考点星空</h1><button class="text" id="starReset">全部考点</button></div>
+<div class="filters" id="starFilters">
+<input type="search" id="starQuery" aria-label="搜索考点" placeholder="搜索考点名称、主题或章节" maxlength="100">
+<select id="starGrade" aria-label="考点年级"><option value="">全部年级</option></select>
+</div>
+<div id="starSky" role="group" aria-label="按学科筛选考点"></div>
+<div class="lead"><h2 id="starTitle">全部考点</h2><small id="starCount" role="status"></small></div>
+<div id="starList"></div>
+<div id="starPager" class="lead" hidden><button class="quiet" id="starPrev">上一页</button><small id="starPage"></small><button class="quiet" id="starNext">下一页</button></div>
+</section>
+<section id="graph" hidden><div class="lead"><div><h1>知识星河</h1></div><select id="graphSubject" aria-label="知识星河学科"></select></div>
+<div class="layout"><section class="card"><div id="path"></div><div id="concepts"></div></section>
+<aside class="card"><h2>知识点索引</h2><input id="findNode" type="search" placeholder="输入知识点名称" aria-label="查找知识点"><div id="nodes"></div></aside></div></section>
+<footer><span>星奕解题 1.0</span><small>题图、题干和追问会发送至已配置的解题服务，题干也用于匹配考点。</small><a href="/admin">管理后台 ↗</a></footer>
+</main>
+<dialog id="submitDialog" aria-labelledby="submitTitle">
+<h2 id="submitTitle">投稿公共题库</h2>
+<p id="submitNote"></p>
+<p>管理员可查看原图、配图、题干和解答。题干将发送给向量模型查重。通过审核后，其他学生可以查看题干、考点和解答。题图仅在审核选用后公开，可能包含原图。请确认你有权分享，且题干和图片不含个人信息。</p>
+<div class="bank-actions"><button id="cancelSubmit" class="quiet" autofocus>取消</button>
+<button id="confirmSubmit" class="primary">同意分享并投稿</button></div>
+</dialog>
+<dialog id="photoDialog"><div class="heading"><h2>题目图片</h2><button id="closePhoto" class="text">关闭</button></div>
+<p class="sub" id="cropHelp">拖动框选要解答的题目，保留图表和选项。</p><canvas id="cropCanvas"></canvas><button id="applyCrop" class="primary full" disabled>使用选中区域</button></dialog>
+<dialog id="posterDialog"><div class="heading"><h2>学习长图</h2><button class="text" id="closePoster">关闭</button></div>
+<p class="sub">可长按下方图片保存，或使用浏览器下载。</p>
+<img alt="学习长图预览" id="posterPreview"><a id="posterLink" class="primary full" download="星奕解题-学习笔记.png">下载 PNG</a></dialog>
+<dialog id="feedbackDialog"><h2>反馈问题</h2>
+<label for="category">问题类型</label><select id="category"><option>题干错误</option><option>考点错误</option><option value="提示错误">解答错误</option><option>其他</option></select>
+<label for="note">补充说明（选填）</label><textarea rows="3" id="note" maxlength="300" placeholder="请勿填写个人信息"></textarea>
+<div class="row actions"><button id="send" class="primary">提交反馈</button><button class="text" id="cancel">取消</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/static/common.js"></script><script src="/static/account.js"></script>
+<script src="/static/vendor/katex.min.js"></script><script src="/static/vendor/mhchem.min.js"></script>
+<script src="/static/vendor/smiles-drawer.min.js"></script><script src="/static/vendor/purify.min.js"></script>
+<script src="/static/vendor/modern-screenshot.js"></script>
+<script src="/static/render.js"></script><script src="/static/steps.js"></script><script src="/static/student.js"></script></body></html>

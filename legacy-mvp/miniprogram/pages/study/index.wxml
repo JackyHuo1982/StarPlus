@@ -1,0 +1,5 @@
+<web-view wx:if="{{url}}" src="{{url}}" binderror="onError"></web-view>
+<view wx:else class="empty">
+  <text>星奕解题</text><view>{{message}}</view>
+  <button wx:if="{{retry}}" bindtap="openStudent">重新加载</button>
+</view>

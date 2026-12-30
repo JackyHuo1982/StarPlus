@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#070f23">
+  <title>星奕辅导 · 手机拍照</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/starplus-logo.svg">
+  <link rel="stylesheet" href="/css/phone.css?v=style107">
+  <script type="module" src="/js/phone.js?v=style107"></script>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <img src="/assets/starplus-logo.svg" alt="" width="36" height="36">
+      <strong>星奕辅导<small>StarPlus V1.0</small></strong>
+      <span id="connection" role="status">正在配对</span>
+    </div>
+  </header>
+  <main>
+    <section aria-labelledby="title">
+      <h1 id="title">手机拍照，电脑辅导</h1>
+      <p id="hint" aria-live="polite">请保持手机与电脑连接同一 Wi-Fi。</p>
+      <div id="actions" hidden>
+        <fieldset>
+          <legend>拍摄方式</legend>
+          <label><input type="radio" name="mode" value="auto" checked><span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m6 0h4a1 1 0 0 0 1-1v-4M2 12h20"/></svg>
+            自动识别</span></label>
+          <label><input type="radio" name="mode" value="paper"><span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zm9 0v5h5M9 12h6m-6 4h5"/></svg>
+            整张试卷</span></label>
+        </fieldset>
+        <button type="button" id="shoot">
+          <svg viewBox="0 0 230 110" aria-hidden="true">
+            <path d="M25 22h180M25 55h180M25 88h180M40 8v94m30-94v94m30-94v94m30-94v94m30-94v94m30-94v94" opacity=".12"/>
+            <path d="M61 29V17h14m80 0h14v12m0 52v12h-14m-80 0H61V81" stroke-width="3" stroke="#a7f4ff"/>
+            <g stroke-width="3">
+              <path d="M83 43q0-6 6-6h9l6-9h22l6 9h9q6 0 6 6v29q0 6-6 6H89q-6 0-6-6Z" fill="#efffff" fill-opacity=".16"/>
+              <circle cx="115" cy="56" r="13"/><path d="M137 45h1"/>
+            </g>
+            <path d="M190 14q2 10 11 11-9 2-11 11-2-9-11-11 9-1 11-11Z" fill="#fff"/>
+            <circle cx="40" cy="77" r="3" fill="#b6eeff" stroke="none"/>
+          </svg>
+          <strong id="shootLabel">拍照</strong>
+          <span>拍好后自动发送到电脑</span>
+        </button>
+        <button type="button" id="album">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-4 3 2 5-6 4 5"/>
+          </svg>
+          从相册选择
+        </button>
+        <input type="file" accept="image/*" capture="environment" id="cameraFile" hidden>
+        <input type="file" accept="image/*" multiple id="albumFile" hidden>
+        <div id="progress" role="status"></div>
+        <p id="notice" role="alert"></p>
+        <a href="/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zm4 3v5q6 5 12 0v-5m4-3v7"/></svg>
+          打开星奕辅导学生端
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+        </a>
+      </div>
+      <div id="rescan" hidden>
+        <svg viewBox="0 0 72 60" aria-hidden="true">
+          <rect x="3" y="3" width="66" height="44" rx="5"/><path d="M36 47v10m-12 0h24"/>
+          <path stroke-width="3" d="M24 13h8v8h-8zm16 0h8v8h-8zM24 29h8v8h-8zm16 0h8m-8 8h1m7 0h1"/>
+        </svg>
+        <h2>重新扫码配对</h2>
+        <ol><li>在电脑首页点击「手机拍照」，打开二维码。</li><li>让手机和电脑连上同一家庭网络，用手机扫描新的二维码。</li></ol>
+      </div>
+      <button type="button" id="retry" hidden>重新连接</button>
+      <noscript>请使用支持 JavaScript 的手机浏览器重新扫码。</noscript>
+    </section>
+  </main>
+</body>
+</html>

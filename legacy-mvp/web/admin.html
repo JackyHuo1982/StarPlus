@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星奕解题 · 管理后台</title><link rel="stylesheet" href="/static/app.css"><link rel="stylesheet" href="/static/catalog.css"><link rel="stylesheet" href="/static/interface.css"></head>
+<body class="manage"><header><div class="bar"><a class="brand" href="/">星奕解题</a><span class="user">管理后台</span><nav id="tabs" hidden><button class="active" aria-current="page" data-tab="models">模型配置</button><button data-tab="prompts">Prompt 优化</button><button data-tab="points">公共考点</button><button data-tab="bank">题库</button><button data-tab="knowledge">知识图谱</button><button data-tab="users">用户管理</button><button data-tab="monitor">并发监控</button></nav><a href="/">学生端 ↗</a><button id="exit" class="text" hidden>退出</button></div></header>
+<main><form id="login" class="card login"><div class="kicker">星奕解题　/　管理后台</div><h1>后台登录</h1><label for="code">管理码或题库编辑码</label><input type="password" id="code" autocomplete="current-password" required><p class="sub">管理员可在启动窗口或 mvp\data\admin.key 中查看管理码。使用题库编辑码登录后仅开放题库。</p><button class="primary full">进入后台　→</button></form>
+<div id="dashboard" hidden>
+<section id="models"><div class="lead"><div><div class="kicker">系统设置　/　01</div><h1>模型配置</h1></div><button class="primary" id="newModel">＋ 添加模型</button></div>
+<div class="card"><h2>任务分配</h2><p class="sub">支持 OpenAI 兼容的 Chat Completions 接口。图片识别须选择支持图片输入的模型。</p>
+<div class="pair"><label>图片识别<select id="vision"></select></label><label>文字解题<select id="coach"></select></label><label>图文解题<select id="diagram"></select></label><label>向量检索<select id="embedding"></select></label></div>
+<div class="pair"><label>单步讲解 · 深度拆解<select id="explain_deep"></select></label><label>单步讲解 · 关键点拨<select id="explain_hint"></select></label></div>
+<p class="sub">单步讲解可分别绑定文字模型，含图时统一使用图文解题模型。向量模型需支持 /embeddings，仅同步公开题目和考点。学生首次同意智能解题后，系统会按需调用识别、解题和检索服务。模型调用可能产生费用。</p>
+<button id="apply" class="primary">保存分配</button></div>
+<div class="heading gap"><h2>模型列表</h2><small>密钥在本机加密保存</small></div><div class="card" id="modelList"></div></section>
+<section id="prompts" hidden><div class="lead"><div><div class="kicker">解题策略　/　02</div><h1>Prompt 优化</h1></div><select id="kind" aria-label="提示词用途"><option value="solve">拍照解题</option><option value="vision">图片识别</option><option value="explain_deep">单步讲解 · 深度拆解</option><option value="explain_hint">单步讲解 · 关键点拨</option></select></div>
+<div class="layout"><div class="card"><div class="heading"><h2>编辑草稿</h2><span id="ver" class="badge"></span></div>
+<textarea aria-label="提示词草稿" id="draft" rows="8" maxlength="4000"></textarea>
+<div class="row"><button class="quiet" id="improve">规则优化</button><button class="quiet" id="optimize">模型优化</button><button class="text" id="undo">恢复已发布内容</button></div>
+<p class="sub" id="advice">规则优化在本机完成。模型优化会将草稿发送至已分配的解题模型。</p>
+<label for="testInput">测试材料</label><input id="testInput" maxlength="4000">
+<label id="comparePhoto" hidden>试跑题图（可选，最大 4 MB）<input id="testPhoto" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<p id="sampleTip" class="sub"></p><button class="quiet" id="compare">对比试跑</button>
+<div id="assessment" class="row"><label>评审模型<select id="judge"></select></label><button class="quiet" id="assess">试跑并评分</button></div>
+<div id="result"></div>
+<label>发布评测说明（选填）<textarea id="publishEvidence" rows="2" maxlength="500" placeholder="记录评测依据或人工复核结论，最多 500 字"></textarea></label>
+<div class="actions row"><button id="saveDraft" class="quiet">保存草稿</button><button id="publish" class="primary">发布新版</button></div></div>
+<aside class="card"><details id="ruleTester"><summary>预览解题提示词与命中插件</summary>
+<p class="sub">预览首次解题时的模型、插件和消息。勾选配图时以占位符表示图片，预览不会调用模型。</p>
+<div class="pair"><label>学科<select id="ruleSubject"></select></label>
+<label>学段<select id="ruleStage"><option value="primary">小学</option><option value="junior_high" selected>初中</option><option value="high_school">高中</option></select></label>
+<label>题型<select id="ruleType"></select></label>
+<label class="check"><input type="checkbox" id="ruleDiagram">包含配图</label></div>
+<label>题干<textarea id="ruleStem" rows="2" maxlength="4000"></textarea></label>
+<div class="row"><button id="rulePreview" class="quiet">预览已发布规则</button>
+<button id="draftPreview" class="quiet">预览当前草稿</button></div>
+<div id="compiled" aria-live="polite"></div></details>
+<h2>版本记录</h2><p class="sub">回滚后将替换当前草稿和生效版本。</p><div id="history"></div></aside></div></section>
+<section id="points" hidden><div class="lead"><div><div class="kicker">题目与知识　/　03</div><h1>公共考点</h1></div><button class="primary" id="newPoint">＋ 新增考点</button></div>
+<div class="card"><div class="heading"><input type="search" id="search" placeholder="搜索名称、编码或适用步骤" aria-label="搜索考点"><small id="number"></small></div><div class="filters"><select id="pointFilter" aria-label="考点学科"></select><select id="chapterFilter" aria-label="考纲章节"></select></div><div id="pointList"></div></div></section>
+<section id="bank" hidden>
+<div class="lead"><div><div class="kicker">题目与知识　/　04</div><h1>题库</h1></div><div class="row"><button id="reviewInbox" class="quiet">学生投稿</button><button id="newQuestion" class="primary">＋ 新增题目</button></div></div>
+<div class="card"><div class="heading row"><h2 id="questionCount">全部题目</h2><div class="row"><button id="refreshBank" class="text">刷新题库</button><button id="importBtn" class="quiet">导入草稿</button><input type="file" accept=".json" id="importFile" hidden><button class="text" id="exportBtn">导出筛选结果</button></div></div>
+<div class="filters"><input id="bankSearch" type="search" placeholder="搜索题干、题型或考点编码" aria-label="搜索题目"><select id="bankSubject" aria-label="题库学科"></select><select id="bankGrade" aria-label="题库年级"></select><select id="bankStatus" aria-label="发布状态"><option value="">全部状态</option><option>已发布</option><option>有修订草稿</option><option>草稿</option></select></div>
+<small class="sub"><button id="exampleBtn" class="text">下载 JSON 示例</button>每次最多导入 500 题、2 MB，遇到重复题会取消整批导入。本机配图地址仅在原题库有效。</small>
+<div id="questionList"></div><div class="row" id="paging"></div></div>
+</section>
+<section id="knowledge" hidden>
+<div class="lead"><div><div class="kicker">题目与知识　/　05</div><h1>知识图谱</h1></div><button id="newNode" class="primary">＋ 新增知识点</button></div>
+<div class="layout">
+<div class="card"><div class="heading"><h2>知识路径</h2><select id="graphSubject" aria-label="图谱学科"></select></div>
+<select id="focusNode" aria-label="当前知识点"></select><div id="pathView"></div></div>
+<aside class="card"><h2>维护关系</h2><form id="edgeForm"><label>起点<select id="fromNode" required></select></label><label>关系<select id="edgeType"><option value="prerequisite">是下方知识点的前置</option><option value="related">与下方知识点双向关联</option></select></label><label>终点<select id="toNode" required></select></label>
+<p class="sub">前置关系不能形成循环。图中最多展示三层前置知识。</p><button class="quiet full">添加关系</button></form><div id="edgeList"></div></aside></div>
+<details class="card gap"><summary>从教材片段提取候选关系</summary>
+<label>当前学科的授权教材片段<textarea id="passage" rows="4" maxlength="4000"></textarea></label>
+<p class="sub">解题模型会收到片段和最多 30 个本学科的知识点名称与年级。请移除个人信息。候选关系需要逐条确认才会写入图谱。</p>
+<button id="extractEdges" class="quiet">提取关系</button><div id="proposals" aria-live="polite"></div></details></section>
+<section id="users" hidden></section>
+<section id="monitor" hidden>
+<div class="lead"><div><div class="kicker">运行状态　/　07</div><h1>并发监控</h1></div><button id="reloadLoad" class="quiet">立即刷新</button></div>
+<p id="loadStatus" class="sub" role="status"></p>
+<div id="loadCards"></div>
+<div class="heading gap"><h2>模型负载</h2><small>当前使用量 / 上限</small></div>
+<div id="loadModels"></div>
+<p class="sub">请求数与预留 Token 为近 60 秒统计。错误、重试及拒绝为模型调度计数，可能与解题失败数不同。</p>
+<div class="heading gap"><h2>单题全过程</h2><button class="quiet" id="traceRefresh">刷新记录</button></div>
+<form id="traceLookup"><select id="traceRecent" aria-label="最近的解题记录"></select>
+<input id="traceKey" aria-label="解题 ID" placeholder="输入完整解题 ID" required maxlength="96" autocomplete="off"><button>查看详情</button></form>
+<p class="sub" id="traceState" role="status"></p>
+<article id="traceView" class="card" hidden></article>
+</section>
+</div></main>
+<dialog id="reviewDialog" aria-labelledby="reviewHeading">
+<div class="heading row"><h2 id="reviewHeading">学生投稿</h2><button id="reviewClose" class="quiet">关闭</button></div>
+<div id="reviewList"><select aria-label="投稿状态" id="reviewStatus"></select><div id="reviewRows"></div><div class="row" id="reviewPages"></div></div>
+<div id="reviewDetail" hidden></div>
+<p role="alert" class="error" id="reviewError"></p></dialog>
+<dialog id="questionDialog"><form id="questionForm">
+<div class="heading"><h2 id="questionTitle">新增题目</h2><button type="button" class="text close">取消</button></div>
+<div class="pair triple"><label>学科<select id="qSubject"></select></label><label>年级<select id="qGrade"></select></label><label>难度<select id="difficulty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+<div class="pair"><label>题型<input id="qType" required maxlength="32"></label><label>素材来源及使用授权<input id="qSource" placeholder="例如　教研组自编" maxlength="160"></label></div>
+<label>题干（可用 Markdown、LaTeX）<textarea id="qStem" rows="3" required maxlength="4000"></textarea></label>
+<label>外部配图（每行一个 HTTPS 链接）<textarea id="qMedia" rows="1" maxlength="5005"></textarea></label>
+<div class="row"><button type="button" class="quiet" id="chooseMedia">＋ 选择本机配图</button><input id="qImages" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden><small>最多 5 张，保存时上传。请先遮挡个人信息。</small></div>
+<div id="qPreview"></div>
+<div id="qParts" hidden></div>
+<label>参考答案<textarea id="qAnswer" rows="2" maxlength="2000"></textarea></label>
+<label hidden id="qIdeaLabel">解题思路<textarea id="qIdea" rows="2"></textarea></label>
+<label><span id="qSolutionTitle">解析</span><textarea id="qSolution" rows="3" maxlength="6000"></textarea></label>
+<label hidden id="qPitfallsLabel">易错点（空行分隔）<textarea id="qPitfalls" rows="3"></textarea></label>
+<div class="row"><h3>关联考点</h3><button type="button" class="quiet" id="findTags">查重与召回</button><button type="button" class="text" id="aiTags">模型精选</button></div>
+<div id="suggestions" aria-live="polite"></div><div id="qCodes" class="choices"></div>
+<p class="sub">发布前请确认素材可公开使用，并核对答案、解析和考点。发布后学生可练习。</p>
+<div class="row"><button class="quiet" value="draft">保存草稿</button><button class="primary" value="publish">保存并发布</button></div><small class="error" role="alert"></small>
+</form></dialog>
+<dialog id="nodeDialog"><form id="nodeForm"><div class="heading"><h2>知识点信息</h2><button type="button" class="text close">取消</button></div>
+<div class="pair"><label>知识点编码<input required id="nodeCode" pattern="[A-Za-z0-9_\-]+" maxlength="64"></label><label>名称<input id="nodeName" required maxlength="80"></label><label>学科<select id="nodeSubject"></select></label><label>年级<select id="nodeGrade"></select></label></div>
+<h3>关联考点</h3><div id="nodeCodes" class="choices"></div><button class="primary full">保存知识点</button><small class="error" role="alert"></small></form></dialog>
+<dialog id="versionDialog"><div class="heading"><h2>发布记录</h2><button class="text close">关闭</button></div><div id="published"></div></dialog>
+<dialog id="modelDialog"><form id="modelForm"><div class="heading"><h2 id="modelTitle">添加模型</h2><button type="button" class="text close">取消</button></div>
+<label>显示名称<input id="modelName" required maxlength="60" placeholder="例如　千问 · 图片识别"></label>
+<label>接口根地址（Base URL）<input type="url" id="url" required placeholder="https://…/v1"></label>
+<small>自动追加 /chat/completions。更换地址请重新输入密钥。</small>
+<label>模型 ID<input id="modelID" required placeholder="例如 qwen3.5-flash"></label>
+<label>API 密钥<input id="key" type="password" autocomplete="new-password" placeholder="无密钥接口可留空"></label>
+<label class="check" id="clearLabel"><input type="checkbox" id="clearKey">清除原密钥</label>
+<div class="pair"><label>温度<input id="temp" type="number" min="0" max="1" step="0.01" value="0" required></label>
+<label>超时（秒）<input id="timeout" type="number" min="5" max="90" value="25" required></label></div>
+<div class="pair"><label>输出上限（Token）<input id="maxTokens" type="number" min="256" max="32768"></label>
+<label>识别输出格式<select id="visionFormat"><option value="auto">自动兼容</option><option value="json_schema">严格 JSON Schema</option><option value="json_object">JSON 对象</option><option value="prompt">提示词约束</option></select></label></div>
+<small>识别时温度固定为 0。自动兼容会在服务明确拒绝结构化输出时用提示词重试一次。</small>
+<button class="primary full">保存模型</button><small class="error" role="alert"></small></form></dialog>
+<dialog id="pointDialog"><form id="pointForm"><div class="heading"><h2 id="pointTitle">新增考点</h2><button type="button" class="text close">取消</button></div>
+<div class="pair"><label>考点编码<input id="pointCode" required maxlength="40" pattern="[A-Za-z0-9_\-]+" placeholder="M707"></label><label>适用步骤<input id="topic" list="topics" required maxlength="80"><datalist id="topics"></datalist></label></div>
+<div class="pair"><label>学科<select id="pointSubject"></select></label><label>年级<select id="pointGrade"></select></label><label>考纲版本<input id="syllabus" required maxlength="60"></label><label>章节<input id="chapter" maxlength="60"></label></div><label>考点名称<input id="pointName" maxlength="50" required></label>
+<label>通用提示<textarea id="tip" rows="3" maxlength="240" required></textarea></label>
+<label>易错点<textarea id="pitfall" rows="3" maxlength="240" required></textarea></label>
+<p class="sub">修订草稿不影响已发布的内容。发布后，学生下次获取提示时可见。</p>
+<div class="row"><button class="quiet" value="draft">保存草稿</button><button class="primary" value="publish">保存并发布</button></div><small class="error" role="alert"></small></form></dialog>
+<dialog id="promptDetail" aria-labelledby="promptHeading">
+  <div class="promptBar"><h2 id="promptHeading">提示词编排详情 · LLM 2</h2><button type="button" class="quiet" id="promptClose" autofocus>关闭</button></div>
+  <div class="promptBar"><select id="promptAttempt" aria-label="选择求解请求"></select><button class="quiet" type="button" id="promptCompare" aria-pressed="false">差异对比</button></div>
+  <div id="promptMeta"></div>
+  <div role="tablist" aria-label="提示词详情" id="promptTabs"></div>
+  <div role="tabpanel" tabindex="0" id="promptPanel"></div>
+  <div class="promptBar"><span role="status" id="promptStatus"></span>
+    <button type="button" class="quiet" id="promptDownload">下载 TXT</button>
+    <button type="button" class="primary" id="promptCopyAll">复制全部</button>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div><script src="/static/common.js"></script><script src="/static/admin.js"></script><script src="/static/catalog.js"></script><script src="/static/submissions.js"></script><script src="/static/users.js"></script><script src="/static/monitor.js"></script>
+<script src="/static/prompt-diff.js"></script><script src="/static/prompt-detail.js"></script><script src="/static/traces.js"></script></body></html>
+

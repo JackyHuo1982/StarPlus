@@ -1,0 +1,170 @@
+/* The editing tools share the student dashboard palette. Images stay white
+   and the solution area keeps the user's reading theme. */
+#solveWorkspace.with-paper :is(#paperPane, #paperInfo) {
+  color: #e6f2ff;
+  border: 1px solid #2a405e;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #102741, #0b152b 50%, #111d38);
+  box-shadow: 0 15px 44px #02081733;
+  padding: clamp(12px, 1.25vw, 20px);
+}
+#paperPane .paper-head strong, #paperInfo .paper-head strong {
+  color: #eff7ff;
+  font-weight: 650;
+}
+#paperPane .paper-head strong::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 1em;
+  border-radius: 5px;
+  margin-right: 9px;
+  vertical-align: -.12em;
+  background: linear-gradient(#5de1ff,#347fff);
+}
+#paperInfo .paper-head { background: #10213a; border-radius: 10px; }
+#paperHint { color: #bbd0e8; }
+#paperCrop { display:block; background: #fff; border-radius: 10px; margin-inline:auto; }
+#paperEditor .pe {
+  --pe-surface:#11213a;
+  --pe-soft:#182f50;
+  --pe-ink:#e8f3ff;
+  --pe-line:#324966;
+  --pe-muted:#adc4e2;
+  --pe-choice:#087aaf;
+  --pe-accent:#1665df;
+  background: transparent;
+  padding: 0;
+}
+#paperEditor { margin-top: 14px; }
+#paperPane .paper-head .btn, #paperBack, #paperEditor button {
+  color: #dbeaff;
+  border: 1px solid #344d6b;
+  background: #11213a;
+  border-radius: 10px;
+  box-shadow: none;
+  transition: border-color .15s, background-color .15s;
+}
+#paperEditor .pe-zoom button { border-color: transparent; background: transparent; }
+#paperEditor button:not(:disabled):hover, #paperPane .paper-head .btn:not(:disabled):hover, #paperBack:hover {
+  background: #1b3959; border-color: #5696cc; color:#fff;
+}
+#paperEditor button[aria-pressed=true] {
+  color:#c7f5ff;
+  background:#123c60;
+  border-color:#56c8ef;
+}
+#paperEditor .pe-list { margin-block: 8px 10px; }
+#paperEditor .pe-list [data-state=done] { color: #89ebc8; }
+#paperEditor .pe-list [data-state=error] { color: #ffb69e; }
+#paperEditor .pe-stage {
+  background: radial-gradient(#263e59 1px,transparent 1px) 0 0/16px 16px,#060f20;
+  box-shadow: inset 0 0 0 1px #293e5b;
+}
+#paperEditor .pe-box.pe-active { background: #08bcff14; }
+#paperEditor .pe-tools { margin-top:12px; gap:8px; }
+#paperEditor .pe-action button, #paperEditor .pe-list button[aria-pressed=true] {
+  background: linear-gradient(110deg,#1761dc,#0081bb);
+  color:#fff;
+  border-color:#3aafff;
+  box-shadow: 0 3px 14px #0176de30;
+}
+#paperEditor .pe-action button:hover:not(:disabled) { filter: brightness(1.1); }
+#paperEditor .pe-action span { color:#eaf4ff; font-size:16px; }
+#paperEditor .pe-note { margin:0; font-size:13px; color:#afc7e3; }
+#paperEditor .pe-selection {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:0;
+  margin-top:14px;
+  padding-top:14px;
+}
+#paperEditor [data-act=preview] {
+  margin:0;
+  border:0;
+  padding: 6px;
+  white-space:normal;
+  color:#b6e4ff;
+  background:#071325 !important;
+}
+#paperEditor [data-act=preview] canvas {
+  background: white;
+  border-radius:7px;
+  max-height: clamp(145px,36dvh,520px);
+}
+#paperEditor [data-act=preview] span {
+  position:static;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  background:none;
+  color:#97e5ff;
+  font-size:13px;
+  padding:9px 0 3px;
+}
+#paperEditor [data-act=preview]:hover span { color:#fff; }
+#paperEditor dialog { border:1px solid #375879; background:#10213a; color:#eff7ff; }
+#paperEditor dialog .pe-head { padding:12px 16px; }
+#paperEditor dialog::backdrop { background:#03091acc; }
+#paperEditor .pe-empty { display:none; }
+
+/* Keep the action and the preview inside the editor, so pointer, keyboard
+   and event delegation continue to use the same nodes on every screen. */
+@media (min-width:901px) {
+  #solveWorkspace.with-paper:not(.reading-paper):not(.hidden) {
+    display:block!important;
+  }
+  .with-paper:not(.reading-paper) #paperPane {
+    position:static; max-height:none; overflow:visible;
+  }
+  .with-paper:not(.reading-paper) #paperInfo { display:none; }
+  .with-paper:not(.reading-paper) #paperAnswer { margin-top:12px; }
+  .with-paper:not(.reading-paper) #paperEditor .pe {
+    display:grid;
+    grid-template-columns:minmax(0, 1.17fr) minmax(0, 1fr);
+    column-gap:clamp(16px,1.7vw,28px);
+  }
+  .with-paper:not(.reading-paper) .pe > :is(.pe-head,.pe-stage,.pe-list,.pe-tools,.pe-tip) {
+    grid-column:1;
+  }
+  .with-paper:not(.reading-paper) #paperEditor :is(.pe-selection,.pe-empty) {
+    margin:0;
+    align-self:stretch;
+    grid-column:2;
+    grid-row:1/6;
+    background:#0b172e;
+    border:1px solid #273e5f;
+    border-radius:16px;
+    padding:clamp(14px,1.45vw,22px);
+  }
+  .with-paper:not(.reading-paper) #paperEditor .pe-empty {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; gap:10px; color:#a7bfdf;
+  }
+  #paperEditor .pe-empty strong { font-size:18px; color:#eaf3ff; }
+  #paperEditor .pe-empty svg { color:#56d4ff; margin-bottom:4px; }
+  .with-paper:not(.reading-paper) #paperEditor .pe-stage {
+    height:clamp(238px,calc(100dvh - 385px),62dvh);
+  }
+  .with-paper:not(.reading-paper) #paperEditor [data-act=preview] {
+    flex:1; background:transparent !important;
+    padding:0;
+  }
+  .with-paper:not(.reading-paper) #paperEditor [data-act=preview] canvas {
+    max-height:clamp(195px,calc(100dvh - 390px),59dvh);
+  }
+}
+@media (max-width:900px) {
+  #paperEditor .pe-stage { height:clamp(204px,35svh,470px); }
+  #paperEditor .pe-tools { gap:5px; }
+  #paperEditor .pe-action { gap:6px; }
+  #paperEditor .pe-action button { padding-inline:12px; }
+  #paperEditor .pe-action span { font-size:14px; }
+  #paperPane .paper-head .btn { min-height:38px; }
+  #paperInfo .paper-head { top:0; padding:6px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #paperEditor button { transition:none; }
+}

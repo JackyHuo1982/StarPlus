@@ -1,0 +1,6 @@
+{
+  "description": "星奕解题 学生端",
+  "compileType": "miniprogram",
+  "projectname": "StarPlus",
+  "setting": {"urlCheck": true, "es6": true}
+}

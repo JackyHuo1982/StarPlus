@@ -1,0 +1,24 @@
+.xp{color:#e7efff;background:#0b1931;border:1px solid #314461;border-radius:20px;padding:0;width:min(92vw,920px);max-height:92dvh;overscroll-behavior:contain;scrollbar-color:#47668a #0b1931;font:15px/1.65 "Microsoft YaHei",sans-serif}
+.xp::backdrop{background:#01081ccb;backdrop-filter:blur(4px)}
+.xp header,.xp-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.xp header{padding:14px 20px;background:#102240}
+.xp header strong{font-size:19px;margin-right:auto}
+.xp section{padding:0 22px 22px}
+.xp [role=status]:not(:empty){position:sticky;top:0;z-index:2;background:#17375a;padding:10px 20px;color:#a5ebff}
+.xp button,.xp input:not([hidden]),.xp select,.xp textarea{border:1px solid #35547a;border-radius:10px;padding:9px 12px;font:inherit;line-height:1.45;background:#08162c;color:inherit;max-width:100%;box-sizing:border-box;min-width:0}
+.xp button{cursor:pointer;background:#162f50;color:#cfeaff}
+.xp button:hover,.xp button:focus-visible{border-color:#73dbfd}
+.xp button.xp-primary{color:#04172e;background:linear-gradient(120deg,#63e6ef,#91bbff);font-weight:700}
+.xp textarea,.xp-history{display:block;width:100%;margin:10px 0;text-align:left}
+.xp textarea{min-height:70px;resize:vertical}
+.xp label{display:grid;gap:5px;color:#b7cbe4;font-size:14px;min-width:0}
+.xp .xp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:14px}
+.xp .xp-tools{align-items:end}.xp-tools input{max-width:110px!important}
+.xp details{margin:14px 0}.xp summary{cursor:pointer;color:#89ddff;margin-bottom:8px}
+.xp article,.xp-build{background:#10223e;border:1px solid #284465;padding:18px;border-radius:16px;margin-top:16px;overflow-wrap:anywhere}
+.xp article>div{overflow-x:auto}.xp article b,.xp-report{color:#80e0db}
+.xp h3{font-size:18px;margin:18px 0 12px}.xp-build h3{margin-top:0}
+.xp-image,.xp-crop,.xp-scanner canvas{display:block;background:#fff;max-width:100%;max-height:52vh;object-fit:contain;margin:12px auto}
+.xp-scanner canvas{touch-action:none;cursor:crosshair;height:auto;width:auto}
+.xp p{color:inherit}.xp section>p{font-size:14px;color:#adbfda}
+@media(max-width:540px){.xp section{padding:0 10px 14px}.xp header{padding:10px;gap:6px}.xp header strong{font-size:16px}.xp button{padding:8px;font-size:14px}.xp article,.xp-build{padding:12px}.xp .xp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

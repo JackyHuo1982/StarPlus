@@ -1,0 +1,4 @@
+.empty {margin: 22vh 44rpx; text-align: center; color: #105746}
+.empty text {font-weight: bold; font-size: 44rpx}
+.empty view {margin-top: 30rpx; color: #60756e}
+.empty button {margin-top: 40rpx; background: #105746; color: white}
