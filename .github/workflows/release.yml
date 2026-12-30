@@ -73,13 +73,31 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           sudo chown "$(id -un)" /dev/kvm
           sdkmanager --install "emulator" "system-images;android-35;google_apis;x86_64" > /tmp/sdk.log
-          echo no | avdmanager create avd -f -n StarPlusCI -k "system-images;android-35;google_apis;x86_64"
-          emulator -avd StarPlusCI -port 5554 -no-window -no-snapshot -gpu swiftshader_indirect -no-audio -no-boot-anim -camera-back none -camera-front none >/tmp/avd.log 2>&1 &
-          trap 'adb -s emulator-5554 emu kill || true' EXIT
-          timeout 300 adb -s emulator-5554 wait-for-device
-          timeout 300 bash -c 'until adb -s emulator-5554 shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
+          echo no | avdmanager create avd -f -n StarPlusCI -d pixel_6 -k "system-images;android-35;google_apis;x86_64"
+          unset LD_LIBRARY_PATH
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          "$ANDROID_HOME/emulator/emulator" -accel-check || true
+          trap 'tail -n 60 /tmp/avd.log || true; adb -s emulator-5554 emu kill || true' EXIT
+          for renderer in swiftshader auto; do
+            "$ANDROID_HOME/emulator/emulator" @StarPlusCI -port 5554 -no-window -no-snapshot -gpu "$renderer" -no-audio -no-boot-anim -cores 2 -memory 3072 -camera-back none -camera-front none >/tmp/avd.log 2>&1 &
+            pid=$!
+            for i in {1..100}; do
+              if ! kill -0 "$pid" 2>/dev/null; then cat /tmp/avd.log; break; fi
+              if timeout 6 adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then
+                echo "Booted using $renderer"
+                break 2
+              fi
+              if ((i%10==0)); then adb devices; tail -n 5 /tmp/avd.log; fi
+              sleep 3
+            done
+            if kill -0 "$pid" 2>/dev/null; then echo 'Boot timeout'; exit 1; fi
+          done
+          adb -s emulator-5554 get-state
           adb -s emulator-5554 shell cmd connectivity airplane-mode enable
           adb -s emulator-5554 shell wm size 1080x2340
           adb -s emulator-5554 shell wm density 420
