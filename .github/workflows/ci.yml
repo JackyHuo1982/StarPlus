@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    name: Backend Tests (Python 3.13)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+          cache-dependency-path: "apps/api/pyproject.toml"
+
+      - name: Install backend and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "apps/api[dev]"
+
+      - name: Run full pytest suite
+        env:
+          PYTHONPATH: apps/api
+          STARPLUS_ENV: test
+          STARPLUS_MOCK_MODE: "true"
+        run: |
+          pytest tests -q --tb=short
+
+  frontend-check:
+    name: Frontend JS Syntax Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify all frontend JS modules
+        run: |
+          for f in apps/web/js/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done

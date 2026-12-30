@@ -1,0 +1,51 @@
+name: Bug 反馈
+description: 报告运行异常、页面显示问题或接口报错
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请确认**不要包含**真实 API Key、`.env`、管理员口令或含个人隐私的照片。
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: 运行方式
+      options:
+        - Windows 本机开发版（start_starplus.ps1 + Docker）
+        - 完整 Docker Compose 部署（compose.yaml）
+        - Windows 零 Docker 桌面安装版
+        - 手机局域网访问（请注明浏览器与手机型号）
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境信息
+      description: 操作系统、浏览器版本、Python / Docker 版本
+      placeholder: 例如：Windows 11 / Chrome 131 / Python 3.13.2
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开页面 ...
+        2. 点击 ...
+        3. 出现报错 ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为与实际表现
+      placeholder: 请描述你期望发生什么，以及实际发生了什么。
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志或 /healthz 输出（可选）
+      render: text
+      placeholder: 可粘贴相关错误堆栈或 /healthz 返回结果（切勿粘贴 API Key）

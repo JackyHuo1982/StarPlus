@@ -1,0 +1,25 @@
+name: 功能建议
+description: 提出新功能想法、交互优化或学科适配建议
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景与痛点
+      description: 你在什么学习或使用场景下遇到了不便？
+      placeholder: 例如：在平板横屏下希望...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的解决方案
+      description: 你希望星奕辅导如何实现这个功能？
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充说明（可选）
+      placeholder: 参考截图、交互草图或相关背景信息

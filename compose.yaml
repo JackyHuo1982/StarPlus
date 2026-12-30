@@ -1,0 +1,85 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: starplus-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-starplus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-starplus_dev_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-starplus}
+      TZ: Asia/Shanghai
+    volumes:
+      - starplus_pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-starplus} -d ${POSTGRES_DB:-starplus}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: starplus-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - starplus_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: starplus-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      STARPLUS_ENV: ${STARPLUS_ENV:-production}
+      STARPLUS_HOST: 0.0.0.0
+      STARPLUS_PORT: 8000
+      STARPLUS_REQUIRE_POSTGRES: "true"
+      STARPLUS_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-starplus}:${POSTGRES_PASSWORD:-starplus_dev_change_me}@postgres:5432/${POSTGRES_DB:-starplus}
+      STARPLUS_DATABASE_SYNC_URL: postgresql+psycopg://${POSTGRES_USER:-starplus}:${POSTGRES_PASSWORD:-starplus_dev_change_me}@postgres:5432/${POSTGRES_DB:-starplus}
+      STARPLUS_REDIS_URL: redis://redis:6379/0
+      STARPLUS_MEDIA_ROOT: /var/lib/starplus/media
+      STARPLUS_SECRET_KEY: ${STARPLUS_SECRET_KEY:-}
+      STARPLUS_ADMIN_TOKEN: ${STARPLUS_ADMIN_TOKEN:-}
+      STARPLUS_MOCK_MODE: ${STARPLUS_MOCK_MODE:-false}
+    volumes:
+      - starplus_media:/var/lib/starplus/media
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: starplus-nginx
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./apps/web:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  starplus_pgdata:
+  starplus_redisdata:
+  starplus_media:

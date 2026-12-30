@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*secret*
+admin_code*
+
+# Local runtime & private data
+data/
+storage/
+uploads/
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+apps/api/data/
+apps/api/storage/
+apps/api/*.pid
+.starplus/
+packaging/build/
+packaging/cache/
+packaging/seed/
+
+# Node / Frontend
+node_modules/
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

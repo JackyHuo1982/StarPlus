@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星奕辅导 · StarPlus V1.0-Dev Build 管理后台</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/starplus-logo.svg?v=20261223d" />
+  <!-- 外部库：KaTeX + mhchem 化学宏包 + DOMPurify（国内可访问 CDN，加载失败自动安全降级） -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/css/admin.css?v=20261221q" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-brand">
+      <a href="/" title="返回星奕辅导首页" style="display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;">
+        <img src="/assets/starplus-logo.svg?v=20261223d" alt="" width="24" height="24" style="border-radius:6px;vertical-align:middle;" />
+        <span>星奕辅导 · StarPlus V1.0-Dev Build 管理后台</span>
+      </a>
+      <span class="admin-badge">教研 · 模型 · 图谱 · 观测</span>
+    </div>
+    <div class="header-actions">
+      <a href="/" class="header-link">返回学生端</a>
+      <button type="button" id="btnLogout" class="btn btn-sm hidden">退出登录</button>
+    </div>
+  </header>
+
+  <!-- 管理员令牌登录 -->
+  <section id="loginView" class="login-shell">
+    <h2>管理员鉴权登录</h2>
+    <p>请输入管理员令牌（由服务端环境变量配置，仅用于访问 <code>/api/admin/*</code> 管理接口）。</p>
+    <div class="form-row">
+      <label for="adminTokenInput">管理员令牌（Admin Token）</label>
+      <input id="adminTokenInput" type="password" placeholder="输入管理员令牌..." autocomplete="off" />
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button type="button" id="btnLogin" class="btn btn-primary">验证并进入后台</button>
+    </div>
+  </section>
+
+  <!-- 后台主视图 -->
+  <main id="adminMain" class="admin-layout hidden">
+    <nav class="tab-nav" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="models">1. 模型与密钥管理</button>
+      <button type="button" class="tab-btn" data-tab="prompts">2. Prompt 插件 (L1-L5)</button>
+      <button type="button" class="tab-btn" data-tab="templates">3. 单步讲解模板</button>
+      <button type="button" class="tab-btn" data-tab="examPoints">4. 公共考点管理</button>
+      <button type="button" class="tab-btn" data-tab="questionsGraph">5. 题库与 DAG 图谱</button>
+      <button type="button" class="tab-btn" data-tab="ops">6. 工单与运行观测</button>
+    </nav>
+
+    <!-- Tab 1: 模型与密钥管理 -->
+    <section id="tab-models" class="tab-pane">
+      <div class="card">
+        <div class="card-head">
+          <h3>四角色模型绑定与密钥配置</h3>
+          <button type="button" id="btnReloadModels" class="btn btn-sm">刷新配置</button>
+        </div>
+        <p style="margin-top:0;color:#64748b;font-size:13px;">
+          运行时按四角色（<code>vision</code> / <code>coach</code> / <code>diagram</code> / <code>embedding</code>）读取已发布快照；密钥由服务端加密保存并脱敏展示，留空则不覆盖原密钥。
+        </p>
+        <div id="modelsGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Prompt 插件管理 -->
+    <section id="tab-prompts" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-head">
+          <h3>五层 Prompt 插件管理（L1–L5）</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="promptLayerFilter" style="padding:5px 8px;border-radius:6px;border:1px solid #cbd5e1;">
+              <option value="">全部层级</option>
+              <option value="L1">L1 基础底座</option>
+              <option value="L2">L2 学段防超纲</option>
+              <option value="L3">L3 学科与题型</option>
+              <option value="L4">L4 模态防呆</option>
+              <option value="L5">L5 动态上下文</option>
+            </select>
+            <button type="button" id="btnReloadPrompts" class="btn btn-sm">刷新</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>层级</th>
+                <th>插件键</th>
+                <th>版本</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="promptsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>编辑 / 发布 Prompt 插件</h3>
+        </div>
+        <div class="grid-2">
+          <div class="form-row">
+            <label for="promptLayer">层级</label>
+            <select id="promptLayer">
+              <option value="L1">L1 · 基础底座</option>
+              <option value="L2">L2 · 学段防超纲</option>
+              <option value="L3">L3 · 学科与题型</option>
+              <option value="L4">L4 · 模态与防呆</option>
+              <option value="L5">L5 · 动态上下文</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="promptKey">插件键（如 base / junior_high / math_proof）</label>
+            <input id="promptKey" type="text" placeholder="例如 math_proof" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="promptContent">规则正文（Markdown / 声明式指令）</label>
+          <textarea id="promptContent" rows="6" placeholder="输入 Prompt 规则正文..."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btnSavePrompt" class="btn btn-primary">保存并发布新版本</button>
+          <button type="button" id="btnPreviewPrompt" class="btn">预览编译结果</button>
+        </div>
+        <div id="promptPreviewWrap" class="hidden" style="margin-top:12px;">
+          <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;color:#475569;">编译预览：</div>
+          <div id="promptPreviewBox" class="preview-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: 单步讲解模板 -->
+    <section id="tab-templates" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-head">
+          <h3>单步原地讲解模板配置（与主解题插件解耦）</h3>
+          <button type="button" id="btnReloadTemplates" class="btn btn-sm">刷新</button>
+        </div>
+        <div class="grid-2">
+          <div class="stat-card">
+            <h4 style="margin:0 0 8px;color:#c2410c;">🟠 深度拆解（completely_lost · 建议 ≤250 字）</h4>
+            <div class="form-row">
+              <label for="tplLostMaxChars">最大字数上限</label>
+              <input id="tplLostMaxChars" type="number" value="250" min="50" max="500" />
+            </div>
+            <div class="form-row">
+              <label for="tplLostPrompt">系统模板正文</label>
+              <textarea id="tplLostPrompt" rows="7" placeholder="输入深度拆解模板..."></textarea>
+            </div>
+            <button type="button" id="btnSaveTplLost" class="btn btn-primary btn-sm">发布深度拆解模板</button>
+          </div>
+
+          <div class="stat-card">
+            <h4 style="margin:0 0 8px;color:#6d28d9;">🟣 关键点拨（slightly_confused · 建议 ≤150 字）</h4>
+            <div class="form-row">
+              <label for="tplConfusedMaxChars">最大字数上限</label>
+              <input id="tplConfusedMaxChars" type="number" value="150" min="30" max="300" />
+            </div>
+            <div class="form-row">
+              <label for="tplConfusedPrompt">系统模板正文</label>
+              <textarea id="tplConfusedPrompt" rows="7" placeholder="输入关键点拨模板..."></textarea>
+            </div>
+            <button type="button" id="btnSaveTplConfused" class="btn btn-primary btn-sm">发布关键点拨模板</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: 公共考点管理（严禁提供停用/删除按钮） -->
+    <section id="tab-examPoints" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-head">
+          <h3>新增 / 编辑公共标准考点（已发布考点持续有效，无停用删除操作）</h3>
+        </div>
+        <div class="grid-2">
+          <div class="form-row">
+            <label for="epCode">考点编码 (code)</label>
+            <input id="epCode" type="text" placeholder="如 EP-M7-012" />
+          </div>
+          <div class="form-row">
+            <label for="epName">考点名称 (name)</label>
+            <input id="epName" type="text" placeholder="如 去括号与乘法分配律" />
+          </div>
+          <div class="form-row">
+            <label for="epSubject">学科</label>
+            <select id="epSubject">
+              <option value="math">数学 (math)</option>
+              <option value="physics">物理 (physics)</option>
+              <option value="chemistry">化学 (chemistry)</option>
+              <option value="chinese">语文 (chinese)</option>
+              <option value="english">英语 (english)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="epGrade">适用学段</label>
+            <select id="epGrade">
+              <option value="primary">小学 (primary)</option>
+              <option value="junior_high" selected>初中 (junior_high)</option>
+              <option value="high_school">高中 (high_school)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-row">
+            <label for="epTips">通用解题策略（general_tips，每行一条）</label>
+            <textarea id="epTips" rows="4" placeholder="先把括号外因数连同符号一起分配到每一项"></textarea>
+          </div>
+          <div class="form-row">
+            <label for="epPitfalls">通用易错点（common_pitfalls，每行一条）</label>
+            <textarea id="epPitfalls" rows="4" placeholder="漏乘括号内第二项或弄错负号"></textarea>
+          </div>
+        </div>
+        <button type="button" id="btnSaveExamPoint" class="btn btn-primary">发布 / 更新考点版本</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>已发布公共考点库</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input id="epSearchInput" type="search" placeholder="搜索考点编码或名称..." style="padding:5px 10px;border-radius:6px;border:1px solid #cbd5e1;min-width:210px;" />
+            <button type="button" id="btnReloadExamPoints" class="btn btn-sm">刷新</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>编码</th>
+                <th>名称</th>
+                <th>学科 / 学段</th>
+                <th>通用策略 (general_tips)</th>
+                <th>通用易错点 (common_pitfalls)</th>
+                <th>版本</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="examPointsTableBody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:13px;color:#475569;">
+          <span id="epPageInfo">第 1 页</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="epPagePrev" class="btn btn-sm">上一页</button>
+            <button type="button" id="epPageNext" class="btn btn-sm">下一页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: 题库与 DAG 图谱管理 -->
+    <section id="tab-questionsGraph" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-head">
+          <h3>公共题库导入与审核发布</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button type="button" id="btnDownloadXlsxTpl" class="btn btn-sm">📥 下载 Excel 模板</button>
+            <button type="button" id="btnDownloadCsvTpl" class="btn btn-sm">📄 下载 CSV 模板</button>
+            <button type="button" id="btnToggleBatchImport" class="btn btn-primary btn-sm">📤 表格批量导入</button>
+            <button type="button" id="btnToggleAiIngest" class="btn btn-sm" style="background:#eef2ff;border-color:#c7d2fe;color:#4338ca;font-weight:600;">🤖 公开题库 AI 采集</button>
+            <button type="button" id="btnReloadQuestions" class="btn btn-sm">刷新题库</button>
+          </div>
+        </div>
+
+        <!-- 表格批量导入预检面板 -->
+        <div id="batchImportPanel" class="hidden" style="margin-bottom:16px;padding:14px 16px;border-radius:10px;border:1px solid #bfdbfe;background:#f8fbff;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <strong style="font-size:14px;color:#1e3a8a;">📤 表格批量导入草稿箱（支持 .xlsx / .csv / .jsonl，自动公式规范化与精确去重）</strong>
+            <button type="button" id="btnCloseBatchImport" class="btn btn-sm">收起</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <input id="batchImportFile" type="file" accept=".xlsx,.csv,.jsonl,.json" style="font-size:13px;" />
+            <button type="button" id="btnBatchDryRun" class="btn btn-sm">🔍 预检文件</button>
+            <button type="button" id="btnBatchCommitImport" class="btn btn-primary btn-sm" disabled>✅ 确认导入草稿箱</button>
+          </div>
+          <div id="batchImportPreview" class="hidden" style="margin-top:12px;font-size:13px;"></div>
+        </div>
+
+        <!-- 公开题库 AI 自动采集清洗面板（第 2 期） -->
+        <div id="aiIngestPanel" class="hidden" style="margin-bottom:16px;padding:14px 16px;border-radius:10px;border:1px solid #c7d2fe;background:#f5f7ff;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <strong style="font-size:14px;color:#312e81;">🤖 公开题库 AI 自动采集、清洗与双重去重（异步写入草稿箱，安全防护不绕过登录/验证码）</strong>
+            <button type="button" id="btnCloseAiIngest" class="btn btn-sm">收起</button>
+          </div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="form-row">
+              <label for="aiSourceType">公开来源类型</label>
+              <select id="aiSourceType">
+                <option value="huggingface">HuggingFace 开源数据集（推荐，输入 repo_id 或数据集 URL）</option>
+                <option value="github_raw">GitHub 公开题库文件（.json / .jsonl / .csv / .md 链接）</option>
+                <option value="public_url">公开无登录题库网页 URL（HTML/JSON/CSV）</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="aiSourceUrl">公开题库链接或数据集名</label>
+              <input id="aiSourceUrl" type="text" placeholder="如：https://huggingface.co/datasets/GAOKAO-Bench/GAOKAO-Bench 或 GitHub Raw URL" />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px;">
+            <div class="form-row">
+              <label for="aiDefaultSubject">默认学科</label>
+              <select id="aiDefaultSubject">
+                <option value="math">数学 (math)</option>
+                <option value="physics">物理 (physics)</option>
+                <option value="chemistry">化学 (chemistry)</option>
+                <option value="biology">生物 (biology)</option>
+                <option value="chinese">语文 (chinese)</option>
+                <option value="english">英语 (english)</option>
+                <option value="history">历史 (history)</option>
+                <option value="geography">地理 (geography)</option>
+                <option value="politics">政治/道法 (politics)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="aiDefaultGrade">默认学段</label>
+              <select id="aiDefaultGrade">
+                <option value="primary">小学 (primary)</option>
+                <option value="junior_high">初中 (junior_high)</option>
+                <option value="high_school" selected>高中 (high_school)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="aiMaxItems">单次上限 (1~300)</label>
+              <input id="aiMaxItems" type="number" min="1" max="300" value="30" />
+            </div>
+            <div class="form-row">
+              <label for="aiDedupThreshold">语义去重阈值</label>
+              <input id="aiDedupThreshold" type="number" min="0.75" max="0.99" step="0.01" value="0.94" />
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;">
+            <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#334155;">
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input id="aiUseClean" type="checkbox" checked /> 启用 AI 清洗与考点匹配</label>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input id="aiSkipSemanticDup" type="checkbox" checked /> 自动跳过语义重复题</label>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="btnStartAiIngest" class="btn btn-primary btn-sm">🚀 启动 AI 采集清洗</button>
+              <button type="button" id="btnCancelAiIngest" class="btn btn-sm hidden" style="color:#b91c1c;border-color:#fecaca;">⏹ 停止采集</button>
+            </div>
+          </div>
+          <div id="aiIngestStatusBox" class="hidden" style="margin-top:12px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #e0e7ff;font-size:13px;"></div>
+        </div>
+
+        <details style="margin-bottom:14px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#fafcff;">
+          <summary style="cursor:pointer;font-weight:600;font-size:13.5px;color:#334155;">➕ 单题手工录入草稿（点击展开）</summary>
+          <div style="margin-top:12px;">
+            <div class="grid-2">
+              <div class="form-row">
+                <label for="qSubject">学科</label>
+                <select id="qSubject">
+                  <option value="math">数学</option>
+                  <option value="physics">物理</option>
+                  <option value="chemistry">化学</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="qGrade">学段</label>
+                <select id="qGrade">
+                  <option value="primary">小学</option>
+                  <option value="junior_high" selected>初中</option>
+                  <option value="high_school">高中</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="qStem">题干 (stem_md)</label>
+              <textarea id="qStem" rows="3" placeholder="解方程：$3(x-2)=12$"></textarea>
+            </div>
+            <div class="grid-2">
+              <div class="form-row">
+                <label for="qAnswer">标准答案 (answer_md)</label>
+                <input id="qAnswer" type="text" placeholder="x=6" />
+              </div>
+              <div class="form-row">
+                <label for="qType">题型</label>
+                <input id="qType" type="text" value="equation" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="qSolution">标准解析 (solution_md)</label>
+              <textarea id="qSolution" rows="3" placeholder="输入标准解析..."></textarea>
+            </div>
+            <button type="button" id="btnCreateQuestion" class="btn btn-primary btn-sm">导入为草稿</button>
+          </div>
+        </details>
+
+        <!-- 筛选与批量审核操作条 -->
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="qStatusFilter" style="padding:5px 8px;border-radius:6px;border:1px solid #cbd5e1;">
+              <option value="">全部状态</option>
+              <option value="draft">仅草稿 (draft)</option>
+              <option value="published">已发布 (published)</option>
+            </select>
+            <select id="qBatchFilter" style="padding:5px 8px;border-radius:6px;border:1px solid #cbd5e1;max-width:260px;">
+              <option value="">全部导入批次</option>
+            </select>
+            <input id="qSearchInput" type="search" placeholder="搜索题干关键词..." style="padding:5px 10px;border-radius:6px;border:1px solid #cbd5e1;min-width:190px;" />
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button type="button" id="btnBatchPublishSelected" class="btn btn-primary btn-sm">✅ 批量发布所选</button>
+            <button type="button" id="btnBatchPublishScope" class="btn btn-sm">🚀 发布当前批次/全部草稿</button>
+            <button type="button" id="btnBatchDeleteDrafts" class="btn btn-sm" style="color:#b91c1c;border-color:#fecaca;">🗑 删除所选草稿</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px;"><input id="qSelectAll" type="checkbox" title="全选本页" /></th>
+                <th>题干摘要</th>
+                <th>学科 / 学段</th>
+                <th>发布状态</th>
+                <th>向量同步</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="questionsTableBody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:13px;color:#475569;">
+          <span id="qPageInfo">第 1 页</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="qPagePrev" class="btn btn-sm">上一页</button>
+            <button type="button" id="qPageNext" class="btn btn-sm">下一页</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>知识点与前置 DAG 图谱管理</h3>
+          <button type="button" id="btnReloadGraph" class="btn btn-sm">刷新图谱</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h4 style="margin-top:0;">新增知识点节点</h4>
+            <div class="form-row">
+              <label for="nodeCode">节点编码</label>
+              <input id="nodeCode" type="text" placeholder="如 KN-M7-001" />
+            </div>
+            <div class="form-row">
+              <label for="nodeName">节点名称</label>
+              <input id="nodeName" type="text" placeholder="如 有理数乘法" />
+            </div>
+            <div class="form-row">
+              <label for="nodeSubject">学科</label>
+              <select id="nodeSubject">
+                <option value="math">数学</option>
+                <option value="physics">物理</option>
+                <option value="chemistry">化学</option>
+              </select>
+            </div>
+            <button type="button" id="btnCreateNode" class="btn btn-primary btn-sm">新增节点</button>
+          </div>
+
+          <div>
+            <h4 style="margin-top:0;">新增图谱边（先修边强制防成环校验）</h4>
+            <div class="form-row">
+              <label for="edgeNodeSearch">筛选节点候选（按编码或名称，每次最多显示 50 个）</label>
+              <input id="edgeNodeSearch" type="search" placeholder="输入关键词快速缩小节点列表..." />
+            </div>
+            <div class="form-row">
+              <label for="edgeSource">先修源节点 (source_id)</label>
+              <select id="edgeSource"></select>
+            </div>
+            <div class="form-row">
+              <label for="edgeTarget">目标节点 (target_id)</label>
+              <select id="edgeTarget"></select>
+            </div>
+            <div class="form-row">
+              <label for="edgeType">关系类型</label>
+              <select id="edgeType">
+                <option value="PREREQUISITE">PREREQUISITE（先修，强制无环）</option>
+                <option value="RELATED">RELATED（相关）</option>
+              </select>
+            </div>
+            <button type="button" id="btnCreateEdge" class="btn btn-primary btn-sm">添加关系边</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap;">
+          <strong style="font-size:13.5px;color:#334155;">已建立的关系边</strong>
+          <input id="edgeSearchInput" type="search" placeholder="搜索节点编码/名称或关系..." style="padding:5px 10px;border-radius:6px;border:1px solid #cbd5e1;min-width:220px;" />
+        </div>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table>
+            <thead>
+              <tr>
+                <th>先修源节点</th>
+                <th>关系</th>
+                <th>目标节点</th>
+              </tr>
+            </thead>
+            <tbody id="graphEdgesBody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:13px;color:#475569;">
+          <span id="edgePageInfo">第 1 页</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="edgePagePrev" class="btn btn-sm">上一页</button>
+            <button type="button" id="edgePageNext" class="btn btn-sm">下一页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 6: 工单与运行观测 -->
+    <section id="tab-ops" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-head">
+          <h3>系统健康与运行观测</h3>
+          <button type="button" id="btnReloadOps" class="btn btn-sm">刷新状态</button>
+        </div>
+        <div id="healthStatsGrid" class="grid-4"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>单题全过程耗时瀑布图与请求详情（Tracing Waterfall）</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="traceStatusFilter" style="padding:5px 8px;border-radius:6px;border:1px solid #cbd5e1;">
+              <option value="all">全部状态</option>
+              <option value="completed">仅已完成</option>
+              <option value="failed">仅失败</option>
+            </select>
+            <select id="traceRunSelect" style="padding:5px 8px;border-radius:6px;border:1px solid #cbd5e1;min-width:260px;max-width:420px;">
+              <option value="">正在加载最近解题...</option>
+            </select>
+            <button type="button" id="btnReloadTraces" class="btn btn-sm">刷新瀑布图</button>
+          </div>
+        </div>
+        <div id="traceWaterfallRoot" class="waterfall-root">
+          <div style="color:#64748b;font-size:13px;">正在加载单题耗时瀑布图...</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>整题纠错工单（sp_feedback）</h3>
+          <select id="ticketStatusFilter" style="padding:5px 8px;border-radius:6px;border:1px solid #cbd5e1;">
+            <option value="open">未关闭工单</option>
+            <option value="all">全部工单</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>工单 ID</th>
+                <th>关联解题</th>
+                <th>分类</th>
+                <th>问题描述</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastBox" class="toast-box"></div>
+  <script type="module" src="/js/admin.js?v=20261222c"></script>
+</body>
+</html>

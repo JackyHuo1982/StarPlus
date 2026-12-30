@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>星奕辅导 · StarPlus V1.0-Dev Build</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/starplus-logo.svg?v=20261223d" />
+
+  <!-- 外部库：国内可访问 CDN，加载失败自动安全降级，绝不阻断页面脚本 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/modern-screenshot@4.6.6/dist/index.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="/css/student.css?v=20261223o" />
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" id="brandHomeLink" class="brand-group brand-home-link" title="返回星奕辅导首页" aria-label="星奕辅导 StarPlus V1.0-Dev Build，返回首页">
+        <div class="brand-logo" aria-hidden="true">
+          <img src="/assets/starplus-logo.svg?v=20261223d" alt="" width="36" height="36" />
+        </div>
+        <div class="brand-wordmark">
+          <h1 class="brand-title">星奕辅导</h1>
+          <div class="brand-sub">StarPlus V1.0-Dev Build</div>
+        </div>
+      </a>
+
+      <nav class="topbar-nav" aria-label="主视图切换">
+        <button type="button" class="nav-view-btn active" data-view="solve">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>
+          <span>拍照解题</span>
+          <span id="navSolveBadge" class="nav-solve-dot hidden" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="nav-view-btn" data-view="starfield">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1L12 3z"/><circle cx="19" cy="5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>考点星云</span>
+        </button>
+        <button type="button" class="nav-view-btn" data-view="galaxy">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="14" cy="14" r="2"/><path d="M7.6 16.4l4.8-1.8M15.4 12.6L17 7.8M6 15.8C6 10 10.5 6 15.8 6"/></svg>
+          <span>知识星河</span>
+        </button>
+        <button type="button" class="nav-view-btn" data-view="qbank">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H11v16H6.5A2.5 2.5 0 0 1 4 17.5v-11z"/><path d="M20 6.5A2.5 2.5 0 0 0 17.5 4H13v16h4.5a2.5 2.5 0 0 0 2.5-2.5v-11z"/></svg>
+          <span>公共题库</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="btnReadTheme" class="btn btn-sm read-theme-toggle" title="切换解题卡与题库卡的阅读主题（纸感柔白 / 深空夜间）" aria-pressed="false">
+          <svg class="ui-ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="ui-ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <span id="readThemeLabel">纸感</span>
+        </button>
+        <button type="button" id="btnUserSwitch" class="user-pill" title="切换学生账号或访客以测试越权与题目独立性">
+          <span id="userDot" class="user-dot"></span>
+          <span id="userLabel">student_a</span>
+          <span style="font-size:11px;opacity:.6">▾</span>
+        </button>
+        <button type="button" id="btnOpenMistakes" class="btn btn-sm">错题本</button>
+        <a href="/admin" class="btn btn-sm">管理后台</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div id="solveWorkspace">
+    <!-- 1. 首页双栏工作台：左侧星际扫描舱 + 右侧「今天学会了吗？」每日错题回炉卡 -->
+    <div id="homeHeroGrid" class="home-hero-grid">
+      <section class="card scan-cockpit" id="uploadCard">
+      <div class="card-header">
+        <div class="cockpit-title-wrap">
+          <span class="cockpit-badge">✦ STARPLUS SCANNER</span>
+          <h2 class="card-title">拍照或上传题目</h2>
+        </div>
+        <div class="mode-select">
+          <label for="solveMode">检索协作模式</label>
+          <select id="solveMode">
+            <option value="concurrent">默认并发（零等待）</option>
+            <option value="textbook_grounded">教材依据（先检后讲）</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="uploadZone" class="upload-zone" tabindex="0" role="button" aria-label="点击、拖放或粘贴题目图片">
+        <span class="cockpit-corner tl" aria-hidden="true"></span>
+        <span class="cockpit-corner tr" aria-hidden="true"></span>
+        <span class="cockpit-corner bl" aria-hidden="true"></span>
+        <span class="cockpit-corner br" aria-hidden="true"></span>
+        <div class="upload-icon-ring" aria-hidden="true">
+          <svg class="upload-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.4"/><path d="M12 6.8v1.2M12 16v1.2M6.8 12H8M16 12h1.2"/></svg>
+        </div>
+        <p class="upload-title"><span class="upload-title-desktop">点击拍照 / 选择图片，或直接拖放、Ctrl+V 粘贴题图</span><span class="upload-title-mobile">拍照或从相册选择题目</span></p>
+        <p class="upload-hint">支持 JPG / PNG / WebP，服务端自动纠偏并剥离 EXIF 隐私信息；单图无需预选学科或年级</p>
+        <div class="upload-btns">
+          <label id="btnPickCamera" for="fileInputCamera" class="btn btn-primary btn-cockpit-primary">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>拍照解题</span>
+          </label>
+          <label id="btnPickFile" for="fileInputGallery" class="btn btn-cockpit">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>从相册选择</span>
+          </label>
+          <button type="button" id="btnScreenCapture" class="btn btn-cockpit" title="捕获本地 PDF/Word 窗口画面并在全屏放大框选单题">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <span>屏幕截图</span>
+          </button>
+          <button type="button" id="btnDirectText" class="btn btn-cockpit-ghost">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>仅输入文字题干</span>
+          </button>
+        </div>
+        <input id="fileInputCamera" type="file" accept="image/*" capture="environment" class="sr-only-input" />
+        <input id="fileInputGallery" type="file" accept="image/*" class="sr-only-input" />
+      </div>
+
+      <div class="upload-meta-bar">
+        <span id="optionsBadge" class="hidden"></span>
+        <span>提示：也支持 Win+Shift+S / Cmd+Shift+4 截图后 Ctrl+V 直贴；大图可点「全屏放大框选」看清公式</span>
+      </div>
+
+      <!-- 屏幕共享活跃状态条（仅在网页屏幕共享开启时显示） -->
+      <div id="screenShareBar" class="share-active-bar hidden">
+        <span class="share-active-dot"></span>
+        <span class="share-active-text">共享中：切到 PDF/Word 翻到题目后，点浏览器浮条「停止分享」会自动截下最后一帧并返回框选</span>
+        <div class="share-active-actions">
+          <button type="button" id="btnBarStopShare" class="btn btn-primary btn-sm">📸 一键截屏，返回星奕辅导</button>
+          <button type="button" id="btnBarGrabFrame" class="btn btn-sm">再抓一帧</button>
+          <button type="button" id="btnBarDelayedGrab" class="btn btn-sm">⏱ 3秒抓帧</button>
+        </div>
+      </div>
+
+      <!-- 轻量 Canvas 裁剪与遮挡工具 -->
+      <div id="cropperPanel" class="cropper-panel hidden">
+        <div class="cropper-toolbar">
+          <div class="cropper-tools">
+            <button type="button" class="btn btn-sm tool-btn active" data-tool="crop">✂️ 框选裁剪</button>
+            <button type="button" class="btn btn-sm tool-btn" data-tool="mask">🖍️ 白色涂抹遮挡</button>
+            <button type="button" id="btnOpenFsCrop" class="btn btn-sm btn-fs-expand" title="铺满浏览器全屏、支持滚轮放大 20%~400% 与拖动平移">⛶ 全屏放大框选</button>
+            <button type="button" id="btnCropRotate" class="btn btn-sm" title="顺时针旋转 90 度">↻ 旋转90°</button>
+            <button type="button" id="btnCropReset" class="btn btn-sm">全图 / 重置</button>
+          </div>
+          <span id="cropHint" style="font-size:12px;color:#64748b;">在图上拖拽框选题目区域（可拖四角微调）</span>
+        </div>
+
+        <div class="cropper-canvas-wrap">
+          <canvas id="cropCanvas"></canvas>
+        </div>
+
+        <div class="cropper-actions">
+          <button type="button" id="btnCancelCrop" class="btn btn-ghost btn-sm">重拍/换图</button>
+          <div class="action-group">
+            <button type="button" id="btnSubmitRaw" class="btn">跳过裁剪直接提交</button>
+            <button type="button" id="btnSubmitCropped" class="btn btn-primary">✅ 开始解题</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 仅输入文字题干面板 -->
+      <div id="directTextPanel" class="cropper-panel hidden">
+        <div class="form-field">
+          <label for="directTextInput">输入题目文字（可点下方符号插入公式，支持 LaTeX 如 $3(x-2)=12$）</label>
+          <div class="formula-toolbar" data-formula-for="directTextInput" role="toolbar" aria-label="快捷公式工具条"></div>
+          <textarea id="directTextInput" class="stem-textarea" placeholder="请输入需要解答的题目，点击上方按钮可直接插入分式、根号、分段函数、几何与化学符号..."></textarea>
+          <div class="formula-preview-box hidden" id="directTextPreviewBox">
+            <div class="formula-preview-head">
+              <span class="formula-preview-title">实时公式预览</span>
+              <span class="formula-preview-status" id="directTextPreviewStatus"></span>
+              <button type="button" class="formula-preview-toggle" data-toggle-preview="directTextPreviewBox" aria-expanded="true">收起</button>
+            </div>
+            <div class="formula-preview-body" id="directTextPreviewBody"></div>
+          </div>
+        </div>
+        <div class="stem-editor-actions">
+          <button type="button" id="btnCancelDirectText" class="btn btn-ghost btn-sm">取消</button>
+          <button type="button" id="btnSubmitDirectText" class="btn btn-primary btn-sm">开始解题</button>
+        </div>
+      </div>
+      </section>
+
+      <!-- 右侧：每日错题回炉卡「今天学会了吗？」 -->
+      <aside class="card daily-review-card" id="dailyReviewCard" aria-label="今天学会了吗？每日错题回炉">
+        <div class="daily-review-head">
+          <div class="cockpit-title-wrap">
+            <span class="daily-review-badge">
+              <svg class="ui-ico" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>
+              <span>DAILY RECALL</span>
+            </span>
+            <h2 class="card-title">今天学会了吗？</h2>
+          </div>
+          <button type="button" id="btnDailyNext" class="btn btn-sm daily-swap-btn" title="切换错题本中的下一道题">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span>换一题</span>
+          </button>
+        </div>
+
+        <div id="dailyReviewMeta" class="daily-review-meta hidden">
+          <span id="dailyReviewDuePill" class="daily-pill daily-pill-due">今日待复习</span>
+          <span id="dailyReviewMastery" class="daily-pill daily-pill-lv">Lv.0 / 5</span>
+          <span id="dailyReviewCounter" class="daily-review-counter">1 / 1</span>
+        </div>
+
+        <div id="dailyReviewBody" class="daily-review-body">
+          <div id="dailyReviewStem" class="daily-review-stem">正在从错题本挑选今天的回炉题...</div>
+        </div>
+
+        <div id="dailyReviewActions" class="daily-review-actions hidden">
+          <button type="button" id="btnDailyMastered" class="btn btn-sm daily-btn-yes">✓ 学会了</button>
+          <button type="button" id="btnDailyRetry" class="btn btn-sm daily-btn-no">✕ 还没会</button>
+          <button type="button" id="btnDailyExplain" class="btn btn-sm daily-btn-ai">✨ 再讲一遍</button>
+        </div>
+
+        <div id="dailyReviewEmpty" class="daily-review-empty hidden">
+          <div class="daily-empty-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M5 19h14"/></svg>
+          </div>
+          <p class="daily-empty-title">错题本暂时空着</p>
+          <p class="daily-empty-sub">解题后点击「收藏到错题本」，这里每天都会自动抽一道让你回炉自测。</p>
+          <div class="daily-empty-actions">
+            <button type="button" id="btnDailyGoQbank" class="btn btn-sm daily-btn-ai">去星港题库逛逛</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 首页与星云 / 星河 / 题库的空间锚点入口 -->
+    <div id="homeAtlasStats" class="cockpit-stats-strip home-stats-bar" aria-label="知识宇宙快捷入口">
+      <button type="button" class="cockpit-stat-chip" data-jump-view="starfield">
+        <span class="stat-dot dot-ep" aria-hidden="true"></span>
+        <span>考点星云</span>
+        <strong id="homeStatEp">--</strong>
+        <span class="stat-unit">颗星辰</span>
+      </button>
+      <button type="button" class="cockpit-stat-chip" data-jump-view="galaxy">
+        <span class="stat-dot dot-kn" aria-hidden="true"></span>
+        <span>知识星河</span>
+        <strong id="homeStatKn">--</strong>
+        <span class="stat-unit">个星团</span>
+      </button>
+      <button type="button" class="cockpit-stat-chip" data-jump-view="qbank">
+        <span class="stat-dot dot-qb" aria-hidden="true"></span>
+        <span>星港题库</span>
+        <strong id="homeStatQb">--</strong>
+        <span class="stat-unit">道精题</span>
+      </button>
+    </div>
+
+    <!-- 方案 B：底部 4 步解题引擎微流程图 + 快捷示例胶囊（空态展示，解题后自动收起） -->
+    <section id="homeEngineShowcase" class="home-engine-showcase" aria-label="解题引擎能力流与快捷示例">
+      <ol class="engine-flow-bar" aria-label="StarPlus 四步解题引擎流程">
+        <li class="engine-step-item">
+          <span class="engine-step-num num-1" aria-hidden="true">01</span>
+          <div class="engine-step-text">
+            <span class="engine-step-title">视觉纠偏去噪</span>
+            <span class="engine-step-sub">去偏裁图 · 精准公式识别</span>
+          </div>
+        </li>
+        <li class="engine-flow-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </li>
+        <li class="engine-step-item">
+          <span class="engine-step-num num-2" aria-hidden="true">02</span>
+          <div class="engine-step-text">
+            <span class="engine-step-title">并发检索教材考点</span>
+            <span class="engine-step-sub">星云考点 · 相似母题锚定</span>
+          </div>
+        </li>
+        <li class="engine-flow-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </li>
+        <li class="engine-step-item">
+          <span class="engine-step-num num-3" aria-hidden="true">03</span>
+          <div class="engine-step-text">
+            <span class="engine-step-title">SymPy 独立验算</span>
+            <span class="engine-step-sub">符号沙箱 · 双路交叉核验</span>
+          </div>
+        </li>
+        <li class="engine-flow-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </li>
+        <li class="engine-step-item">
+          <span class="engine-step-num num-4" aria-hidden="true">04</span>
+          <div class="engine-step-text">
+            <span class="engine-step-title">四级理解按步精讲</span>
+            <span class="engine-step-sub">卡壳步骤 · 原地追问拆解</span>
+          </div>
+        </li>
+      </ol>
+
+      <div id="homeQuickSamples" class="home-quick-samples" role="group" aria-label="快捷示例题">
+        <span class="quick-samples-label">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+          <span>快捷示例</span>
+        </span>
+        <button type="button" class="quick-sample-pill" data-sample-stem="已知函数 $f(x) = x^3 - 3x^2 + 2$，求 $f(x)$ 的单调区间与极值。">
+          <span class="sample-tag">高中数学</span>
+          <span>三次函数单调性与极值</span>
+        </button>
+        <button type="button" class="quick-sample-pill" data-sample-stem="电阻 $R_1 = 10\,\Omega$ 与 $R_2 = 15\,\Omega$ 并联接在 $6\,\text{V}$ 电源两端，求干路总电流与总功率。">
+          <span class="sample-tag">初中物理</span>
+          <span>并联电路电流与功率</span>
+        </button>
+        <button type="button" class="quick-sample-pill" data-sample-stem="配平化学方程式：$\text{Cu} + \text{HNO}_3(\text{稀}) \rightarrow \text{Cu(NO}_3)_2 + \text{NO}\uparrow + \text{H}_2\text{O}$，并指出氧化剂与还原剂。">
+          <span class="sample-tag">高中化学</span>
+          <span>铜与稀硝酸氧化还原配平</span>
+        </button>
+        <button type="button" class="quick-sample-pill" data-sample-stem="解方程：$\frac{x - 1}{2} - \frac{2x + 1}{3} = 1$，并检验解的正确性。">
+          <span class="sample-tag">初中数学</span>
+          <span>含分母一元一次方程</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 开源数据致谢与非商业声明页脚（空态紧贴示例胶囊下方，解题态自动沉底收尾） -->
+    <footer class="home-credits-footer" aria-label="开源数据致谢与声明">
+      <span>星奕辅导 · StarPlus V1.0-Dev Build</span>
+      <span class="credits-sep" aria-hidden="true">｜</span>
+      <span>开源数据致谢：</span>
+      <span class="credits-links">
+        <a href="https://github.com/xiaoyang111222/cn-math-taxonomy" target="_blank" rel="noopener noreferrer" title="CC BY-NC 4.0">cn-math-taxonomy</a><span class="credits-lic"> (CC BY-NC 4.0)</span>
+        <span class="credits-dot" aria-hidden="true">·</span>
+        <a href="https://github.com/haolpku/K12-KGraph" target="_blank" rel="noopener noreferrer" title="CC BY-NC-SA 4.0">K12-KGraph</a><span class="credits-lic"> (CC BY-NC-SA 4.0)</span>
+        <span class="credits-dot" aria-hidden="true">·</span>
+        <a href="https://github.com/NBrangerF/China-Textbook-New" target="_blank" rel="noopener noreferrer" title="公益教材目录整理">China-Textbook-New</a>
+        <span class="credits-dot" aria-hidden="true">·</span>
+        <a href="https://github.com/mtvtopcom/k12-question-bank" target="_blank" rel="noopener noreferrer" title="CC BY 4.0">k12-question-bank</a><span class="credits-lic"> (CC BY 4.0)</span>
+      </span>
+      <span class="credits-sep" aria-hidden="true">｜</span>
+      <span class="credits-note">仅供个人非商业学习，数据经清洗融合，版权归原项目及出版社所有</span>
+    </footer>
+
+    <!-- 流式状态条与取消解题按钮 -->
+    <div id="statusBar" class="status-bar hidden" role="status" aria-live="polite">
+      <div class="status-left">
+        <span id="statusSpinner" class="spinner"></span>
+        <span id="statusText">准备中...</span>
+      </div>
+      <div class="action-group">
+        <button type="button" id="btnCancelSolve" class="btn btn-danger btn-sm hidden">取消解题</button>
+      </div>
+    </div>
+
+    <!-- 一题多解版本切换标签 -->
+    <div id="versionTabsBar" class="version-tabs hidden" aria-label="解法版本切换"></div>
+
+    <!-- 2. 独立 DOM 节点树（左主解题区 + 右侧考点与举一反三侧栏；流式输出严禁整区重绘） -->
+    <div id="solutionRoot" class="hidden">
+      <div id="solutionLayout" class="solution-layout">
+        <div class="solution-main">
+          <!-- 2.1 perception-panel：题干、学科/学段标签、原题干净裁图、模糊/缺条件确认提示 -->
+          <section class="card" id="perception-panel">
+            <div class="card-header">
+              <h2 class="card-title">识别题面</h2>
+              <div class="tags-row" id="perceptionTags"></div>
+            </div>
+
+            <div id="stemDisplay" class="stem-display"></div>
+
+            <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+              <button type="button" id="btnToggleStemEdit" class="btn btn-ghost btn-sm">✏️ 修订题干并重解</button>
+            </div>
+
+            <div id="stemEditorWrap" class="stem-editor-wrap hidden">
+              <div class="formula-toolbar" data-formula-for="stemTextarea" role="toolbar" aria-label="快捷公式工具条"></div>
+              <textarea id="stemTextarea" class="stem-textarea" placeholder="修改识别有误的题干..."></textarea>
+              <div class="formula-preview-box hidden" id="stemEditPreviewBox">
+                <div class="formula-preview-head">
+                  <span class="formula-preview-title">实时公式预览</span>
+                  <span class="formula-preview-status" id="stemEditPreviewStatus"></span>
+                  <button type="button" class="formula-preview-toggle" data-toggle-preview="stemEditPreviewBox" aria-expanded="true">收起</button>
+                </div>
+                <div class="formula-preview-body" id="stemEditPreviewBody"></div>
+              </div>
+              <div class="stem-editor-actions">
+                <button type="button" id="btnCancelStemEdit" class="btn btn-sm">取消</button>
+                <button type="button" id="btnSubmitStemEdit" class="btn btn-primary btn-sm">保存并重新解题</button>
+              </div>
+            </div>
+
+            <div id="diagramsGrid" class="diagrams-grid hidden"></div>
+            <div id="confirmBanner" class="confirm-banner hidden"></div>
+          </section>
+
+          <!-- 2.3 idea-section：解题思路 -->
+          <section class="card hidden" id="idea-section">
+            <div class="card-header">
+              <h2 class="card-title">解题思路</h2>
+            </div>
+            <div id="ideaBody"></div>
+          </section>
+
+          <!-- 2.4 steps-container：每步独立 step-card[data-step-id] -->
+          <section class="card hidden" id="steps-container">
+            <div class="card-header">
+              <h2 class="card-title">详细步骤</h2>
+              <span style="font-size:12px;color:#64748b;">已完成步骤可随时点击四级理解反馈，原地展开详解</span>
+            </div>
+            <div id="stepsList" class="steps-list"></div>
+          </section>
+
+          <!-- 2.5 answer-section：最终答案 + verify_done 独立验算状态徽章 -->
+          <section class="card hidden" id="answer-section">
+            <div class="card-header">
+              <h2 class="card-title">最终答案</h2>
+              <span id="verifyBadge" class="verify-badge hidden"></span>
+            </div>
+            <div id="answerBody" class="answer-box"></div>
+          </section>
+
+          <!-- 2.6 pitfalls-section：本题专属避坑点 -->
+          <section class="card hidden" id="pitfalls-section">
+            <div class="card-header">
+              <h2 class="card-title">本题专属避坑点</h2>
+            </div>
+            <ul id="pitfallsList" class="pitfalls-list"></ul>
+          </section>
+
+          <!-- 整题追问记录区 -->
+          <section class="card hidden" id="followup-section">
+            <div class="card-header">
+              <h2 class="card-title">整题追问记录</h2>
+            </div>
+            <div id="followupHistory" class="followup-history"></div>
+          </section>
+        </div>
+
+        <!-- 右侧辅助栏：推荐考点 + 举一反三练习 -->
+        <aside id="solutionAside" class="solution-aside" aria-label="推荐考点与举一反三练习">
+          <div class="mobile-aside-sheet-head">
+            <span class="mobile-sheet-title">考点 · 知识点 · 举一反三</span>
+            <button type="button" id="btnCloseMobileAside" class="mobile-sheet-close" aria-label="收起考点与举一反三">✕</button>
+          </div>
+          <!-- 2.2 exam-points-card：B 路推荐考点 + 相关知识点 + 通用易错点（统一 .ep-box 样式） -->
+          <section class="card hidden" id="exam-points-card">
+            <div id="examPointsBody" class="exam-points-list"></div>
+          </section>
+
+          <!-- 2.7 related-questions：举一反三练习（点击可独立作答与 AI 解题） -->
+          <section class="card hidden" id="related-questions">
+            <div class="card-header">
+              <h2 class="card-title">举一反三练习</h2>
+              <span class="tag tag-blue">点击练题 / AI 解题</span>
+            </div>
+            <div id="relatedList" class="related-list"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <!-- 3. 底部动作栏 -->
+    <div id="bottomActionBar" class="bottom-action-bar hidden">
+      <div class="action-group">
+        <button type="button" id="btnNextQuestion" class="btn btn-primary">📷 再解一题</button>
+        <button type="button" id="btnRetryMethod" class="btn">🔄 换种解法</button>
+        <button type="button" id="btnOpenFollowup" class="btn">💬 整题追问</button>
+        <button type="button" id="btnSaveMistake" class="btn">⭐ 收藏到错题本</button>
+      </div>
+      <div class="action-group">
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:#475569;">
+          <input type="checkbox" id="chkPosterDiagrams" /> 导出含裁图
+        </label>
+        <button type="button" id="btnExportPoster" class="btn">🖼️ 导出 2x 长图</button>
+        <button type="button" id="btnOpenTicket" class="btn btn-ghost">🚩 报告错误</button>
+      </div>
+    </div>
+
+    <!-- 仅手机端（≤768px）：解题页遮罩层与右下角双悬浮小图标（考点抽屉 + 竖向操作菜单） -->
+    <div id="mobileOverlayBackdrop" class="mobile-overlay-backdrop hidden" aria-hidden="true"></div>
+    <div id="mobileSolveFabs" class="mobile-solve-fabs hidden" aria-label="手机端快捷悬浮操作">
+      <button type="button" id="btnMobileAsideFab" class="mobile-fab mobile-fab-aside hidden" title="推荐考点、知识点、易错点与举一反三" aria-label="展开推荐考点与举一反三" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M5 19h14"/></svg>
+        <span class="mobile-fab-label">考点</span>
+      </button>
+      <button type="button" id="btnMobileActionsFab" class="mobile-fab mobile-fab-actions hidden" title="再解一题、换种解法、追问、收藏与导出" aria-label="展开更多解题操作" aria-expanded="false">
+        <svg class="fab-ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <svg class="fab-ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    </div><!-- /#solveWorkspace -->
+
+    <!-- 考点星云（全屏沉浸式 3D 发光星云图谱） -->
+    <section id="starfieldSection" class="sf-immersive-shell hidden" aria-label="考点星云">
+      <!-- 全屏 3D 星云背景画布 -->
+      <div id="sfCanvas" class="sf-fullscreen-canvas"></div>
+      <div id="sfHoverTip" class="sf-hover-tip hidden" aria-hidden="true"></div>
+
+      <!-- 悬浮 HUD 1：左上角筛选与星图控制浮层（可单独收起/展开） -->
+      <div id="sfHudToolbar" class="sf-hud-panel sf-hud-toolbar">
+        <div class="sf-hud-head">
+          <div class="sf-hud-title-wrap">
+            <h2 class="sf-hud-title">✦ 考点星云</h2>
+            <span class="sf-hud-badge">3D 深空模式</span>
+          </div>
+          <button type="button" id="btnSfCollapseToolbar" class="sf-icon-btn" title="收起筛选面板">−</button>
+        </div>
+        <div class="sf-hud-body">
+          <div class="atlas-filters sf-hud-filters">
+            <select id="sfSubject"><option value="" selected>全部学科</option><option value="math">数学</option></select>
+            <select id="sfGrade">
+              <option value="" selected>全部学段</option>
+              <option value="primary">小学</option>
+              <option value="junior_high">初中</option>
+              <option value="high_school">高中</option>
+            </select>
+            <input id="sfKeyword" type="search" placeholder="搜索考点名称或编码..." />
+            <select id="sfLimit">
+              <option value="5000" selected>全部星辰</option>
+              <option value="1200">展示 1200 颗星</option>
+              <option value="600">展示 600 颗星</option>
+              <option value="300">展示 300 颗星</option>
+              <option value="120">展示 120 颗星</option>
+            </select>
+            <button type="button" id="btnSfReload" class="btn btn-primary btn-sm">测绘星云</button>
+          </div>
+          <div class="sf-hud-meta-row">
+            <div id="sfSummary" class="sf-hud-summary">准备就绪</div>
+            <div class="atlas-legend sf-hud-legend">
+              <span><i style="background:#34d399;box-shadow:0 0 8px #34d399"></i>小学</span>
+              <span><i style="background:#38bdf8;box-shadow:0 0 8px #38bdf8"></i>初中</span>
+              <span><i style="background:#a78bfa;box-shadow:0 0 8px #a78bfa"></i>高中</span>
+              <span><i style="background:#fbbf24;box-shadow:0 0 8px #fbbf24"></i>核心主星</span>
+              <span><i style="background:#f472b6;box-shadow:0 0 8px #f472b6"></i>文科星域</span>
+              <span><i style="background:#2dd4bf;box-shadow:0 0 8px #2dd4bf"></i>理化生</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 悬浮 HUD 2：右侧考点详情毛玻璃抽屉（可随时隐藏/打开） -->
+      <aside id="sfHudDetailWrap" class="sf-hud-panel sf-hud-detail" aria-label="考点详情">
+        <div class="sf-hud-head">
+          <span class="sf-hud-title">✦ 星辰解析</span>
+          <button type="button" id="btnSfCollapseDetail" class="sf-icon-btn" title="隐藏详情面板">✕</button>
+        </div>
+        <div id="sfDetail" class="sf-hud-detail-body">
+          <div class="atlas-detail-placeholder">点击星云中的任意发光星辰，镜头自动飞向并展示考点详情。</div>
+        </div>
+      </aside>
+
+      <!-- 悬浮 HUD 3：左下角交互指引 -->
+      <div id="sfGestureHint" class="sf-gesture-hint">
+        右键拖动 3D 旋转 · 左键拖动平移 · 滚轮缩放 · 点击星辰聚焦 · 双击复位 · 按 H 隐/显面板
+      </div>
+
+      <!-- 悬浮 HUD 4：右下角星图快捷控制胶囊（始终可达，用于恢复/切换浮层） -->
+      <div id="sfHudControls" class="sf-hud-controls">
+        <button type="button" id="btnSfZoomIn" class="sf-ctrl-btn" title="放大星图">＋</button>
+        <button type="button" id="btnSfZoomOut" class="sf-ctrl-btn" title="缩小星图">－</button>
+        <button type="button" id="btnSfResetView" class="sf-ctrl-btn" title="重置 3D 视角">⌖ 复位</button>
+        <button type="button" id="btnSfToggleRotate" class="sf-ctrl-btn active" title="开启或暂停缓慢自转">⟳ 自转中</button>
+        <button type="button" id="btnSfToggleToolbar" class="sf-ctrl-btn active" title="显示或隐藏筛选面板">⚙ 筛选</button>
+        <button type="button" id="btnSfToggleDetail" class="sf-ctrl-btn active" title="显示或隐藏考点详情面板">📄 详情</button>
+        <button type="button" id="btnSfToggleAllHud" class="sf-ctrl-btn sf-ctrl-primary" title="隐藏或恢复所有悬浮组件 (快捷键 H)">👁 隐藏界面</button>
+      </div>
+    </section>
+
+    <!-- 知识星河（全屏沉浸式 3D DAG 拓扑星河图谱） -->
+    <section id="galaxySection" class="sf-immersive-shell hidden" aria-label="知识星河">
+      <!-- 全屏 3D 星河背景画布 -->
+      <div id="gxCanvas" class="sf-fullscreen-canvas"></div>
+      <div id="gxHoverTip" class="sf-hover-tip hidden" aria-hidden="true"></div>
+
+      <!-- 悬浮 HUD 1：左上角筛选与星河控制浮层（可单独收起/展开） -->
+      <div id="gxHudToolbar" class="sf-hud-panel sf-hud-toolbar">
+        <div class="sf-hud-head">
+          <div class="sf-hud-title-wrap">
+            <h2 class="sf-hud-title">☄ 知识星河</h2>
+            <span class="sf-hud-badge sf-hud-badge-galaxy">3D 拓扑星河</span>
+          </div>
+          <button type="button" id="btnGxCollapseToolbar" class="sf-icon-btn" title="收起筛选面板">−</button>
+        </div>
+        <div class="sf-hud-body">
+          <div class="atlas-filters sf-hud-filters">
+            <select id="gxSubject"><option value="" selected>全部学科</option><option value="math">数学</option></select>
+            <select id="gxGrade">
+              <option value="" selected>全部学段</option>
+              <option value="primary">小学</option>
+              <option value="junior_high">初中</option>
+              <option value="high_school">高中</option>
+            </select>
+            <input id="gxKeyword" type="search" placeholder="搜索知识点名称或章节..." />
+            <select id="gxLimit">
+              <option value="15000" selected>全部星团</option>
+              <option value="5000">展示 5000 节点</option>
+              <option value="1200">展示 1200 节点</option>
+              <option value="600">展示 600 节点</option>
+              <option value="300">展示 300 节点</option>
+              <option value="120">展示 120 节点</option>
+            </select>
+            <button type="button" id="btnGxReload" class="btn btn-primary btn-sm">绘制星河</button>
+          </div>
+          <div id="gxTypePills" class="gx-type-pills" role="tablist" aria-label="知识星河节点类型筛选">
+            <button type="button" class="gx-type-pill active" data-node-type="">全部类型 <span class="gx-type-cnt" data-type-cnt="all"></span></button>
+            <button type="button" class="gx-type-pill is-concept" data-node-type="concept">概念 <span class="gx-type-cnt" data-type-cnt="concept"></span></button>
+            <button type="button" class="gx-type-pill is-experiment" data-node-type="experiment">🧪 实验 <span class="gx-type-cnt" data-type-cnt="experiment"></span></button>
+            <button type="button" class="gx-type-pill is-skill" data-node-type="skill">🛠 技能 <span class="gx-type-cnt" data-type-cnt="skill"></span></button>
+          </div>
+          <div class="sf-hud-meta-row">
+            <div id="gxSummary" class="sf-hud-summary">准备就绪</div>
+            <div class="atlas-legend sf-hud-legend">
+              <span><i style="background:#2dd4bf;box-shadow:0 0 8px #2dd4bf"></i>实验</span>
+              <span><i style="background:#fbbf24;box-shadow:0 0 8px #fbbf24"></i>技能/先修</span>
+              <span><i style="background:#34d399;box-shadow:0 0 8px #34d399"></i>后继解锁</span>
+              <span><i style="background:#818cf8;box-shadow:0 0 8px #818cf8"></i>包含(IS_A)</span>
+              <span><i style="background:#38bdf8;box-shadow:0 0 8px #38bdf8"></i>概念(初中)</span>
+              <span><i style="background:#a78bfa;box-shadow:0 0 8px #a78bfa"></i>概念(高中)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 悬浮 HUD 2：右侧星河溯源毛玻璃抽屉（可随时隐藏/打开） -->
+      <aside id="gxHudDetailWrap" class="sf-hud-panel sf-hud-detail" aria-label="知识星河溯源详情">
+        <div class="sf-hud-head">
+          <span class="sf-hud-title">☄ 星河溯源</span>
+          <button type="button" id="btnGxCollapseDetail" class="sf-icon-btn" title="隐藏详情面板">✕</button>
+        </div>
+        <div id="gxDetail" class="sf-hud-detail-body">
+          <div class="atlas-detail-placeholder">点击星河中的任意发光星团，镜头自动飞向并点亮先修与后继流光链路。</div>
+        </div>
+      </aside>
+
+      <!-- 悬浮 HUD 3：左下角交互指引 -->
+      <div id="gxGestureHint" class="sf-gesture-hint">
+        右键拖动 3D 旋转 · 左键拖动平移 · 滚轮缩放 · 点击星团溯源 · 双击复位 · 按 H 隐/显面板
+      </div>
+
+      <!-- 悬浮 HUD 4：右下角星河快捷控制胶囊 -->
+      <div id="gxHudControls" class="sf-hud-controls">
+        <button type="button" id="btnGxZoomIn" class="sf-ctrl-btn" title="放大星河">＋</button>
+        <button type="button" id="btnGxZoomOut" class="sf-ctrl-btn" title="缩小星河">－</button>
+        <button type="button" id="btnGxResetView" class="sf-ctrl-btn" title="重置 3D 视角">⌖ 复位</button>
+        <button type="button" id="btnGxToggleRotate" class="sf-ctrl-btn active" title="开启或暂停缓慢自转">⟳ 自转中</button>
+        <button type="button" id="btnGxToggleToolbar" class="sf-ctrl-btn active" title="显示或隐藏筛选面板">⚙ 筛选</button>
+        <button type="button" id="btnGxToggleDetail" class="sf-ctrl-btn active" title="显示或隐藏溯源详情面板">📄 详情</button>
+        <button type="button" id="btnGxToggleAllHud" class="sf-ctrl-btn sf-ctrl-primary" title="隐藏或恢复所有悬浮组件 (快捷键 H)">👁 隐藏界面</button>
+      </div>
+    </section>
+
+    <!-- 公共题库（星港任务发射台 + 难度光谱 + Bento 双列题卡 + 沉浸刷题舱） -->
+    <section id="qbankSection" class="qbank-starport hidden" aria-label="公共题库">
+      <!-- 顶部深空星港仪表盘 -->
+      <div class="qb-hero-deck">
+        <div class="qb-hero-top">
+          <div class="qb-hero-title-group">
+            <div class="qb-hero-badge">✦ STARPORT ARCHIVE · 公共题库</div>
+            <h2 class="qb-hero-title">星港题库 · 智能刷题大厅</h2>
+            <p class="qb-hero-sub" id="qbSummary">正在连接星港题库...</p>
+          </div>
+          <div class="qb-mission-bar" aria-label="快捷刷题任务">
+            <button type="button" id="btnQbBlindbox" class="qb-mission-btn qb-mission-blindbox" title="按当前学科、学段与难度随机抽 1 题进入沉浸刷题舱">
+              <span class="qb-mission-ico">🎲</span>
+              <span>
+                <strong>盲盒抽 1 题</strong>
+                <small>尊重当前难度</small>
+              </span>
+            </button>
+            <button type="button" id="btnQbSprint" class="qb-mission-btn qb-mission-sprint" title="按当前筛选与难度随机组卷 5 题限时闯关">
+              <span class="qb-mission-ico">⚡</span>
+              <span>
+                <strong>5 题限时冲刺</strong>
+                <small>计时连续闯关</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 第一排核心控件：星级难度光谱条（直出、带实时题量与一键排序） -->
+        <div class="qb-spectrum-row" aria-label="难度选择光谱条">
+          <div class="qb-spectrum-label">难度光谱</div>
+          <div id="qbDiffSpectrum" class="qb-diff-spectrum" role="tablist" aria-label="按难度筛选">
+            <button type="button" class="qb-diff-pill active" data-diff="">
+              <span class="qb-diff-name">全部难度</span>
+              <span class="qb-diff-cnt" data-cnt="all">--</span>
+            </button>
+            <button type="button" class="qb-diff-pill diff-1" data-diff="1">
+              <span class="qb-diff-stars">★</span>
+              <span class="qb-diff-name">入门</span>
+              <span class="qb-diff-cnt" data-cnt="1">0</span>
+            </button>
+            <button type="button" class="qb-diff-pill diff-2" data-diff="2">
+              <span class="qb-diff-stars">★★</span>
+              <span class="qb-diff-name">基础</span>
+              <span class="qb-diff-cnt" data-cnt="2">0</span>
+            </button>
+            <button type="button" class="qb-diff-pill diff-3" data-diff="3">
+              <span class="qb-diff-stars">★★★</span>
+              <span class="qb-diff-name">标准</span>
+              <span class="qb-diff-cnt" data-cnt="3">0</span>
+            </button>
+            <button type="button" class="qb-diff-pill diff-4" data-diff="4">
+              <span class="qb-diff-stars">★★★★</span>
+              <span class="qb-diff-name">挑战</span>
+              <span class="qb-diff-cnt" data-cnt="4">0</span>
+            </button>
+            <button type="button" class="qb-diff-pill diff-5" data-diff="5">
+              <span class="qb-diff-stars">★★★★★</span>
+              <span class="qb-diff-name">压轴</span>
+              <span class="qb-diff-cnt" data-cnt="5">0</span>
+            </button>
+          </div>
+          <div class="qb-sort-group" id="qbSortGroup" role="group" aria-label="题目排序">
+            <button type="button" class="qb-sort-btn active" data-sort="default" title="默认排序">默认</button>
+            <button type="button" class="qb-sort-btn" data-sort="difficulty_asc" title="由易到难阶梯爬坡">📈 爬坡</button>
+            <button type="button" class="qb-sort-btn" data-sort="difficulty_desc" title="压轴难题优先">🔥 压轴</button>
+          </div>
+        </div>
+
+        <!-- 第二排：学科/学段/题型/关键词精简筛选条 -->
+        <div class="qb-filter-bar">
+          <select id="qbSubject" class="qb-select"><option value="">全部学科</option></select>
+          <select id="qbGrade" class="qb-select">
+            <option value="">全部学段</option>
+            <option value="primary">小学</option>
+            <option value="junior_high">初中</option>
+            <option value="high_school">高中</option>
+          </select>
+          <select id="qbType" class="qb-select">
+            <option value="">全部题型</option>
+            <option value="choice">选择题</option>
+            <option value="calculation">计算/数值题</option>
+            <option value="fill">填空题</option>
+            <option value="proof">证明题</option>
+            <option value="general">解答题</option>
+          </select>
+          <!-- 保留隐藏同步 select，兼容既有脚本与外部调用 -->
+          <select id="qbDifficulty" class="hidden" aria-hidden="true">
+            <option value="">全部难度</option>
+            <option value="1">入门 (★)</option>
+            <option value="2">基础 (★★)</option>
+            <option value="3">标准 (★★★)</option>
+            <option value="4">挑战 (★★★★)</option>
+            <option value="5">压轴 (★★★★★)</option>
+          </select>
+          <input id="qbExamPoint" type="hidden" value="" />
+          <input id="qbKnowledgeNode" type="hidden" value="" />
+          <div class="qb-search-wrap">
+            <input id="qbKeyword" type="search" class="qb-search-input" placeholder="搜索题干关键词、公式或知识点..." />
+            <button type="button" id="btnQbSearch" class="btn btn-primary btn-sm">检索</button>
+            <button type="button" id="btnQbMobileFilterToggle" class="btn btn-sm qb-mobile-filter-toggle" aria-expanded="false">⚙ 筛选</button>
+          </div>
+          <div class="qb-conquered-stat" id="qbConqueredStat" title="本次已斩获题目数">🏆 已斩获 <strong>0</strong> 题</div>
+        </div>
+
+        <!-- 从星云/星河跳转带入考点或知识节点时的联动锁定横幅 -->
+        <div id="qbLinkBanner" class="qb-link-banner hidden">
+          <span id="qbLinkBannerText">✦ 已锁定考点</span>
+          <div class="qb-link-banner-actions">
+            <button type="button" id="btnQbBackToAtlas" class="qb-link-btn">返回星图</button>
+            <button type="button" id="btnQbClearEp" class="qb-link-btn qb-link-clear">✕ 清除锁定</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento 双列高对比度护眼题卡网格 -->
+      <div id="qbList" class="qb-bento-grid"></div>
+      <div id="qbPagination" class="qbank-pagination"></div>
+    </section>
+
+    <!-- 沉浸式刷题舱弹窗（单题演练 / 盲盒 / 5 题限时冲刺 + 透明手写草稿板 + 三级提示） -->
+    <div id="qbPodModal" class="qb-pod-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qbPodTitle">
+      <div class="qb-pod-shell">
+        <header class="qb-pod-header">
+          <div class="qb-pod-header-left">
+            <span id="qbPodModeBadge" class="qb-pod-mode-badge">🚀 沉浸演练舱</span>
+            <h3 id="qbPodTitle" class="qb-pod-title">题目演练</h3>
+            <div id="qbPodSprintBar" class="qb-pod-sprint-bar hidden">
+              <span id="qbPodSprintProgress" class="qb-pod-sprint-pill">第 1 / 5 题</span>
+              <span id="qbPodTimer" class="qb-pod-timer">⏱ 00:00</span>
+            </div>
+          </div>
+          <div class="qb-pod-header-right">
+            <button type="button" id="btnQbPodScratch" class="qb-pod-tool-btn" title="开启或关闭手写草稿板">✏️ 草稿板</button>
+            <button type="button" id="btnQbPodReroll" class="qb-pod-tool-btn" title="换一道当前筛选与难度的随机题">🎲 换一题</button>
+            <button type="button" id="btnQbPodClose" class="qb-pod-close-btn" title="关闭刷题舱 (Esc)">✕</button>
+          </div>
+        </header>
+
+        <div class="qb-pod-body">
+          <!-- 左侧：超大清晰题干 + 透明可呼出手写草稿板 -->
+          <div class="qb-pod-stage">
+            <div id="qbPodMeta" class="qb-pod-meta"></div>
+            <div class="qb-pod-stem-wrap">
+              <div id="qbPodStem" class="qb-pod-stem"></div>
+              <!-- 透明手写草稿板浮层 -->
+              <div id="qbScratchLayer" class="qb-scratch-layer hidden" aria-label="手写草稿板">
+                <div class="qb-scratch-toolbar">
+                  <span class="qb-scratch-label">✏️ 演草纸模式（直接拖动书写）</span>
+                  <div class="qb-scratch-colors">
+                    <button type="button" class="qb-ink-btn active" data-color="#0f172a" style="background:#0f172a" title="黑色笔"></button>
+                    <button type="button" class="qb-ink-btn" data-color="#2563eb" style="background:#2563eb" title="蓝色笔"></button>
+                    <button type="button" class="qb-ink-btn" data-color="#dc2626" style="background:#dc2626" title="红色笔"></button>
+                    <button type="button" class="qb-ink-btn" data-color="#059669" style="background:#059669" title="绿色笔"></button>
+                  </div>
+                  <button type="button" id="btnScratchUndo" class="qb-scratch-act">撤销</button>
+                  <button type="button" id="btnScratchClear" class="qb-scratch-act">清空</button>
+                  <button type="button" id="btnScratchHide" class="qb-scratch-act qb-scratch-done">收起草稿</button>
+                </div>
+                <canvas id="qbScratchCanvas" class="qb-scratch-canvas"></canvas>
+              </div>
+            </div>
+            <!-- ✍️ 我的作答与即时判分区（按题型自适应：选择题 A/B/C/D 按钮 或 填空/计算/解答输入框） -->
+            <div id="qbPodAnswerZone" class="qb-pod-answer-zone">
+              <div class="qb-answer-zone-head">
+                <span class="qb-answer-zone-title">✍️ 我的作答</span>
+                <span id="qbAnswerZoneTip" class="qb-answer-zone-tip">输入你的答案后点击提交，系统自动核对</span>
+              </div>
+              <div id="qbPodChoiceGroup" class="qb-choice-group hidden" role="radiogroup" aria-label="选择题选项">
+                <button type="button" class="qb-choice-btn" data-opt="A">A</button>
+                <button type="button" class="qb-choice-btn" data-opt="B">B</button>
+                <button type="button" class="qb-choice-btn" data-opt="C">C</button>
+                <button type="button" class="qb-choice-btn" data-opt="D">D</button>
+              </div>
+              <div id="qbPodInputWrap" class="qb-input-wrap">
+                <textarea id="qbPodAnswerInput" class="qb-answer-input" rows="2" placeholder="在这里输入你的最终答案或简要解题步骤（Ctrl+Enter 快捷提交）..."></textarea>
+              </div>
+              <div class="qb-answer-actions">
+                <button type="button" id="btnPodSubmitAnswer" class="btn btn-primary btn-sm">✅ 提交并核对</button>
+                <button type="button" id="btnPodClearAnswer" class="btn btn-ghost btn-sm">清空重写</button>
+                <div id="qbPodCheckFeedback" class="qb-check-feedback hidden"></div>
+              </div>
+            </div>
+            <div id="qbPodTags" class="qb-pod-tags"></div>
+          </div>
+
+          <!-- 右侧：三级渐进式剥洋葱提示 + 斩题/错题操作 -->
+          <aside class="qb-pod-aside">
+            <div class="qb-onion-card">
+              <div class="qb-onion-head">
+                <span class="qb-onion-step">第 1 级</span>
+                <strong>💡 破题锦囊与避坑指南</strong>
+                <button type="button" id="btnPodHint1" class="btn btn-ghost btn-xs">展开锦囊</button>
+              </div>
+              <div id="qbPodHint1Body" class="qb-onion-body hidden"></div>
+            </div>
+
+            <div class="qb-onion-card">
+              <div class="qb-onion-head">
+                <span class="qb-onion-step step-2">第 2 级</span>
+                <strong>📘 核对答案与参考解析</strong>
+                <button type="button" id="btnPodHint2" class="btn btn-ghost btn-xs">查看答案</button>
+              </div>
+              <div id="qbPodHint2Body" class="qb-onion-body hidden"></div>
+            </div>
+
+            <div id="qbPodAiCard" class="qb-onion-card qb-onion-ai">
+              <div class="qb-onion-head">
+                <span class="qb-onion-step step-3">第 3 级</span>
+                <strong>✨ AI 私教流式精讲</strong>
+                <button type="button" id="btnPodAiWide" class="btn btn-ghost btn-xs" title="切换宽屏阅读 AI 精讲">⤢ 宽屏</button>
+              </div>
+              <p id="qbPodAiDesc" class="qb-onion-desc">在刷题舱内直接流式生成思路、分步拆解与易错提醒，不中断当前刷题与冲刺计时。</p>
+              <div class="qb-ai-ctrl-row">
+                <button type="button" id="btnPodAiSolve" class="btn btn-primary btn-sm" style="flex:1;">✨ 启动 AI 流式精讲</button>
+                <button type="button" id="btnPodAiStop" class="btn btn-ghost btn-sm hidden">⏹ 停止</button>
+              </div>
+              <div id="qbPodAiStatus" class="qb-ai-status hidden"></div>
+              <div id="qbPodAiResult" class="qb-ai-stream-box hidden"></div>
+              <div id="qbPodAiFollowup" class="qb-ai-followup-box hidden">
+                <div id="qbPodFollowupList" class="qb-ai-followup-list"></div>
+                <div class="qb-ai-followup-bar">
+                  <input id="qbPodFollowupInput" type="text" class="qb-ai-followup-input" placeholder="对某一步有疑问？直接在这里追问 AI..." />
+                  <button type="button" id="btnPodFollowupSend" class="btn btn-primary btn-xs">追问</button>
+                </div>
+              </div>
+              <div class="qb-ai-foot-row">
+                <button type="button" id="btnPodAiOpenFull" class="qb-ai-link-full">↗ 在完整解题页打开（支持导出海报 / 换种解法）</button>
+              </div>
+            </div>
+
+            <div class="qb-pod-verdict">
+              <button type="button" id="btnPodConquer" class="btn qb-btn-conquer">✅ 斩获此题</button>
+              <button type="button" id="btnPodMistake" class="btn btn-ghost">⭐ 收藏错题</button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 5 题冲刺总结视图（完成第 5 题后显示） -->
+        <div id="qbPodSprintSummary" class="qb-sprint-summary hidden"></div>
+
+        <footer class="qb-pod-footer">
+          <button type="button" id="btnPodPrev" class="btn btn-sm">← 上一题</button>
+          <span id="qbPodNavHint" class="qb-pod-nav-hint">使用草稿板演算，或按三级提示逐步突破</span>
+          <button type="button" id="btnPodNext" class="btn btn-primary btn-sm">下一题 →</button>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <!-- 离屏海报容器（默认剔除原照、操作按钮、四级反馈标志与个人资料） -->
+  <div id="posterStage" aria-hidden="true"></div>
+
+  <!-- 账号/访客切换弹窗 -->
+  <div id="userModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 id="userModalTitle" class="card-title">切换测试账号 / 访客身份</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close="userModal">✕</button>
+      </div>
+      <p style="font-size:12.5px;color:#64748b;margin-top:0;">
+        身份仅用于服务端鉴权、资源归属、越权隔离与私有错题本，绝不混入模型感知与解题提示词。
+      </p>
+      <div class="form-field">
+        <label for="presetUserSelect">快速预设</label>
+        <select id="presetUserSelect">
+          <option value="student_a">学生 A (student_a)</option>
+          <option value="student_b">学生 B (student_b)</option>
+          <option value="guest">访客模式 (guest)</option>
+          <option value="custom">自定义 X-User-Id / Token</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="customUserId">X-User-Id</label>
+        <input id="customUserId" type="text" placeholder="例如 student_a" />
+      </div>
+      <div class="form-field">
+        <label for="customBearerToken">Bearer Token（可选）</label>
+        <input id="customBearerToken" type="password" placeholder="可选：填入 Bearer 令牌" />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button type="button" class="btn" data-close="userModal">取消</button>
+        <button type="button" id="btnSaveUser" class="btn btn-primary">应用身份</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 整题追问弹窗 -->
+  <div id="followupModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="followupModalTitle">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 id="followupModalTitle" class="card-title">整题追问</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close="followupModal">✕</button>
+      </div>
+      <div class="form-field">
+        <label for="followupInput">输入你想针对本题进一步追问的问题</label>
+        <textarea id="followupInput" class="stem-textarea" placeholder="例如：如果题目把 AB=AC 改成 AB=BC，结论还成立吗？"></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn" data-close="followupModal">取消</button>
+        <button type="button" id="btnSubmitFollowup" class="btn btn-primary">发送追问</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 整题纠错工单弹窗 -->
+  <div id="ticketModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ticketModalTitle">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 id="ticketModalTitle" class="card-title">提交整题纠错工单</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close="ticketModal">✕</button>
+      </div>
+      <div class="form-field">
+        <label for="ticketCategory">问题类型</label>
+        <select id="ticketCategory">
+          <option value="stem_error">题干识别错误</option>
+          <option value="reasoning_error">推理或计算错误</option>
+          <option value="out_of_grade">方法超纲</option>
+          <option value="exam_point_error">考点标注不准确</option>
+          <option value="other">其他问题</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="ticketDetail">详细说明</label>
+        <textarea id="ticketDetail" class="stem-textarea" placeholder="请描述具体出错的步骤或结论，提交后由教研管理员在后台核查处理"></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn" data-close="ticketModal">取消</button>
+        <button type="button" id="btnSubmitTicket" class="btn btn-primary">提交工单</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 举一反三练习弹窗 -->
+  <div id="practiceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="practiceModalTitle">
+    <div class="modal-card practice-modal-card">
+      <div class="card-header">
+        <div>
+          <h3 id="practiceModalTitle" class="card-title">举一反三练习</h3>
+          <div id="practiceModalMeta" class="tags-row" style="margin-top:4px;"></div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-close="practiceModal">✕</button>
+      </div>
+      <div id="practiceStemBox" class="stem-display practice-stem-box"></div>
+      <div class="form-field" style="margin-top:12px;">
+        <label for="practiceDraftInput">我的作答与思路草稿（先独立思考，再核对 AI 详解）</label>
+        <textarea id="practiceDraftInput" class="stem-textarea" placeholder="在这里写下你的解题步骤或最终答案..."></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+        <button type="button" class="btn" data-close="practiceModal">关闭</button>
+        <button type="button" id="btnPracticeAiSolve" class="btn btn-primary">✨ AI 帮我解题</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 错题本与今日复习抽屉 -->
+  <div id="mistakesDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mistakesDrawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3 id="mistakesDrawerTitle" class="card-title">我的错题本</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close="mistakesDrawer">✕</button>
+      </div>
+      <div style="padding:10px 18px;border-bottom:1px solid #e2e8f0;display:flex;gap:8px;">
+        <button type="button" id="tabMistakesAll" class="btn btn-sm btn-primary">全部错题</button>
+        <button type="button" id="tabMistakesToday" class="btn btn-sm">今日复习</button>
+        <button type="button" id="btnRefreshMistakes" class="btn btn-ghost btn-sm" style="margin-left:auto;">刷新</button>
+      </div>
+      <div id="mistakesList" class="drawer-body">
+        <p style="color:#64748b;font-size:13.5px;">暂无收藏错题。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全屏高清屏幕截图与原图坐标框选工作台 -->
+  <div id="fsCropModal" class="fs-crop-modal hidden" role="dialog" aria-modal="true" aria-label="全屏高清截图与框选工作台">
+    <div class="fs-crop-topbar">
+      <div class="fs-crop-group">
+        <button type="button" class="fs-crop-btn active" data-fs-tool="crop">✂️ 框选单题</button>
+        <button type="button" class="fs-crop-btn" data-fs-tool="mask">🖍️ 遮挡隐私</button>
+        <button type="button" id="btnFsUndoMask" class="fs-crop-btn" disabled>↩ 撤销遮挡</button>
+        <button type="button" id="btnFsReset" class="fs-crop-btn">↺ 重置</button>
+      </div>
+      <div class="fs-crop-group">
+        <button type="button" id="btnFsZoomOut" class="fs-crop-btn" title="缩小">－</button>
+        <span id="fsZoomLabel" class="fs-crop-zoom">100%</span>
+        <button type="button" id="btnFsZoomIn" class="fs-crop-btn" title="放大">＋</button>
+        <button type="button" id="btnFsZoomFit" class="fs-crop-btn" title="适应窗口">适应</button>
+        <button type="button" id="btnFsZoom100" class="fs-crop-btn" title="100% 原始像素">1:1</button>
+      </div>
+      <div class="fs-crop-group">
+        <button type="button" id="btnFsRefreshFrame" class="fs-crop-btn fs-crop-accent hidden" title="重新抓取当前共享窗口最新画面">📸 刷新抓帧</button>
+        <button type="button" id="btnFsDelayedFrame" class="fs-crop-btn hidden" title="切到 PDF/Word 窗口后 3 秒自动抓帧">⏱ 3秒抓帧</button>
+        <button type="button" id="btnFsStopShare" class="fs-crop-btn fs-crop-danger hidden" title="停止屏幕共享">结束共享</button>
+        <button type="button" id="btnFsClose" class="fs-crop-btn" title="收起全屏工作台 (Esc)">✕ 关闭</button>
+      </div>
+    </div>
+
+    <div id="fsCropStage" class="fs-crop-stage">
+      <canvas id="fsCropCanvas" class="fs-crop-canvas"></canvas>
+    </div>
+
+    <div class="fs-crop-bottombar">
+      <div class="fs-crop-meta">
+        <span id="fsDimLabel">原图 -- × --</span>
+        <span id="fsShareHint" class="fs-crop-hint">滚轮缩放 · 右键/空格+左键平移 · 左键框选单题 · Enter 提交解题</span>
+      </div>
+      <button type="button" id="btnFsSubmit" class="btn btn-primary">✅ 提交整张图片解题</button>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/js/student.js?v=20261223h"></script>
+</body>
+</html>
