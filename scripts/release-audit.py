@@ -96,6 +96,15 @@ def main():
         files[raw.decode("utf-8")] = oid
     if not files:
         raise ValueError("empty index")
+    expected = "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    if "LICENSE" not in files or hashlib.sha256(git("show", ":LICENSE").replace(b"\r\n", b"\n")).hexdigest() != expected:
+        print("BLOCK: missing or altered GNU AGPL v3 text")
+        return 1
+    for doc in ["LICENSING.md", "README.md", "README_EN.md"]:
+        if doc not in files or b"AGPL-3.0-only" not in git("show", ":" + doc):
+            print("BLOCK: missing version-3-only notice", doc)
+            return 1
+    print("PASS: GNU AGPL-3.0-only license text and notices")
     counts = Counter()
     # One binary Git subprocess, no checkout, no content filters.
     with subprocess.Popen(["git","cat-file","--batch"],cwd=ROOT,stdin=subprocess.PIPE,
@@ -131,8 +140,6 @@ def main():
     if counts:
         return 1
     if args.public:
-        if "LICENSE" not in files:
-            print("HOLD: no owner-approved license")
         for name, reason in CANDIDATE_BLOCKS.items():
             if name in files:
                 print("HOLD:", reason)

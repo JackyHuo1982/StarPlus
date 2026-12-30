@@ -4,7 +4,7 @@
 
 [中文首页](README.md) · [User guide](site/guide/index.md) · [Architecture](site/architecture/index.md) · [Development](site/development/index.md) · [Release checklist](site/release/index.md)
 
-**Private review.** This source snapshot covers the Windows desktop app, the browser client and the independent Android 1.1.4 app. The Windows family installer baseline is 1.0.12. No public redistribution license has been granted. The repository does not include family installers, personal records or production credentials.
+**Private review.** This source snapshot covers the Windows desktop app, the browser client and the independent Android 1.1.4 app. The Windows family installer baseline is 1.0.12. Original project code is licensed under [AGPL-3.0-only](LICENSE). See the [scope and notices](LICENSING.md). The repository does not include family installers, personal records or production credentials.
 
 ## What students can do
 
